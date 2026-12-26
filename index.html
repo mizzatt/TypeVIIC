@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Type VIIC · U-boat Explorer</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <canvas id="view" aria-label="Orbit view of a Type VIIC submarine"></canvas>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 84 40" width="78" fill="currentColor" aria-hidden="true">
+          <path d="M1 22l16 1 14-2 3-2h3v-7h-2v-2h12v9h5v2l30-2-5 6-19 4H22L6 26z" />
+          <path
+            stroke="currentColor"
+            stroke-width="1.6"
+            fill="none"
+            d="M42 11V2h3m-6 8V5H37m19 16v-4h6m-45 6-9-4M8 33q4-2 9 0t9 0 9 0 9 0 9 0 9 0 9 0 9 0"
+          />
+        </svg>
+        <div>
+          <h1>TYPE VIIC</h1>
+          <span>U-BOAT EXPLORER</span>
+        </div>
+      </div>
+      <nav aria-label="Viewer tools">
+        <button id="reset" title="Reset camera (R)" aria-label="Reset camera">
+          <svg><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7" /></svg>
+        </button>
+        <button
+          id="settings"
+          title="Graphics settings"
+          aria-label="Graphics settings"
+          popovertarget="quality"
+        >
+          <svg>
+            <path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h3m4 0h11" />
+            <circle cx="9" cy="6" r="2" />
+            <circle cx="15" cy="12" r="2" />
+            <circle cx="8" cy="18" r="2" />
+          </svg>
+        </button>
+        <button title="Controls" aria-label="Controls" popovertarget="controls">
+          <svg>
+            <circle cx="12" cy="12" r="9" />
+            <path d="M9.4 9a2.7 2.7 0 1 1 4.3 2.2Q12 12.4 12 13.6M12 16.6v.2" />
+          </svg>
+        </button>
+        <button id="fullscreen" title="Fullscreen (F)" aria-label="Fullscreen">
+          <svg><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5" /></svg>
+        </button>
+      </nav>
+    </header>
+    <section id="quality" popover>
+      <h2>Graphics quality</h2>
+      <div>
+        <button>Low</button><button aria-pressed="true">Medium</button><button>High</button>
+      </div>
+    </section>
+    <section id="controls" popover>
+      <h2>Controls</h2>
+      <dl>
+        <dt>Orbit</dt>
+        <dd>Drag</dd>
+        <dt>Zoom</dt>
+        <dd>Scroll</dd>
+        <dt>Reset camera</dt>
+        <dd>R</dd>
+        <dt>Fullscreen</dt>
+        <dd>F</dd>
+      </dl>
+    </section>
+    <footer>
+      <div class="status">
+        <div><i></i><strong id="state" role="status">Surface</strong></div>
+        <div class="depth">Depth <span id="depth">0.0 m</span></div>
+      </div>
+      <div class="modes" role="group" aria-label="Running mode">
+        <button id="surface" aria-pressed="true">
+          <svg><path d="M2 12q2.5-3 5 0t5 0 5 0 5 0M2 17q2.5-3 5 0t5 0 5 0 5 0M5 7h14" /></svg
+          >Surface
+        </button>
+        <button id="submerged" aria-pressed="false">
+          <svg><path d="M2 6q2.5-3 5 0t5 0 5 0 5 0M12 10v10m-5-5 5 5 5-5" /></svg>Submerged
+        </button>
+      </div>
+      <div class="hints">
+        <svg>
+          <rect x="5" y="2" width="14" height="20" rx="7" />
+          <path d="M12 2v8H5" /></svg
+        >Drag to orbit
+        <svg>
+          <rect x="5" y="2" width="14" height="20" rx="7" />
+          <path d="M12 7v4" /></svg
+        >Scroll to zoom
+      </div>
+    </footer>
+    <p id="error" hidden role="alert"></p>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
