@@ -1,3 +1,5 @@
+import { boat } from './dimensions.ts'
+
 export const ocean = {
   radius: 2600,
   skyRadius: 3100,
@@ -9,7 +11,16 @@ export const ocean = {
   airFog: 0.0028,
   waterFog: 0.0093,
 }
-export const dive = { depth: 105, seconds: 9 }
+// Cinematic displacement from the calm surface datum, in metres.
+export const attackScope = boat.scopes.reduce((a, b) => (a.top > b.top ? a : b))
+export const dive = {
+  depths: { Surface: 0, Periscope: attackScope.top - 0.95, Submerged: 35, Deep: 105 },
+  speeds: { Surface: 7.4, Periscope: 4.2, Submerged: 3.6, Deep: 2.8 },
+  minimumSeconds: 4,
+  secondsPerRootMetre: 2.35,
+  maxPitch: 0.245,
+  originInterval: 2048,
+}
 export const camera = {
   verticalFov: 29,
   near: 0.12,
@@ -21,8 +32,8 @@ export const camera = {
   target: [7.6, 1.6, 0] as const,
 }
 export const presets = {
-  Low: { density: 0.75, shadows: 0, mesh: 100, layers: 2 },
-  Medium: { density: 1, shadows: 1024, mesh: 190, layers: 3 },
-  High: { density: 1.6, shadows: 2048, mesh: 300, layers: 4 },
+  Low: { density: 0.75, shadows: 0, mesh: 100, layers: 2, spray: 240, motes: 480 },
+  Medium: { density: 1, shadows: 1024, mesh: 190, layers: 3, spray: 640, motes: 1280 },
+  High: { density: 1.6, shadows: 2048, mesh: 300, layers: 4, spray: 1280, motes: 2560 },
 }
 export type Quality = keyof typeof presets

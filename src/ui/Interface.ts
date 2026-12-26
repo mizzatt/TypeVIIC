@@ -1,12 +1,13 @@
-import type { DiveController } from '../simulation/DiveController'
-import type { Quality } from '../config/settings'
+import { modes, type DiveController } from '../simulation/DiveController'
+import { dive, type Quality } from '../config/settings'
 
 const byId = (id: string) => document.getElementById(id)!
 export class Interface {
   private events = new AbortController()
   private state = byId('state')
   private depth = byId('depth')
-  private modes = ['surface', 'submerged'].map((id) => byId(id) as HTMLButtonElement)
+  private progress = byId('progress')
+  private modes = modes.map((mode) => byId(mode.toLowerCase()) as HTMLButtonElement)
   constructor(sim: DiveController, reset: () => void, quality: (level: Quality) => void) {
     const options = { signal: this.events.signal }
     document
@@ -30,8 +31,18 @@ export class Interface {
       },
       options,
     )
-    click(this.modes[0], () => sim.request('Surface'))
-    click(this.modes[1], () => sim.request('Submerged'))
+    this.modes.forEach((button, i) => {
+      const mode = modes[i]
+      button.title =
+        mode +
+        (mode === 'Periscope' ? ' depth' : ' running') +
+        ' · ' +
+        dive.depths[mode].toFixed(1) +
+        ' m'
+      click(button, () => {
+        if (sim.request(mode)) this.update(sim)
+      })
+    })
     click(byId('reset'), reset)
     click(byId('fullscreen'), fullscreen)
     const levels = document.querySelectorAll<HTMLButtonElement>('#quality button')
@@ -54,13 +65,24 @@ export class Interface {
   update(sim: DiveController) {
     const depth = sim.depth.toFixed(1) + ' m'
     if (this.depth.textContent !== depth) this.depth.textContent = depth
-    if (this.state.textContent === sim.state) return
-    this.state.textContent = sim.state
+    const label = sim.busy
+      ? (sim.state === 'Submerging'
+          ? 'Diving'
+          : sim.target === 'Surface'
+            ? 'Surfacing'
+            : 'Ascending') +
+        ' → ' +
+        sim.target
+      : sim.mode
+    const percent = sim.busy ? Math.floor(sim.progress * 100) + '%' : ''
+    if (this.progress.textContent !== percent) this.progress.textContent = percent
+    if (this.state.textContent === label) return
+    this.state.textContent = label
     this.state.closest('.status')!.classList.toggle('busy', sim.busy)
     this.modes.forEach((button, i) => {
-      const diving = sim.state === 'Submerging' || sim.state === 'Submerged'
       button.disabled = sim.busy
-      button.setAttribute('aria-pressed', String(i === Number(diving)))
+      button.setAttribute('aria-pressed', String(sim.mode === modes[i]))
+      button.classList.toggle('destination', sim.busy && sim.target === modes[i])
     })
   }
   dispose() {

@@ -2,7 +2,7 @@ import * as T from 'three'
 import { ocean } from '../config/settings'
 
 export const atmosphere = `
-uniform float time, wet, depth;
+uniform float time, wet, origin, darkness;
 uniform sampler2D field;
 uniform vec3 sun;
 varying vec3 world;
@@ -20,7 +20,7 @@ vec3 deep(vec3 dir) {
   float ray=texture2D(field,plane*.47+time*.00085).b;
   float streak=texture2D(field,plane*1.9-time*.0016).b;
   float glow=pow(max(0.,dot(dir,normalize(vec3(-.59,.28,-.78)))),6.);
-  return sea+vec3(.18,.43,.42)*u*glow*(.13+.52*ray*ray+.18*streak);
+  return mix(1.,.31,darkness)*(sea+vec3(.18,.43,.42)*u*glow*(.13+.52*ray*ray+.18*streak));
 }
 `
 export function createSky(uniforms: Record<string, T.IUniform>) {
@@ -41,7 +41,7 @@ export function createSky(uniforms: Record<string, T.IUniform>) {
         `
       float cloud(vec2 p) {return texture2D(field,p).b;}
       void main(){
-        vec3 dir=normalize(world-cameraPosition);
+        vec3 dir=normalize(world-cameraPosition+vec3(origin,0.,0.));
         if(wet==1.){gl_FragColor=vec4(deep(dir),1.);return;}
         vec3 color=air(dir);
         vec2 p=dir.xz*.031/(max(dir.y,.0)+.038);

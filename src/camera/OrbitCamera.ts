@@ -1,12 +1,13 @@
 import * as T from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { camera as c } from '../config/settings'
+import { camera as c, dive } from '../config/settings'
 
-import { focusOffset, safeRadius } from './framing'
+import { followOrbit } from './framing'
+import type { DiveController } from '../simulation/DiveController'
 
 export interface CameraRig {
   view: T.PerspectiveCamera
-  update(depth: number, dt: number): void
+  update(sim: DiveController, dt: number): void
   resize(width: number, height: number): void
   reset(): void
   dispose(): void
@@ -17,6 +18,7 @@ export class OrbitCamera implements CameraRig {
   private orbitEye = new T.PerspectiveCamera()
   private controls: OrbitControls
 
+  private polar = new T.Spherical()
   private atDefault = true
   constructor(canvas: HTMLCanvasElement) {
     this.controls = new OrbitControls(this.orbitEye, canvas)
@@ -57,17 +59,25 @@ export class OrbitCamera implements CameraRig {
     orbit.enableDamping = true
     this.atDefault = true
   }
-  update(depth: number, dt: number) {
+  update(sim: DiveController, dt: number) {
+    const { depth, x, pitch } = sim
     this.controls.maxPolarAngle = Math.PI / 2 + T.MathUtils.smoothstep(depth, 0, 20) * 1.53
     this.controls.update(dt)
     const pos = this.view.position.copy(this.orbitEye.position)
+    // Only adjust the rendered orbit. Preserve the user's requested angles.
     const radius = pos.length()
-    pos.normalize()
-    const offset = focusOffset(pos.x, radius)
-    pos.multiplyScalar(Math.max(radius, safeRadius(pos.x, pos.y, pos.z, offset)))
-    pos.x += offset
-    pos.y += c.target[1] - depth
+    const polar = this.polar.setFromVector3(pos)
+    const immersion = T.MathUtils.smoothstep(depth, 0, dive.depths.Periscope)
+    const below = T.MathUtils.smoothstep(depth, dive.depths.Periscope, dive.depths.Submerged)
+    const cap = Math.asin(Math.min(1, Math.max(0, depth - c.target[1] - 2) / radius))
+    const elevation = Math.PI / 2 - polar.phi
+    const bias = 0.083 * immersion * (1 - below) * Math.cos(elevation)
+    const angle = T.MathUtils.lerp(elevation - bias, Math.min(elevation, cap), below)
+    polar.phi = Math.PI / 2 - angle
+    pos.setFromSpherical(polar)
+    followOrbit(pos, depth, x, pitch)
     this.view.quaternion.copy(this.orbitEye.quaternion)
+    this.view.rotateX(elevation - angle)
   }
   dispose() {
     this.controls.dispose()

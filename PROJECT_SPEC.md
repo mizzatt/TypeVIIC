@@ -38,26 +38,26 @@ For every significant modelling or rendering change, capture matching overview a
 
 Follow the [verification steps](AGENTS.md#every-significant-modelling-or-rendering-change). Report the comparison views, reference findings, measured performance across Low, Medium and High, remaining inaccuracies, visual limitations and checks that could not be completed. Automated tests establish only the properties they check. Claims of historical accuracy or photorealism require sufficient historical and visual evidence.
 
-## Implemented through Phase 2
+## Implemented through Phase 3
 
 - One procedural exterior in an animated ocean, with sunlight, sky, fog, wave motion, underwater colour and lighting. Maintain a full-viewport scene and compact controls for modes, state, depth, help, reset, fullscreen and three quality levels.
-- A damped external camera with bounded zoom, resize handling and a shared vessel model. Surface and Submerged are the two selectable destinations. Submerging and Surfacing are temporary states with conflicting requests locked out.
+- A damped external camera with bounded zoom, resize handling and a shared vessel model. Four selectable destinations share a controller. Submerging and Surfacing are temporary states with conflicting requests locked out.
 - The owner-approved baseline is 67.10 m overall, 6.20 m beam and 4.74 m calm-water draught. The pressure envelope is 50.50 m long with 4.70 m maximum diameter. Keep one world unit per metre and the existing axes.
 - Use the 1941 U-570 evidence as a comparison for the early configuration. The exterior remains an approximation. The six longitudinal zones and tapered pressure envelope are planning data only. See [historical evidence](HISTORICAL_REFERENCES.md) for derivation and open questions.
 
 The [bridge access study](docs/bridge-access.md) preserves separate side rungs, a shared open bridge and rear platform, and a closed hatch above the enclosed tower. Phase 4 will add climbing and validate the interior connection. Preserve historical restrictions on movement and avoid adding unsupported gates, floor openings or modern safety fittings.
 
-## Confirmed future requirements
-
 ### Operating modes and water interaction · Phase 3
 
-Offer four selectable operating modes, Surface running, Periscope depth, Submerged running and Deep running. Model a selected depth separately from transition progress. The existing 105 m demonstration setting does not prescribe these future depths.
+Surface running, Periscope depth, Submerged running and Deep running connect directly in every direction. Preserve continuous forward travel, variable speed, smooth pitch and stabilisation, visible water disturbance at the hull, bridge and scope, and depth-dependent lighting and visibility. The orbit camera stays available throughout.
 
-Show convincing dives and ascents with cinematic pitch, forward travel, wake, splash, foam, turbulence and progressive environmental changes. Keep controls available and prevent conflicting transitions. Preserve smooth browser operation.
+The [motion study](docs/phase-3.md) records the current settings. Periscope depth depends on the taller scope's modelled height. All four values are visual displacements below the calm surface. They imply no verified operating or safety limits.
+
+## Confirmed future requirements
 
 ### Free exploration · Phases 4 and 5
 
-Build connected, walkable compartments with first-person movement, collision detection and a switch between interior and exterior cameras. Maintain a coherent location relative to the moving submarine. Provide interactive hatches, ladders, lighting and equipment. Refine room layouts and fittings against documented evidence.
+Build connected, walkable compartments with first-person movement, collision detection and a switch between interior and exterior cameras. Maintain a coherent location relative to the moving submarine. Plan for a functional periscope camera aligned with the modelled optics. Provide interactive hatches, ladders, lighting and equipment. Refine room layouts and fittings against documented evidence.
 
 ### Audio and atmosphere · Phase 6
 
@@ -65,7 +65,7 @@ Add surface ambience, diesel and electric machinery sounds, animated machinery, 
 
 ### Optional cinematic scenarios · Phase 7
 
-Provide a user-controlled depth charge attack scenario for atmosphere. The visitor can start and stop it independently of normal exploration. Include muffled explosions, vibration, intensified hull creaking and optional visual disturbances. Stopping must remove the scenario effects and restore normal exploration at the user's current location without a restart. Preserve normal camera, depth and navigation behaviour. Never impose damage penalties, compulsory events or combat goals.
+Include an optional crash dive scenario, separate from normal changes of depth. Provide a user-controlled depth charge attack scenario for atmosphere. The visitor can start and stop it independently of normal exploration. Include muffled explosions, vibration, intensified hull creaking and optional visual disturbances. Stopping must remove the scenario effects and restore normal exploration at the user's current location without a restart. Preserve normal camera, depth and navigation behaviour. Never impose damage penalties, compulsory events or combat goals.
 
 ### Review and release · Phase 8
 

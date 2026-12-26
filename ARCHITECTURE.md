@@ -4,7 +4,7 @@
 
 One Three.js unit is one metre. The coordinate system is right-handed. The model origin lies halfway between the design endpoints at the calm surface. Looking forward, +X is bow, −X stern, +Y up, −Y down, +Z starboard and −Z port. Surface world Y is zero. The centreline is Z = 0. Local X stations run from −33.55 m to +33.55 m. The deepest hull station is Y = −4.74 m.
 
-Positive simulation depth moves the model toward negative world Y. Heave, roll about X and pitch about Z are visual offsets. The orbit follows the reference depth without inheriting roll or pitch. Keep future compartments in the local frame so they follow the same parent.
+Positive simulation depth moves the model toward negative world Y. Heave, roll about X and pitch about Z are visual offsets. The orbit follows travel and reference depth. Its focus follows the pitch of the offset station while the horizon remains level. Keep future compartments in the local frame so they follow the same parent.
 
 ## Runtime map
 
@@ -13,7 +13,7 @@ Positive simulation depth moves the model toward negative world Y. Heave, roll a
 | main.ts, app/Application.ts | Startup, frame timing, quality, resize, error handling and teardown |
 | app/World.ts | Scene ownership, one submarine root, motion and environment updates |
 | config/dimensions.ts | Physical baseline, hull stations, interpolation and fitting layout |
-| config/settings.ts | Environmental parameters, dive duration and depth, camera defaults and rendering presets |
+| config/settings.ts | Environmental parameters, speed, timing and depth targets, camera defaults and rendering presets |
 | rendering/Renderer.ts | WebGL 2 canvas, antialiasing, pixel density cap, shadows and draw call |
 | submarine/model.ts | Assemble one exterior from hull, saddles, casing, stern, tower, scopes and deck builders |
 | submarine/access.ts | Exterior steps, handholds, rail, shared upper floor with aperture and separate hatch cover builder |
@@ -22,7 +22,9 @@ Positive simulation depth moves the model toward negative world Y. Heave, roll a
 | submarine/parts.ts | Primitive construction, static batching by finish and procedural material variation |
 | environment/Environment.ts | Directional and hemisphere lighting, shadow map, fog, shared uniforms |
 | environment/ocean.ts, sky.ts, noise.ts | Nonuniform water grid, displacement, atmospheric shading and local tileable noise |
-| simulation/DiveController.ts | Authoritative state, progress, request validation and depth |
+| environment/Waterline.ts | Hull contact samples and wake history shared by water and spray |
+| environment/Spray.ts | Pooled spray and bubbles, repeating underwater particles |
+| simulation/DiveController.ts | Mode, destination, progress, travel, attitude and displacement |
 | camera/OrbitCamera.ts, framing.ts | CameraRig contract, damped orbit input, perspective correction and eye clearance |
 | ui/Interface.ts, ui/style.css | DOM bindings, status, settings, help, shortcuts and fullscreen |
 
@@ -30,17 +32,21 @@ The root HTML owns the canvas and controls. Desktop WebGL 2 and native popovers 
 
 ## Frame and state flow
 
-The UI requests a destination. Surface accepts only Submerged and goes through Submerging. Submerged accepts only Surface and goes through Surfacing. While busy, requests return false and the buttons are disabled. Depth is derived from elapsed time with a smooth polynomial and its reverse. The controller clamps at completion. Time steps are capped at half a second so returning to a suspended tab cannot skip an entire dive. Very slow rendering can extend wall-clock duration.
+The controller retains the last settled mode and a requested destination. Their depth difference sets the transition state. Identical, invalid or conflicting requests return false. Each frame advances by up to 0.5 seconds. Invalid steps leave the simulation unchanged. The duration depends on the two targets. A smoothstep between square roots of offset depths eases the waterline crossing. Speed follows a separate smoothstep whose exact integral advances distance, including any time left over after arrival. Pitch uses a signed squared sine envelope. The controller suppresses wave motion progressively down to periscope depth.
 
-Each frame advances the controller, positions the camera, updates the vessel and environment, synchronises the status and renders. Eye height controls the air-to-water blend. Vessel depth controls lighting and the fading swell motion. The visible camera follows a separate orbit input pose. A conservative box keeps the eye outside the hull at close range. A future camera can implement CameraRig without changing simulation state.
+The renderer rebases X every 2,048 m. Apply the same local shift to the model, camera, sky, ocean grid, lights and effects. Keep accumulated distance for passing waves and wake samples. Parent future interior geometry to the vessel root so it inherits travel, heave, roll and pitch. Local hull coordinates and the pressure envelope are unchanged.
+
+The camera computes a separate rendered pose from damped orbit input. The normal sight line lowers near periscope depth. At Submerged and Deep an elevation limit keeps distant orbits below water. Check clearance along the ray in the pitched frame. The eye's height blends air and water, while vessel depth changes illumination and fog. A future rig can implement CameraRig without changing the controller.
 
 ## Rendering and lifecycle
 
 The outer casing connects longitudinal stations by indexed strips. Small fittings use local mesh coordinates. Builders batch geometry by material once at startup. Moving equipment will need its own unmerged group. The pressure envelope is mathematical. No internal surfaces are drawn.
 
-Water and sky use custom display-colour shaders. A generated texture supplies waves and clouds. The surface suggests reflection and contact foam analytically. There is no offscreen reflection or refraction pass. Quality changes replace the grid, change the wave layers and reset the directional shadow map. Pixel density is capped at 0.75, 1 and 1.6 respectively. Shadows are off, 1024² or 2048². Settings last for the current page session.
+Water and sky use custom display-colour shaders. The waterline builder packs width, contact, vertical disturbance and tower contact into 160 samples across the length. A second strip stores bow, stern, bridge and scope intensity for the last 192 metres. Distance advects the strip, while shader falloff broadens and fades the wake. Spray launches from the sampled line and follows short ballistic paths. Entrained bubbles rise. Suspended particles wrap in a fading volume. Buffer sizes are fixed and preset changes adjust active counts.
 
-Teardown cancels animation, removes listeners and disposes controls, meshes, materials, the shared texture, shadows and renderer. Vite invokes teardown on hot replacement.
+A generated texture supplies waves and clouds. Analytical sky reflections and a short transparency blend at the camera crossing keep the surface inexpensive. There is no offscreen reflection or refraction pass. Quality changes replace the grid, change the wave layers and reset the directional shadow map. Pixel density is capped at 0.75, 1 and 1.6 respectively. Shadows are off, 1024² or 2048². Settings last for the current page session.
+
+Teardown cancels animation, removes listeners and disposes controls, meshes, materials, the noise and waterline textures, particle pools, shadows and renderer. Vite invokes teardown on hot replacement.
 
 ## Phase 2 geometry and validation
 

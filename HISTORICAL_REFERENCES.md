@@ -47,9 +47,19 @@ These are contiguous planning zones. The table does not imply six pressure-resis
 
 The [ladder and hatch review](docs/bridge-access.md) compares U-570 with the 1940 manual drawings, other boats and secondary research. The model places individual rungs on the port and starboard sides just ahead of the rear platform. The top rail continues to the screen. The count, offsets, symmetry and crouched transfer are provisional. U-570 inspection photo 9 documents the internal ladder only. The upper hatch and the proposed lower connection have separate roles. Confirm their exact alignment and the exterior fittings against dated close-ups and yard sections before implementing traversal.
 
+## Phase 3 movement and water
+
+| Component | Historical evidence | Reconstruction and limits |
+| --- | --- | --- |
+| Scope exposure | The [1940 preliminary manual](https://www.uboatarchive.net/Manual/Manual.htm), section A, principal dimensions, lists separate heights for the attack and search periscopes above the keel and fairing. The [U-570 general plan](https://www.uboatarchive.net/U-570/U-570GeneralPlanDavidTaylorHR.htm) shows their placement. | The existing shafts end at 9.35 m and 7.35 m above the calm waterline. The 0.95 m clearance to the taller shaft end is a viewing choice. The 0.04 m cap brings the exposed height to 0.99 m. These datums differ from the manual's keel datum. No historical scope extension or depth order is inferred. |
+| Hull and bridge contact | [Capture photograph 158](https://www.uboatarchive.net/U-570/U-570_158.jpg) shows interrupted white water along the narrow foredeck and beside the tower in rough seas. | Used to compare where water breaks along the casing. The simulated sea is calmer. The photo cannot establish wake angle, speed, spray intensity or the shape of a dive. The pitch-dependent contact strip approximates the existing geometry. |
+| Motion and underwater light | The general plan and inspection evidence constrain the vessel's outline. No timed dive sequence or measured underwater lighting was established from those materials. | All speeds, pitch curves, foam decay, water colour, visibility and timing are artistic settings. The four target depths describe visual displacement. The 105 m value from the former Submerged view now belongs to Deep. It implies no safety recommendation. |
+
+The [Phase 3 review](docs/phase-3.md) distinguishes the visual checks from these historical observations. All new effects are generated locally. No third-party images or models are distributed.
+
 ## Research queue
 
 1. Obtain a dimensioned early yard lines plan and frame schedule. Check the datum, deck sheer, body offsets, tank intersections, keel, shafts, guards, rudders and propeller profiles. Record sheet identifiers, revision dates and reproduction rights.
 2. Correlate dated port and starboard views. Casing slots are dark surface details with estimated sizes, spacing and bank counts. Exhaust outlets, the starboard anchor placement, marker buoys, hatch shapes, bridge fittings, rails, periscope extension, colours and weathering are illustrative. Confirm which details differ by yard or refit.
 3. Check pressure end caps, frames, bulkheads, lining, battery wells, access trunks and escape paths before Phase 4. A passing geometry test establishes internal consistency only.
-4. Retain explicit labels for artistic choices. Waves, light attenuation, trim, the 105 m demonstration displacement and nine-second transition do not describe historical operating practice.
+4. Retain explicit labels for artistic choices. Seek dated film or a timed photographic sequence with known trim and sea state before revising the motion estimates.

@@ -1,6 +1,6 @@
 # Development roadmap
 
-Phases 1 and 2 are implemented. The remaining milestones are confirmed future scope. Apply the [historical and visual standards](PROJECT_SPEC.md#standards-for-every-phase) throughout all eight phases. Capture baseline views before each significant modelling or rendering change and follow the [visual verification steps](AGENTS.md#every-significant-modelling-or-rendering-change).
+Phases 1 to 3 are implemented. The remaining milestones are confirmed future scope. Apply the [historical and visual standards](PROJECT_SPEC.md#standards-for-every-phase) throughout all eight phases. Capture baseline views before each significant modelling or rendering change and follow the [visual verification steps](AGENTS.md#every-significant-modelling-or-rendering-change).
 
 ## Phase 1 · Exterior and environment foundation — implemented
 
@@ -17,18 +17,21 @@ Phases 1 and 2 are implemented. The remaining milestones are confirmed future sc
 - [x] Review [bridge access](docs/bridge-access.md), correct the obstructed side routes and check the closed upper hatch against the proposed control-room connection.
 - [ ] Research follow-up across later phases includes yard-specific hull offsets, opening patterns, fittings, exact compartment boundaries and validation against dated views. See [research queue](HISTORICAL_REFERENCES.md#research-queue).
 
-## Phase 3 · Expanded depth states, cinematic movement and water interaction — next
+## Phase 3 · Expanded depth states, cinematic movement and water interaction — implemented
 
-- [ ] Make Surface running, Periscope depth, Submerged running and Deep running selectable. Keep operating modes distinct from transition states.
-- [ ] Animate cinematic pitch, forward movement, dives and ascents with progressive changes in light, water and visibility.
-- [ ] Add wake, splash, foam and turbulence matched to movement. Keep scope visual and browser-friendly. Engineering-accurate procedures are unnecessary.
-- [ ] Test every directed mode change, input locking, camera tracking, waterline crossings and performance across graphics presets.
+- [x] Make Surface running, Periscope depth, Submerged running and Deep running selectable. Keep operating modes distinct from transition states.
+- [x] Animate cinematic pitch, forward movement, dives and ascents with progressive changes in light, water and visibility.
+- [x] Add wake, splash, foam and turbulence matched to movement. Keep scope visual and browser-friendly. Engineering-accurate procedures are unnecessary.
+- [x] Test every directed mode change, input locking, camera tracking, waterline crossings and performance across graphics presets.
 
-## Phase 4 · Interior structure, first-person movement, collision and cameras
+See [Phase 3 evidence and limitations](docs/phase-3.md). Check frame times on desktop GPUs during subsequent visual work.
+
+## Phase 4 · Interior structure, first-person movement, collision and cameras — next
 
 - [ ] Validate the pressure envelope and passage dimensions before creating connected, walkable rooms.
 - [ ] Support free first-person movement, collisions, safe hatch and ladder traversal and switching between interior and exterior cameras on a moving boat.
 - [ ] Implement climbing and descent on both sides, including a crouched transfer under the top rail. Validate reach, camera, lid swing and clearances through the enclosed tower and lower hatch.
+- [ ] Add a functional periscope camera tied to the scope head and preserve the visitor's position when returning to the interior.
 
 ## Phase 5 · Detailed interior modelling and equipment interaction
 
@@ -42,6 +45,7 @@ Phases 1 and 2 are implemented. The remaining milestones are confirmed future sc
 
 ## Phase 7 · Optional cinematic scenarios
 
+- [ ] Include an optional crash dive scenario independent of ordinary depth changes.
 - [ ] Allow the visitor to start or stop a depth charge attack independently of exploration.
 - [ ] Include muffled explosions, vibration, hull creaking and optional visual disturbances.
 - [ ] Restore normal exploration immediately on stop without a restart or location change. Test repeated starts and stops in both cameras, including during movement.
