@@ -17,3 +17,17 @@ export function safeRadius(x: number, y: number, z: number, focusX: number) {
   const vertical = y < 0 ? boat.draught + camera.target[1] + clearance : camera.minRadius
   return Math.min(end / Math.abs(x), side / Math.abs(z), vertical / Math.abs(y))
 }
+
+// Extend the local orbit if necessary for clearance in the pitched frame,
+// then shift both the focus and the eye with the boat.
+export function followOrbit(eye: import('three').Vector3, depth: number, x: number, pitch: number) {
+  const radius = eye.length()
+  eye.normalize()
+  const offset = focusOffset(eye.x, radius)
+  const c = Math.cos(pitch),
+    s = Math.sin(pitch)
+  const safe = safeRadius(eye.x * c + eye.y * s, eye.y * c - eye.x * s, eye.z, offset)
+  eye.multiplyScalar(Math.max(radius, safe))
+  eye.x += x + offset * c
+  eye.y += camera.target[1] - depth + offset * s
+}

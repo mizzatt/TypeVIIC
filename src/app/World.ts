@@ -1,7 +1,7 @@
 import * as T from 'three'
 import { createSubmarine } from '../submarine/model'
 import { Environment } from '../environment/Environment'
-import { ocean } from '../config/settings'
+import type { DiveController } from '../simulation/DiveController'
 
 export class World {
   scene = new T.Scene()
@@ -10,12 +10,10 @@ export class World {
   constructor() {
     this.scene.add(this.model)
   }
-  update(t: number, depth: number, eyeY: number) {
-    const motion = 1 - T.MathUtils.smoothstep(depth, 0, 10)
-    this.model.position.y = -depth + motion * ocean.heave * Math.sin(t * 0.84)
-    this.model.rotation.x = motion * ocean.roll * Math.sin(t * 0.77)
-    this.model.rotation.z = motion * ocean.pitch * Math.sin(t * 0.56)
-    this.environment.update(t, depth, eyeY)
+  update(sim: DiveController, dt: number, eyeY: number) {
+    this.model.position.set(sim.x, sim.y, 0)
+    this.model.rotation.set(sim.roll, 0, sim.pitch, 'ZXY')
+    this.environment.update(sim, dt, eyeY)
   }
   dispose() {
     this.environment.dispose()

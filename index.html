@@ -74,15 +74,22 @@
     <footer>
       <div class="status">
         <div><i></i><strong id="state" role="status">Surface</strong></div>
-        <div class="depth">Depth <span id="depth">0.0 m</span></div>
+        <div class="depth">Depth <span id="depth">0.0 m</span><span id="progress"></span></div>
       </div>
       <div class="modes" role="group" aria-label="Running mode">
         <button id="surface" aria-pressed="true">
           <svg><path d="M2 12q2.5-3 5 0t5 0 5 0 5 0M2 17q2.5-3 5 0t5 0 5 0 5 0M5 7h14" /></svg
           >Surface
         </button>
+        <button id="periscope" aria-pressed="false">
+          <svg><path d="M2 11q2.5-3 5 0t5 0 5 0 5 0M10 17V5q0-2 2-2h4v3h-3v11M5 18h14" /></svg
+          >Periscope
+        </button>
         <button id="submerged" aria-pressed="false">
-          <svg><path d="M2 6q2.5-3 5 0t5 0 5 0 5 0M12 10v10m-5-5 5 5 5-5" /></svg>Submerged
+          <svg><path d="M2 6q2.5-3 5 0t5 0 5 0 5 0M6 16h12m-8-1v-3h3v3" /></svg>Submerged
+        </button>
+        <button id="deep" aria-pressed="false">
+          <svg><path d="M2 4q2.5-3 5 0t5 0 5 0 5 0M7 9l5 4 5-4m-10 6 5 4 5-4" /></svg>Deep
         </button>
       </div>
       <div class="hints">
