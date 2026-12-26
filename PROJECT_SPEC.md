@@ -13,6 +13,8 @@ The owner expects Codex tasks to handle development, testing and maintenance. Ke
 - The owner-approved baseline is 67.10 m overall, 6.20 m beam and 4.74 m calm-water draught. The pressure envelope is 50.50 m long with 4.70 m maximum diameter. Keep one world unit per metre and the existing axes.
 - Use the 1941 U-570 evidence as a comparison for the early configuration. The exterior remains an approximation. The six longitudinal zones and tapered pressure envelope are planning data only. See [historical evidence](HISTORICAL_REFERENCES.md) for derivation and open questions.
 
+The [bridge access study](docs/bridge-access.md) preserves separate side rungs, a shared open bridge and rear platform, and a closed hatch above the enclosed tower. Phase 4 will add climbing and validate the interior connection. Preserve historical restrictions on movement and avoid adding unsupported gates, floor openings or modern safety fittings.
+
 ## Confirmed future requirements
 
 ### Operating modes and water interaction · Phase 3

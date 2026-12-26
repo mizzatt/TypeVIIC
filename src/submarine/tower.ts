@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { boat, section } from '../config/dimensions.ts'
 import { Parts, paint as p, type Point } from './parts.ts'
+import { bridgeFloor, casingFlare, climbingRungs, platformRail } from './access.ts'
 import { strip } from './loft.ts'
 
 export function tower(m: Parts) {
@@ -12,7 +13,9 @@ export function tower(m: Parts) {
     [-2.25, 0.34],
     [-1.7, 0.48],
     [-0.7, 0.56],
-    [0.25, 0.69],
+    [0, boat.access.neckHalfWidth],
+    [0.7, boat.access.neckHalfWidth],
+    [boat.access.screenX, boat.access.screenZ],
     [1.25, beam * 0.46],
     [2.25, beam * 0.5],
     [3.32, 1],
@@ -20,14 +23,27 @@ export function tower(m: Parts) {
     [4.4, 0.41],
     [front, 0],
   ]
-  const shoulder = plan.slice(4)
+  // Meet the underside of the floor without overlapping its vertical rim.
+  const floorBase = platform - boat.access.hatch.plate
+  // The aft intake extends a little beyond the circular platform.
+  strip(
+    m,
+    plan
+      .filter(([x]) => x <= basketX)
+      .map(([x, w]) => [
+        [x, floorBase, -w],
+        [x, floorBase, w],
+      ]),
+    p.bridge,
+  )
+  const shoulder = plan.slice(plan.findIndex(([x]) => x === boat.access.screenX))
   const rail = (a: Point, b: Point, r = 0.028) => m.rod(p.rail, a, b, r)
   for (const s of [-1, 1]) {
     const body = plan.map(([x, w]): Point[] => [
-      [x, platform, w * s],
+      [x, floorBase, w * s],
       [x, platform - 0.15, w * s],
-      [x, deck + 0.21, w * s * 1.06],
-      [x, deck - 0.05, w * s * 1.17],
+      [x, deck + 0.21, w * s * casingFlare(deck + 0.21, deck)],
+      [x, deck - 0.05, w * s * casingFlare(deck - 0.05, deck)],
     ])
     strip(m, s > 0 ? body : body.reverse(), p.bridge)
     const wall = shoulder.map(([x, w]): Point[] => [
@@ -43,28 +59,19 @@ export function tower(m: Parts) {
       m.rod(p.plank, [a, top, b * s * 1.025], [x, top, w * s * 1.025], 0.049)
       rail([a, top - 0.2, b * s * 1.065], [x, top - 0.2, w * s * 1.065], 0.045)
     }
-    // Open aft passage, with a ladder alongside the air trunk.
-    for (const x of [-0.56, -0.18]) m.post(p.rail, x, deck, s * 0.79, 1.93, 0.029)
-    for (let i = 0; i < 7; i++)
-      rail([-0.56, deck + 0.22 + i * 0.27, s * 0.79], [-0.18, deck + 0.22 + i * 0.27, s * 0.79])
-    for (const h of [1.4, 2.9]) rail([-0.37, h, s * 0.48], [-0.37, h, s * 0.8])
+    climbingRungs(m, s)
     m.box(p.trim, [2.24, platform - 0.34, s * 1.105], [1.24, 0.42, 0.135])
     for (let i = 0; i < 11; i++)
       m.box(p.steel, [1.7 + i * 0.108, platform - 0.34, s * 1.175], [0.036, 0.37, 0.028])
+    // Turn the horizontal grab back into the casing before the rung bank.
+    rail([0.91, 2.32, s * 0.9], [0.91, 2.32, s * 1.11], 0.018)
+    rail([0.91, 2.32, s * 1.11], [1.2, 2.32, s * 1.22], 0.018)
     rail([1.2, 2.32, s * 1.22], [3.22, 2.32, s * 1.22])
     for (const x of [1.2, 2.2, 3.22]) rail([x, 2.32, s * 0.98], [x, 2.32, s * 1.22])
     m.box(p.steel, [1.22, 3.79, s * 1.045], [0.48, 0.42, 0.23])
     m.box(p.hole, [1.22, 3.84, s * 1.165], [0.32, 0.16, 0.024])
-    m.post(p.rail, 0.27, platform, s * 0.68, top - platform + 0.09, 0.048)
   }
-  strip(
-    m,
-    plan.map(([x, w]) => [
-      [x, platform, -w],
-      [x, platform, w],
-    ]),
-    p.deck,
-  )
+  bridgeFloor(m, plan)
   // Streamlined housing leading down to the deck ahead of the fairwater.
   m.add(p.bridge, new T.CylinderGeometry(0.46, 1, 0.82, 32).scale(0.96, 1, 0.52), [
     4.59,
@@ -72,17 +79,7 @@ export function tower(m: Parts) {
     0,
   ])
   m.post(p.rail, 4.92, deck + 0.8, 0, 0.09, 0.24)
-  m.post(p.steel, basketX, platform - 0.19, 0, 0.19, 1.33, 1.54, 36)
-  m.post(p.deck, basketX, platform, 0, 0.035, 1.52, 1.52, 36)
-  const point = (i: number, h: number): Point => {
-    const a = 0.51 + (i * (2 * Math.PI - 1.02)) / 16
-    const r = 1.51 + h * 0.25
-    return [basketX + r * Math.cos(a), platform + h, r * Math.sin(a)]
-  }
-  for (let i = 0; i <= 16; i++) {
-    rail(point(i, 0), point(i, 1.07))
-    if (i) for (const h of [0.53, 1.07]) rail(point(i - 1, h), point(i, h))
-  }
+  platformRail(m)
   m.post(p.rail, basketX, platform, 0, 0.82, 0.23, 0.095)
   m.box(p.trim, [basketX, platform + 0.92, 0], [0.78, 0.22, 0.21])
   m.rod(
@@ -108,6 +105,11 @@ export function scopes(m: Parts) {
   }
   m.post(p.trim, 3.24, platform, 0.71, 2.15, 0.064)
   m.add(p.rail, new T.TorusGeometry(0.41, 0.034, 8, 32), [3.24, platform + 2.55, 0.71])
-  m.post(p.steel, 2.52, platform, 0, 1.18, 0.13)
-  m.box(p.trim, [2.52, platform + 1.26, 0], [0.27, 0.17, 0.42])
+  // The sight column is ahead of the hatch. Its aft grip faces the climber.
+  const x = boat.access.sightX
+  m.post(p.steel, x, platform, 0, 1.18, 0.13)
+  m.box(p.trim, [x, platform + 1.26, 0], [0.27, 0.17, 0.42])
+  m.post(p.rail, x - 0.23, platform + 0.45, 0, 0.53, 0.014)
+  for (const h of [0.45, 0.98])
+    m.rod(p.rail, [x - 0.23, platform + h, 0], [x - 0.12, platform + h, 0], 0.014)
 }

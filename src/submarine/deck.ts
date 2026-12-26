@@ -61,7 +61,11 @@ export function deck(m: Parts) {
       m.post(p.black, x, y + 0.23, s * 0.36, 0.05, 0.13)
     }
     m.rod(p.rail, [-30.1, section(-30.1)[3], s * 0.48], [-30.5, 1.68, s * 0.46], 0.041)
-    aerial(m, [-30.5, 1.68, s * 0.46], [0.27, boat.bridge.top + 0.09, s * 0.68])
+    aerial(
+      m,
+      [-30.5, 1.68, s * 0.46],
+      [boat.access.screenX, boat.bridge.top, s * boat.access.screenZ],
+    )
   }
   // Foredeck capstan and a simple stem post. No net cutter on the inspection boat.
   const capstan = section(25)[3]

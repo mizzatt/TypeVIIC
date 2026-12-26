@@ -1,3 +1,4 @@
+import { hatchCover } from './access.ts'
 import { saddles } from './saddles.ts'
 import { casing } from './casing.ts'
 import { Parts } from './parts.ts'
@@ -13,6 +14,7 @@ export function createSubmarine() {
   casing(parts)
   stern(parts)
   tower(parts)
+  hatchCover(parts)
   scopes(parts)
   deck(parts)
   return parts.finish()

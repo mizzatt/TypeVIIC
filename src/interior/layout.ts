@@ -20,3 +20,13 @@ export const compartments = [
   { id: 'forward-quarters-and-radio', aft: 5.7, forward: 13.2 },
   { id: 'forward-torpedoes', aft: 13.2, forward: pressureForward },
 ] as const
+
+// Provisional link through the enclosed conning tower. The lower connection
+// reserves a position on the pressure crown only. No lower opening is cut.
+const { x, z, radius } = boat.access.hatch
+const crown = pressureSection(x)!
+export const bridgeLink = {
+  upper: { x, y: boat.bridge.platform, z, radius },
+  lower: { x, y: crown.centerY + Math.sqrt(crown.radius ** 2 - z ** 2), z },
+  destination: compartments.find((c) => c.id === 'control')!,
+}
