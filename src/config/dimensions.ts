@@ -36,6 +36,11 @@ export const boat = {
   railHeight: 0.86,
   anchorX: 29.52,
   deckGunX: 7.7,
+  // Static display poses, measured from each mounting surface.
+  deckGunHeight: 1.29,
+  platformGunHeight: 1.47,
+  insulator: { length: 0.152, radius: 0.051 },
+  shaftRoot: { x: -21.2, y: -2.18, offset: 0.73 },
   shaftOffset: 1.22,
   propellerRadius: 0.81,
   propellerX: -27.85,

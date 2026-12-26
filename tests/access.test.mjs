@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { Box3, Raycaster, Triangle, Vector3 } from 'three'
+import { clear } from './clearance.mjs'
+import { Raycaster, Vector3 } from 'three'
 import { boat, section } from '../src/config/dimensions.ts'
 import { bridgeLink, pressureSection } from '../src/interior/layout.ts'
 import { createSubmarine } from '../src/submarine/model.ts'
@@ -8,6 +9,7 @@ import { Parts } from '../src/submarine/parts.ts'
 import { scopes, tower } from '../src/submarine/tower.ts'
 
 const model = createSubmarine()
+model.updateMatrixWorld()
 const { platform } = boat.bridge
 const { rungCount, rungX, hatch } = boat.access
 const deck = section(rungX)[3]
@@ -15,23 +17,6 @@ const deck = section(rungX)[3]
 function firstHit(object, origin, direction) {
   return new Raycaster(new Vector3(...origin), new Vector3(...direction)).intersectObject(object)[0]
     ?.point
-}
-
-// Inspect triangles after material batching so the check includes rigging,
-// deck furniture, the closed hatch and even thin rails crossing the path.
-function clear(object, label, a, b) {
-  const box = new Box3().setFromPoints([new Vector3(...a), new Vector3(...b)])
-  const face = new Triangle()
-  for (const mesh of object.children) {
-    const { index, attributes } = mesh.geometry
-    for (let i = 0; i < index.count; i += 3) {
-      mesh.getVertexPosition(index.getX(i), face.a)
-      mesh.getVertexPosition(index.getX(i + 1), face.b)
-      mesh.getVertexPosition(index.getX(i + 2), face.c)
-      if (box.intersectsTriangle(face))
-        assert.fail(label + ' blocked near ' + face.getMidpoint(new Vector3()).toArray())
-    }
-  }
 }
 
 for (const [side, s] of [
@@ -60,6 +45,10 @@ for (const [side, s] of [
   test(side + ' deck, climb, crouched transfer and both upper routes are unobstructed', () => {
     const check = (label, x0, x1, y0, y1, z0, z1) =>
       clear(model, label, [x0, y0, s * z0], [x1, y1, s * z1])
+    // Side-on squeeze between the flared casing and the rail. Phase 4
+    // still needs an articulated body and reach check here.
+    check('beside fairwater', 0.7, 5, 1.32, 2.96, 1.26, 1.54)
+    check('beside deck gun', 6.5, 9.05, 1.27, 3.02, 0.97, 1.43)
     check('approach from aft', -2.4, 0.7, 1.23, 2.84, 1.04, 1.51)
     check('climb', 0.22, 0.7, 1.23, 4.12, 1.02, 1.5)
     check('under top rail', 0.22, 0.7, 3.095, 4.15, 0.23, 1.5)

@@ -38,7 +38,7 @@ For every significant modelling or rendering change, capture matching overview a
 
 Follow the [verification steps](AGENTS.md#every-significant-modelling-or-rendering-change). Report the comparison views, reference findings, measured performance across Low, Medium and High, remaining inaccuracies, visual limitations and checks that could not be completed. Automated tests establish only the properties they check. Claims of historical accuracy or photorealism require sufficient historical and visual evidence.
 
-## Implemented through Phase 3
+## Implemented through Phase 3.5
 
 - One procedural exterior in an animated ocean, with sunlight, sky, fog, wave motion, underwater colour and lighting. Maintain a full-viewport scene and compact controls for modes, state, depth, help, reset, fullscreen and three quality levels.
 - A damped external camera with bounded zoom, resize handling and a shared vessel model. Four selectable destinations share a controller. Submerging and Surfacing are temporary states with conflicting requests locked out.
@@ -52,6 +52,12 @@ The [bridge access study](docs/bridge-access.md) preserves separate side rungs, 
 Surface running, Periscope depth, Submerged running and Deep running connect directly in every direction. Preserve continuous forward travel, variable speed, smooth pitch and stabilisation, visible water disturbance at the hull, bridge and scope, and depth-dependent lighting and visibility. The orbit camera stays available throughout.
 
 The [motion study](docs/phase-3.md) records the current settings. Periscope depth depends on the taller scope's modelled height. All four values are visual displacements below the calm surface. They imply no verified operating or safety limits.
+
+### Exterior detail and animation · Phase 3.5
+
+Keep both gun models as static museum displays. Exclude firing, targeting and functional mechanisms. Preserve the single early aft platform, continuous top rail and the clearances around the aerials, grab rails and deck paths. Check against the [matched views](docs/phase-35.md) when revising fittings or surface finishes.
+
+Keep both propellers independent of the static hull. Rotate around their inclined local shafts, tops moving outboard during forward travel. Use the existing smooth travel signal across all four modes, with restrained particle trails below water. Rotation and wash convey movement visually. No propulsion calculations or additional controls are required.
 
 ## Confirmed future requirements
 

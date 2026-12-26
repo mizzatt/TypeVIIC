@@ -24,6 +24,10 @@ Prioritise historical accuracy, realistic rendering and immersive exploration. A
 - Improve natural light and colour, environmental reflections, contact shadows, ambient occlusion, water interaction, wet surfaces, underwater light attenuation and visibility. Preserve browser performance.
 - Use external textures and detailed 3D assets where they materially improve the result. Verify redistribution rights for every external asset before inclusion. Document its source, creator, licence, permitted uses and required credits. Include applicable notices in distributed builds.
 
+### Exterior continuity
+
+Keep the gun displays static. Preserve the independent local shaft axes, accumulated travel signal and clear passage around the tower. Before changing the exterior, consult [Phase 3.5 views and settings](docs/phase-35.md) and repeat the relevant checks in tests/access.test.mjs and tests/exterior.test.mjs. Keep close inspection cameras separate from visitor controls.
+
 ### Every significant modelling or rendering change
 
 1. **Before editing**, capture the affected area in context and close up. Record camera position, target, field of view, viewport, lighting, depth, motion state and graphics preset so the views can be repeated.
