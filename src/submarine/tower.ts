@@ -1,80 +1,113 @@
 import * as T from 'three'
-import { boat } from '../config/dimensions'
-import { Parts, paint as p, type Point } from './parts'
+import { boat, section } from '../config/dimensions.ts'
+import { Parts, paint as p, type Point } from './parts.ts'
+import { strip } from './loft.ts'
 
 export function tower(m: Parts) {
-  const { top, platform, beam, length } = boat.bridge
-  const shell = (
-    x: number,
-    y: number,
-    h: number,
-    l: number,
-    w: number,
-    c: number,
-    taper = 1,
-    open = false,
-  ) =>
-    m.add(c, new T.CylinderGeometry(taper, 1, h, 44, 1, open).scale(l / 2, 1, w / 2), [
-      x,
-      y + h / 2,
-      0,
-    ])
-  shell(-0.36, 1.58, platform - 1.58, length, beam, p.bridge, 0.92)
-  shell(-0.43, 1.6, 0.19, length + 0.32, beam + 0.22, p.steel, 0.94)
-  shell(-0.22, platform - 0.14, 0.16, 5.9, beam, p.steel)
-  shell(0.45, platform, top - platform, 4.29, 1.91, p.bridge, 1.03, true)
-  shell(0.45, top - 0.21, 0.11, 4.53, 2.11, p.steel, 1, true)
-  shell(0.45, top, 0.09, 4.51, 2.11, p.trim, 1, true)
-  shell(0.45, top - 0.045, 0.085, 4.52, 2.12, p.plank, 1, true)
-  shell(0.45, platform, 0.05, 4.28, 1.9, p.black)
+  const { aft, front, top, platform, beam, basketX } = boat.bridge
+  const deck = section(1)[3]
+  // Aft intake casing, saddle below the platform and the fuller bridge face.
+  const plan = [
+    [aft, 0],
+    [-2.25, 0.34],
+    [-1.7, 0.48],
+    [-0.7, 0.56],
+    [0.25, 0.69],
+    [1.25, beam * 0.46],
+    [2.25, beam * 0.5],
+    [3.32, 1],
+    [3.95, 0.74],
+    [4.4, 0.41],
+    [front, 0],
+  ]
+  const shoulder = plan.slice(4)
+  const rail = (a: Point, b: Point, r = 0.028) => m.rod(p.rail, a, b, r)
   for (const s of [-1, 1]) {
-    for (let i = 0; i < 5; i++) {
-      const x = 0.56 + i * 0.37
-      const z = s * 0.978 * Math.sqrt(1 - ((x - 0.45) / 2.2) ** 2)
-      m.box(p.hole, [x, top - 0.49, z], [0.216, 0.115, 0.044], s * (x - 0.45) * 0.27)
+    const body = plan.map(([x, w]): Point[] => [
+      [x, platform, w * s],
+      [x, platform - 0.15, w * s],
+      [x, deck + 0.21, w * s * 1.06],
+      [x, deck - 0.05, w * s * 1.17],
+    ])
+    strip(m, s > 0 ? body : body.reverse(), p.bridge)
+    const wall = shoulder.map(([x, w]): Point[] => [
+      [x, top, w * s * 1.025],
+      [x, top - 0.18, w * s * 1.065],
+      [x, top - 0.22, w * s],
+      [x, platform, w * s],
+    ])
+    strip(m, s > 0 ? wall : wall.reverse(), p.bridge)
+    for (let i = 1; i < shoulder.length; i++) {
+      const [a, b] = shoulder[i - 1],
+        [x, w] = shoulder[i]
+      m.rod(p.plank, [a, top, b * s * 1.025], [x, top, w * s * 1.025], 0.049)
+      rail([a, top - 0.2, b * s * 1.065], [x, top - 0.2, w * s * 1.065], 0.045)
     }
-    for (let i = 0; i < 8; i++)
-      m.rod(p.trim, [-1.59, 1.98 + i * 0.296, s * 0.98], [-1.17, 1.98 + i * 0.296, s * 1.03], 0.026)
-    for (const x of [-1.61, -1.16]) m.post(p.rail, x, 1.84, s * 1.01, 2.63, 0.028)
+    // Open aft passage, with a ladder alongside the air trunk.
+    for (const x of [-0.56, -0.18]) m.post(p.rail, x, deck, s * 0.79, 1.93, 0.029)
     for (let i = 0; i < 7; i++)
-      m.box(
-        p.trim,
-        [0.31 + i * 0.146, 3.91, s * 0.94 - i * s * 0.022],
-        [0.066, 0.22, 0.056],
-        s * 0.16,
-      )
-    m.rod(p.rail, [-1.5, 3.5, s * 1.031], [1.34, 3.5, s * 0.94], 0.034)
-    m.box(p.steel, [-0.68, 4.86, s * 1.01], [0.51, 0.45, 0.23])
-    m.box(p.hole, [-0.68, 4.9, s * 1.13], [0.33, 0.18, 0.024])
-    m.post(p.rail, -1.27, platform, s * 0.66, 1.62, 0.046)
+      rail([-0.56, deck + 0.22 + i * 0.27, s * 0.79], [-0.18, deck + 0.22 + i * 0.27, s * 0.79])
+    for (const h of [1.4, 2.9]) rail([-0.37, h, s * 0.48], [-0.37, h, s * 0.8])
+    m.box(p.trim, [2.24, platform - 0.34, s * 1.105], [1.24, 0.42, 0.135])
+    for (let i = 0; i < 11; i++)
+      m.box(p.steel, [1.7 + i * 0.108, platform - 0.34, s * 1.175], [0.036, 0.37, 0.028])
+    rail([1.2, 2.32, s * 1.22], [3.22, 2.32, s * 1.22])
+    for (const x of [1.2, 2.2, 3.22]) rail([x, 2.32, s * 0.98], [x, 2.32, s * 1.22])
+    m.box(p.steel, [1.22, 3.79, s * 1.045], [0.48, 0.42, 0.23])
+    m.box(p.hole, [1.22, 3.84, s * 1.165], [0.32, 0.16, 0.024])
+    m.post(p.rail, 0.27, platform, s * 0.68, top - platform + 0.09, 0.048)
   }
-  // Aft gun platform and open safety rail
-  m.post(p.steel, -3, platform - 0.22, 0, 0.22, 1.22, 1.37, 36)
-  m.post(p.deck, -3, platform, 0, 0.04, 1.33, 1.33, 36)
+  strip(
+    m,
+    plan.map(([x, w]) => [
+      [x, platform, -w],
+      [x, platform, w],
+    ]),
+    p.deck,
+  )
+  // Streamlined housing leading down to the deck ahead of the fairwater.
+  m.add(p.bridge, new T.CylinderGeometry(0.46, 1, 0.82, 32).scale(0.96, 1, 0.52), [
+    4.59,
+    deck + 0.39,
+    0,
+  ])
+  m.post(p.rail, 4.92, deck + 0.8, 0, 0.09, 0.24)
+  m.post(p.steel, basketX, platform - 0.19, 0, 0.19, 1.33, 1.54, 36)
+  m.post(p.deck, basketX, platform, 0, 0.035, 1.52, 1.52, 36)
+  const point = (i: number, h: number): Point => {
+    const a = 0.51 + (i * (2 * Math.PI - 1.02)) / 16
+    const r = 1.51 + h * 0.25
+    return [basketX + r * Math.cos(a), platform + h, r * Math.sin(a)]
+  }
   for (let i = 0; i <= 16; i++) {
-    const point = (j: number, h: number): Point => {
-      const a = 0.73 + (j * (2 * Math.PI - 1.46)) / 16
-      return [-3 + 1.35 * Math.cos(a), platform + h, 1.35 * Math.sin(a)]
-    }
-    m.rod(p.rail, point(i, 0), point(i, 1.03), 0.027)
-    if (i) for (const h of [0.48, 1.03]) m.rod(p.rail, point(i - 1, h), point(i, h), 0.029)
+    rail(point(i, 0), point(i, 1.07))
+    if (i) for (const h of [0.53, 1.07]) rail(point(i - 1, h), point(i, h))
   }
-  m.post(p.rail, -3, platform, 0, 0.98, 0.24, 0.09)
-  m.box(p.trim, [-3, 5.4, 0], [0.84, 0.25, 0.23])
-  m.rod(p.black, [-3.33, 5.4, 0], [-4.73, 5.95, 0], 0.073, 0.043)
-  m.box(p.black, [-3.19, 5.57, 0.13], [0.29, 0.34, 0.12])
+  m.post(p.rail, basketX, platform, 0, 0.82, 0.23, 0.095)
+  m.box(p.trim, [basketX, platform + 0.92, 0], [0.78, 0.22, 0.21])
+  m.rod(
+    p.black,
+    [basketX - 0.33, platform + 0.92, 0],
+    [basketX - 1.65, platform + 1, 0],
+    0.065,
+    0.036,
+  )
+  m.box(p.black, [basketX - 0.18, platform + 1.09, 0.13], [0.26, 0.33, 0.12])
 }
 
 export function scopes(m: Parts) {
-  for (const { x, top } of boat.scopes) {
-    m.post(p.steel, x, 4.32, 0, 1.83, 0.36, 0.26)
-    m.post(p.rail, x, 6.15, 0, 0.98, 0.216, 0.145)
-    m.post(p.silver, x, 7.13, 0, top - 7.13, 0.106, 0.077)
-    m.post(p.black, x, top - 0.19, 0, 0.23, 0.107)
-    m.box(p.rail, [x + 0.071, top - 0.055, 0], [0.171, 0.156, 0.131])
-    for (const y of [5.94, 6.22, 7.12]) m.ring(p.trim, [x, y, 0], y > 7 ? 0.15 : 0.25, 0.032)
+  const { platform, top } = boat.bridge
+  for (const { x, top: tip } of boat.scopes) {
+    m.post(p.steel, x, platform, 0, top - platform + 0.26, 0.34, 0.24)
+    m.post(p.rail, x, top + 0.26, 0, 0.86, 0.21, 0.135)
+    m.post(p.silver, x, top + 1.12, 0, tip - top - 1.12, 0.094, 0.058)
+    m.post(p.black, x, tip - 0.19, 0, 0.23, 0.081)
+    m.box(p.rail, [x + 0.05, tip - 0.055, 0], [0.135, 0.136, 0.111])
+    for (const y of [top + 0.16, top + 0.3, top + 1.11])
+      m.ring(p.trim, [x, y, 0], y > top + 1 ? 0.14 : 0.24, 0.028)
   }
-  m.post(p.trim, -1.04, 4.44, 0.51, 2.11, 0.064)
-  m.add(p.rail, new T.TorusGeometry(0.33, 0.037, 8, 26), [-1.04, 6.83, 0.51])
-  m.post(p.rail, 1.78, 4.39, -0.24, 1.95, 0.104)
+  m.post(p.trim, 3.24, platform, 0.71, 2.15, 0.064)
+  m.add(p.rail, new T.TorusGeometry(0.41, 0.034, 8, 32), [3.24, platform + 2.55, 0.71])
+  m.post(p.steel, 2.52, platform, 0, 1.18, 0.13)
+  m.box(p.trim, [2.52, platform + 1.26, 0], [0.27, 0.17, 0.42])
 }

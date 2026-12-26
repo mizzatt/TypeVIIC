@@ -1,29 +1,52 @@
-# Roadmap
+# Development roadmap
 
-## Phase 1 · Exterior foundation — implemented
+Phases 1 and 2 are implemented. The remaining milestones are confirmed future scope. Historical research remains open throughout.
 
-- [x] Strict TypeScript, Vite, npm, Three.js and a static production build
-- [x] Metre-scale procedural exterior, shared model and configurable stations
-- [x] Animated sea, sky, sunlight, fog, motion and underwater lighting
-- [x] Four simulation states with repeatable transitions and input locking
-- [x] Damped external camera, reset, help, fullscreen, resizing and three presets
-- [x] Baseline tests, historical uncertainty register and future system contracts
+## Phase 1 · Exterior and environment foundation — implemented
 
-The main open limitations are provisional geometry, illustrative water and lighting, and performance validation on real desktop GPUs. Pressure hull dimensions are recorded. A walkable pressure hull has yet to be built.
+- [x] Modular strict TypeScript, Vite, Three.js, npm, static and offline builds.
+- [x] Shared procedural exterior, animated ocean, atmospheric lighting and subtle motion.
+- [x] Surface and Submerged destinations with animated Submerging and Surfacing transitions.
+- [x] External camera, reset, help, fullscreen, resizing, graphics presets and basic tests.
 
-## Phase 2 · Recommended next step — validate the exterior
+## Phase 2 · Historical geometry and dimensional validation — implemented
 
-- [ ] Select an early boat and date, source a lines plan and photographs, and resolve overall length.
-- [ ] Compare scaled side, top and end views. Refine hull stations, saddle tanks, stern gear, bridge and flood openings.
-- [ ] Add reference-based measurements and visual comparisons to regression testing. Profile frame time on integrated and discrete GPUs.
-- [ ] Establish the pressure hull envelope and bulkhead stations before placing rooms.
+- [x] Adopt the approved 67.10 m length. Compare the model with U-570 drawings, photographs and reports. Record sources and remaining uncertainty.
+- [x] Refine the stem, stern, saddle tanks, deck, bridge, casing openings, diving planes and external fittings.
+- [x] Define a tapered pressure envelope and six provisional longitudinal zones. Test assembled dimensions, pressure clearance and layout continuity.
+- [ ] Research follow-up across later phases includes yard-specific hull offsets, opening patterns, fittings, exact compartment boundaries and validation against dated views. See [research queue](HISTORICAL_REFERENCES.md#research-queue).
 
-## Phase 3 · Interior pilot
+## Phase 3 · Expanded depth states, cinematic movement and water interaction — next
 
-- [ ] Build a single documented compartment with believable clearances.
-- [ ] Add cutaway and first-person cameras, movement, collision and one inspectable fitting.
+- [ ] Make Surface running, Periscope depth, Submerged running and Deep running selectable. Keep operating modes distinct from transition states.
+- [ ] Animate cinematic pitch, forward movement, dives and ascents with progressive changes in light, water and visibility.
+- [ ] Add wake, splash, foam and turbulence matched to movement. Keep scope visual and browser-friendly. Engineering-accurate procedures are unnecessary.
+- [ ] Test every directed mode change, input locking, camera tracking, waterline crossings and performance across graphics presets.
 
-## Phase 4 · Connected exploration
+## Phase 4 · Interior structure, first-person movement, collision and cameras
 
-- [ ] Extend to additional compartments and hatches. Add historically sourced labels and equipment interactions.
-- [ ] Improve atmosphere, environmental variation and optional audio. Review accessibility, performance and historical evidence across the complete experience.
+- [ ] Validate the pressure envelope and passage dimensions before creating connected, walkable rooms.
+- [ ] Support free first-person movement, collisions, safe hatch and ladder traversal and switching between interior and exterior cameras on a moving boat.
+
+## Phase 5 · Detailed interior modelling and equipment interaction
+
+- [ ] Refine individual compartments, furnishings, equipment and lighting from documented references.
+- [ ] Provide interactive hatches, ladders, lights and equipment throughout the connected interior.
+
+## Phase 6 · Audio, machinery animation and atmosphere
+
+- [ ] Add surface ambience, diesel and electric machinery audio and synchronised machinery animation.
+- [ ] Add spatial interior audio and progressively stronger hull creaking at depth.
+
+## Phase 7 · Optional cinematic scenarios
+
+- [ ] Allow the visitor to start or stop a depth charge attack independently of exploration.
+- [ ] Include muffled explosions, vibration, hull creaking and optional visual disturbances.
+- [ ] Restore normal exploration immediately on stop without a restart or location change. Test repeated starts and stops in both cameras, including during movement.
+- [ ] Keep all events optional. Exclude combat objectives, compulsory events and damage penalties.
+
+## Phase 8 · Historical review, visual refinement, optimisation and deployment
+
+- [ ] Reconcile outstanding evidence and document unresolved approximations. Review visuals, accessibility and usability.
+- [ ] Profile integrated and discrete GPUs, optimise quality levels and resource use, and test desktop browsers.
+- [ ] Validate static deployment, offline packaging, release documentation and regression coverage.

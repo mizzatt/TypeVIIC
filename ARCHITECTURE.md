@@ -2,7 +2,7 @@
 
 ## Frames and units
 
-One Three.js unit is one metre. The coordinate system is right-handed. The model origin lies halfway between the design endpoints at the calm surface. Looking forward, +X is bow, −X stern, +Y up, −Y down, +Z starboard and −Z port. Surface world Y is zero. The centreline is Z = 0. Local X stations run from −33.6 m to +33.6 m. The deepest hull station is Y = −4.74 m.
+One Three.js unit is one metre. The coordinate system is right-handed. The model origin lies halfway between the design endpoints at the calm surface. Looking forward, +X is bow, −X stern, +Y up, −Y down, +Z starboard and −Z port. Surface world Y is zero. The centreline is Z = 0. Local X stations run from −33.55 m to +33.55 m. The deepest hull station is Y = −4.74 m.
 
 Positive simulation depth moves the model toward negative world Y. Heave, roll about X and pitch about Z are visual offsets. The orbit follows the reference depth without inheriting roll or pitch. Keep future compartments in the local frame so they follow the same parent.
 
@@ -15,7 +15,9 @@ Positive simulation depth moves the model toward negative world Y. Heave, roll a
 | config/dimensions.ts | Physical baseline, hull stations, interpolation and fitting layout |
 | config/settings.ts | Environmental parameters, dive duration and depth, camera defaults and rendering presets |
 | rendering/Renderer.ts | WebGL 2 canvas, antialiasing, pixel density cap, shadows and draw call |
-| submarine/model.ts | Assemble one exterior from hull, stern, tower, scopes and deck builders |
+| submarine/model.ts | Assemble one exterior from hull, saddles, casing, stern, tower, scopes and deck builders |
+| submarine/loft.ts | Join matching section rows into indexed strips |
+| interior/layout.ts | Pressure section function and longitudinal planning zones, independent of rendering |
 | submarine/parts.ts | Primitive construction, static batching by finish and procedural material variation |
 | environment/Environment.ts | Directional and hemisphere lighting, shadow map, fog, shared uniforms |
 | environment/ocean.ts, sky.ts, noise.ts | Nonuniform water grid, displacement, atmospheric shading and local tileable noise |
@@ -33,15 +35,25 @@ Each frame advances the controller, positions the camera, updates the vessel and
 
 ## Rendering and lifecycle
 
-The outer casing connects longitudinal stations by indexed strips. Small fittings use local mesh coordinates. Builders batch geometry by material once at startup. Moving equipment will need its own unmerged group. The pressure hull is a reserved dimension set. No internal surfaces are drawn.
+The outer casing connects longitudinal stations by indexed strips. Small fittings use local mesh coordinates. Builders batch geometry by material once at startup. Moving equipment will need its own unmerged group. The pressure envelope is mathematical. No internal surfaces are drawn.
 
 Water and sky use custom display-colour shaders. A generated texture supplies waves and clouds. The surface suggests reflection and contact foam analytically. There is no offscreen reflection or refraction pass. Quality changes replace the grid, change the wave layers and reset the directional shadow map. Pixel density is capped at 0.75, 1 and 1.6 respectively. Shadows are off, 1024² or 2048². Settings last for the current page session.
 
 Teardown cancels animation, removes listeners and disposes controls, meshes, materials, the shared texture, shadows and renderer. Vite invokes teardown on hot replacement.
 
+## Phase 2 geometry and validation
+
+The ordered station columns in `config/dimensions.ts` are longitudinal X, half-beam including saddle tanks, half-deck width, deck height, lowest reference height, bare body radius and body axis Y. Interpolate with `section(x)` inside the endpoints. The underlying hull joins the casing to the rounded body with a tangent and a sampled arc. The keel occupies the gap below the central body. Separate saddle lobes use the extra half-beam outside that body. The intersecting surfaces are intended for exterior rendering. They are not a watertight solid for hydrostatic calculations.
+
+Use `pressureSection(x)` in `interior/layout.ts` to obtain a local centre height and radius. The return value is undefined outside the body. Inside it, the reference circle satisfies (Y − centerY)² + Z² ≤ radius². The function reserves a radial modelling margin and approximates the caps. It gives neither collision clearance nor walkable space. Use the six ordered intervals in `compartments` as planning limits. Confirm real bulkhead locations before placing partitions. See [historical notes](HISTORICAL_REFERENCES.md) for their basis.
+
+`tests/geometry.test.mjs` assembles the actual Three.js model under Node to check finite attributes and design extents. It also casts rays from 101 pressure sections in 32 directions against the bare body, deck and keel. Sampling guards against local regressions without asserting exhaustive containment or historical verification.
+
+Regenerate [the dimensional study](docs/dimensions.svg) from the project root with `node scripts/dimensions.mjs` when editing stations or planning zones. Both projections use the same horizontal and vertical scale.
+
 ## Extension points
 
-The following modules contain TypeScript contracts only. They have no runtime cost in Phase 1.
+The following modules contain TypeScript contracts only. They have no runtime cost in the current application.
 
 - interior/Compartment.ts defines a local group, walkable bounds and equipment.
 - player/Movement.ts delegates displacement to player/Collision.ts. This is separate from external camera clearance.

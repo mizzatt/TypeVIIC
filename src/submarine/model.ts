@@ -1,12 +1,16 @@
-import { Parts } from './parts'
-import { deck } from './deck'
-import { hull } from './hull'
-import { stern } from './stern'
-import { tower, scopes } from './tower'
+import { saddles } from './saddles.ts'
+import { casing } from './casing.ts'
+import { Parts } from './parts.ts'
+import { deck } from './deck.ts'
+import { hull } from './hull.ts'
+import { stern } from './stern.ts'
+import { tower, scopes } from './tower.ts'
 
 export function createSubmarine() {
   const parts = new Parts()
   hull(parts)
+  saddles(parts)
+  casing(parts)
   stern(parts)
   tower(parts)
   scopes(parts)
