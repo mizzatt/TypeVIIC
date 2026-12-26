@@ -29,8 +29,8 @@ The future lower connection is a reference point on the pressure envelope. Both 
 
 All dimensions below describe the model. Positive X points forward and positive Z to starboard. See [design values](../src/config/dimensions.ts) and [regression checks](../tests/access.test.mjs).
 
-- **Foot of each climb.** The deck is at Y +1.20 m. The horizontal casing rail turns in before reaching the steps. A 0.47 m wide, 1.61 m high test volume passes under the platform from aft on each side. Watch the overhang here.
-- **Steps.** Five separate 0.39 m wide rungs centred at X +0.46 m project 0.16 m from the casing. Six equal rises of about 0.313 m include the first and last steps. Tests probe each tread, the space behind it and a 0.48 m wide climb outside the rungs.
+- **Foot of each climb.** The Phase 3.7 deck is at Y +1.18 m. The horizontal casing rail turns in before reaching the steps. A 0.40 m wide, 1.61 m high test volume passes under the platform from aft on each side. Watch the overhang here.
+- **Steps.** Five separate 0.39 m wide rungs centred at X +0.46 m project 0.16 m from the casing. Six equal rises of about 0.317 m include the first and last steps. Tests probe each tread, the space behind it and a 0.48 m wide climb outside the rungs.
 - **Landing.** Tests locate both handholds and the top rail. A 0.48 m wide by 1.055 m high box fits across the side under the rail. Further boxes check 0.44 m wide by 1.80 m high passages alongside the periscope and aft gun. Downward rays check footing along both routes.
 - **Hatch.** The nominal 0.62 m bore, lip, hinge, wheel and sight offsets are estimates. Tests compare the closed assembly with the tower built without its lid, checking a clear central volume and rays at 0.29 m radius. The lower point lies within the control-room planning zone.
 

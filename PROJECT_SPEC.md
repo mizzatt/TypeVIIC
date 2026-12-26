@@ -38,7 +38,7 @@ For every significant modelling or rendering change, capture matching overview a
 
 Follow the [verification steps](AGENTS.md#every-significant-modelling-or-rendering-change). Report the comparison views, reference findings, measured performance across Low, Medium and High, remaining inaccuracies, visual limitations and checks that could not be completed. Automated tests establish only the properties they check. Claims of historical accuracy or photorealism require sufficient historical and visual evidence.
 
-## Implemented through Phase 3.6
+## Implemented through Phase 3.7
 
 - One procedural exterior in an animated ocean, with sunlight, sky, fog, wave motion, underwater colour and lighting. Maintain a full-viewport scene and compact controls for modes, state, depth, help, reset, fullscreen and three quality levels.
 - A damped external camera with bounded zoom, resize handling and a shared vessel model. Four selectable destinations share a controller. Submerging and Surfacing are temporary states with conflicting requests locked out.
@@ -62,6 +62,10 @@ Keep both propellers independent of the static hull. Rotate around their incline
 ### August 1941 exterior · Phase 3.6
 
 The [exterior audit](docs/exterior-audit.md) links each correction to evidence and matching camera views. The bridge has an inset timber surface, a metal spray shelf, a separate wind flange and three seat boards per side. The compass cover blends into the forward tower base. Flexible lines span the tower between braced ends and lower rigid bars flank the gun. The exact rail stations and fitting profiles are reconstructions. Keep later British service markings out of the August configuration. The emblem location, original finish and draught marks remain open.
+
+### Hull and deck reconstruction · Phase 3.7
+
+Use the [hull and deck study](docs/hull-deck-audit.md) and its [closure inventory](docs/phase-37/closures.csv) for future access work. The exterior now has a profiled casing, separate port and starboard drainage banks, slotted decking with metal ends, six pairs of housed bitts and a revised stern. Preserve the manual-based bridge separation, the common pressure envelope and the independent shaft axes. The main-deck covers are static representations. Verify the underlying openings, hinge travel and headroom before making any accessible.
 
 ## Confirmed future requirements
 

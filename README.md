@@ -4,6 +4,8 @@ Follow a moving early wartime Type VIIC from the surface into deep water. Choose
 
 ![Side and plan views with provisional pressure envelope and compartment zones](docs/dimensions.svg)
 
+[Explore Phase 3.7 hull and deck changes](docs/hull-deck-audit.md). The [interactive comparison](docs/phase-37/review.html) works locally from the checkout. Drag the divider across the boat or switch off the drawing guides. The tabulated [deck inventory](docs/phase-37/closures.csv) distinguishes the modelled access and equipment covers.
+
 [Inspect the August 1941 exterior audit](docs/exterior-audit.md) for 17 before-and-after views of the bridge, compass fairing, railings and deck. The source notes distinguish photographs of U-570 at capture from later views of HMS Graph.
 
 [Compare the exterior before and after Phase 3.5](docs/phase-35.md). The screws turn with forward movement. Try a low orbit towards the stern at Submerged depth. Both guns are fixed museum displays. The close inspection views use a separate test camera beyond the visitor orbit limits.
@@ -65,6 +67,8 @@ For a single offline file, run `npm run portable` and open `dist/TypeVIIC.html` 
 - Confirm the whole boat fits at startup. Watch the waves and boat motion. Orbit toward both ends, scroll in and out, then reset.
 - Try Surface → Periscope → Submerged → Deep → Periscope → Surface. Repeat in the opposite direction. Check status, progress, input locking, final depths and smooth levelling. Inspect the underside underwater.
 - During a dive and ascent look for the changing line of foam, spray at the bridge, the wake left behind and a continuous change of lighting. Check the scope from above and below. Verify the camera follows forward motion without jumping at reset.
+- From above, check the local widening beside the gun, the two different buoy positions, the steel ends and the six housed mooring pairs. Check the rising line of forward vents on each side. Follow the foam as the tank shoulders submerge.
+
 - Check the tapered saddle tanks, bridge, bow planes, stern gear and keel from both sides.
 - Inspect both sides of the tower. The separate rungs should reach the narrow landing under the top rail. Look down from above to see the shared bridge and rear platform and the closed hatch between the periscopes.
 - Look for the curved metal shelf below the upper wind rim and a continuous steel face around the bridge floor. Follow the wires outside the rungs to the low bars near the gun. The port rail ends sooner than the starboard rail.

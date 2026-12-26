@@ -62,12 +62,25 @@ export function aerials(m: Parts) {
   for (const s of [-1, 1]) {
     const aft: Point = [-30.5, 1.68, s * 0.46]
     const cleat: Point = [screenX, top + 0.045, s * screenZ * 1.025]
-    m.rod(p.rail, [-30.1, section(-30.1)[3], s * 0.46], aft, 0.041)
+    for (const [x, z] of [
+      [-30.73, 0.404],
+      [-29.855, 0.49],
+      [-30.37, 0.606],
+    ]) {
+      const y = section(x)[3]
+      m.post(p.trim, x, y - 0.012, s * z, 0.033, 0.048)
+      m.rod(p.rail, [x, y, s * z], aft, 0.026)
+    }
     m.rod(p.rail, [screenX, top - 0.09, s * screenZ], cleat, 0.038)
     aerial(m, cleat, aft, 4.02)
   }
   const stem: Point = [32.02, 2.42, 0]
-  m.rod(p.rail, [31.9, section(31.9)[3], 0], stem, 0.044)
+  // Single clearing-line post with a shoe and an eye at the head.
+  const base = section(32.02)[3]
+  m.post(p.trim, 32.02, base - 0.018, 0, 0.093, 0.106, 0.083)
+  m.post(p.rail, 32.02, base + 0.06, 0, stem[1] - base - 0.1, 0.062, 0.032)
+  m.add(p.trim, new T.TorusGeometry(0.039, 0.014, 8, 24), stem)
+  m.rod(p.steel, [32.02, 2.42, -0.032], [32.02, 2.42, 0.032], 0.016)
   const lug: Point = [front + boat.screen.windReach, top + 0.046, 0]
   m.rod(p.rail, [front + 0.053, top - 0.1, 0], lug, 0.036)
   aerial(m, lug, stem, 1.12)

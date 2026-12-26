@@ -2,55 +2,99 @@ import { boat, stations, pressureAft, pressureForward } from '../config/dimensio
 import { Parts, paint as p, type Point } from './parts.ts'
 import { strip } from './loft.ts'
 
-// A straight tangent from the casing into the rounded pressure body.
-// Elliptical outer ends flatten into the counter stern and raked stem.
-export function profile([x, , d, y, k, r, cy]: number[], side: number): Point[] {
-  const start = y - Math.min(0.39, (y - k) * 0.31)
-  const ry = x < pressureAft || x > pressureForward ? cy - k : Math.min(r, cy - k)
-  const height = start - cy
+export const casingDepth = 0.7
+export const casingStart = -32
+export const casingEnd = 32.8
+const depth = ([, , , y, k]: number[]) => Math.min(casingDepth, (y - k) * 0.49)
+
+// Join the lower edge of the flood band tangentially to the pressure
+// body. The rising forefoot and counter have independent vertical radii.
+export function profile(st: number[], side: number): Point[] {
+  const [x, , d, y, k, r, cy] = st
+  const start = y - depth(st)
+  const outside = x < pressureAft || x > pressureForward
+  const ry = outside || x <= -20 || x >= 19 ? cy - k : Math.min(r, cy - k)
+  const height = Math.max(0.001, start - cy)
   const angle = Math.atan2(d, height) + Math.acos(Math.min(1, r / Math.hypot(d, height)))
-  const row: Point[] = [
-    [x, y, d * side],
-    [x, start, d * side],
-  ]
-  for (let i = 0; i <= 22; i++) {
-    const t = angle + ((Math.PI - angle) * i) / 22
-    const vertical = Math.cos(t)
-    const v = vertical < 0 ? ry : Math.min(r, height)
-    row.push([x, cy + v * vertical, side * r * Math.sin(t)])
+  const row: Point[] = [[x, start, d * side]]
+  for (let i = 0; i <= 40; i++) {
+    const t = angle + ((Math.PI - angle) * i) / 40
+    const v = Math.cos(t)
+    // Only flatten the counter and stem beyond the pressure envelope.
+    row.push([x, cy + (v < 0 ? ry : outside ? Math.min(r, height) : r) * v, side * r * Math.sin(t)])
   }
   return row
 }
 
 export function hull(parts: Parts) {
+  // A dark void below the separate slotted walking surface. Close the
+  // narrow tips directly where there is insufficient space for framing.
+  const inset = (x: number) => (x >= casingStart && x <= casingEnd ? 0.069 : 0.01)
   strip(
     parts,
-    stations.map(([x, , d, y]) => [
-      [x, y, -d],
-      [x, y, d],
-    ]),
-    p.deck,
+    stations.map((st) => {
+      const [x, , d, y] = st
+      const h = y - Math.min(0.116, depth(st) * 0.5)
+      const inner = Math.max(0, d - inset(x))
+      return [
+        [x, h, -inner],
+        [x, h, inner],
+      ]
+    }),
+    p.hole,
   )
-  for (const side of [-1, 1]) {
-    const rows = stations.map((st) => profile(st, side))
-    strip(parts, side === 1 ? rows : rows.reverse(), p.hull)
-    // Keep the edge trim inside the design endpoints.
+  for (const s of [-1, 1]) {
+    const ordered = s === 1 ? stations : [...stations].reverse()
+    strip(
+      parts,
+      ordered.map((st) => profile(st, s)),
+      p.hull,
+    )
+    strip(
+      parts,
+      ordered.map((st) => {
+        const [x, , d, y] = st
+        const b = Math.max(0, d - inset(x))
+        return [
+          [x, y - 0.008, s * b],
+          [x, y - depth(st), s * b],
+          [x, y - depth(st), s * d],
+        ]
+      }),
+      p.hole,
+    )
+    for (const end of [
+      ordered.filter(([x]) => x <= casingStart),
+      ordered.filter(([x]) => x >= casingEnd),
+    ])
+      strip(
+        parts,
+        end.map((st) => [
+          [st[0], st[3], s * st[2]],
+          [st[0], st[3] - depth(st), s * st[2]],
+        ]),
+        p.hull,
+      )
     for (let i = 2; i < stations.length - 1; i++) {
       const [a, , b, c] = stations[i - 1],
         [x, , d, y] = stations[i]
-      parts.rod(p.trim, [a, c, b * side], [x, y, d * side], 0.036)
+      parts.rod(p.trim, [a, c, b * s], [x, y, d * s], 0.021)
     }
   }
-  // Leave the planning envelope clear while bedding the keel into the skin.
+  // Admiralty, Hull §4. A broad box at the middle, narrower returns
+  // under the tapered frames. The top penetrates the curved skin.
   const keel = stations
-    .filter(([x]) => x >= -17 && x <= 20)
+    .filter(([x]) => x >= -20 && x <= 19)
     .map(([x, , , , k, r, cy]): Point[] => {
-      const w = boat.keelHalfWidth * Math.min(1, Math.max(0, (cy - r - k) * 3))
+      const w = boat.keelHalfWidth * Math.max(0, Math.min(1, (cy - r - k) * 2.05))
+      const h = cy - r + 0.1
       return [
-        [x, cy - r + 0.043, -w],
-        [x, k, -w * 0.72],
-        [x, k, w * 0.72],
-        [x, cy - r + 0.043, w],
+        [x, h, -w],
+        [x, k + 0.035, -w],
+        [x, k, -w * 0.92],
+        [x, k, w * 0.92],
+        [x, k + 0.035, w],
+        [x, h, w],
       ]
     })
   strip(parts, keel, p.trim)

@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { boat } from '../config/dimensions.ts'
 export const paint = {
+  tread: 0x525e62,
   steel: 0x728086,
   bridge: 0x98a4a7,
   rail: 0x4c585d,
@@ -13,6 +14,7 @@ export const paint = {
   porcelain: 0x634233,
   machined: 0x889599,
   silver: 0xbcc5c4,
+  casing: 0x7b878a,
   hull: 0x7a878a,
 }
 
@@ -47,7 +49,7 @@ const reliefNormal = `
 `
 
 const decking = `
-  float across=local.z/.127;
+  float across=local.z/(local.y<2.?.1:.127);
   float plank=floor(across+.5);
   float board=randomValue(vec2(plank,3.));
   float along=(local.x+board*3.4)/3.6;
@@ -58,15 +60,9 @@ const decking = `
   float seam=lineAt(abs(fract(across)-.5),.037,fwidth(across));
   float end=lineAt(abs(fract(along)-.5),.0016,fwidth(local.x)/3.6);
   float joint=max(seam,end);
-  // ONI enclosure C, photos 1–3. Interrupt the main-deck seams with
-  // cross ties between drainage slots. The bridge is a separate floor.
-  float footprint=length(fwidth(local.xz));
   if(local.y<2.){
-    float transverse=abs(fract(local.x/.62)-.5)*.62;
-    float lateral=abs(fract(across)-.5)*.127;
-    vec2 gap=vec2(max(transverse-.239,0.),lateral);
-    float slot=lineAt(length(gap),.017,footprint);
-    joint=max(joint,slot*1.18);
+    joint=end*.45;
+    diffuseColor.rgb*=vec3(.48,.55,.64);
   }
   float tint=randomValue(vec2(plank,floor(along+.5)));
   diffuseColor.rgb *= mix(vec3(.76,.79,.83), vec3(1.1,1.04,.99),tint);
@@ -97,6 +93,23 @@ const plating = `
   float weld=lineAt(plate,.008,pixel)-.58*lineAt(plate,.019,pixel);
   relief=fade*(fine*.00055+weld*.0022);
   diffuseColor.rgb*=1.+.42*weld*(1.-smoothstep(.012,.07,pixel));
+`
+// Low circular anti-slip bosses on the steel end plates.
+const tread = `
+  vec2 tile=local.xz/.058;
+  tile.x+=.5*mod(floor(tile.y),2.);
+  float boss=lineAt(length(fract(tile)-.5),.127,length(fwidth(local.xz))/.058);
+  boss*=1.-smoothstep(.005,.03,length(fwidth(local.xz)));
+  relief+=.0017*boss;
+  diffuseColor.rgb*=1.+.12*boss;
+`
+// ONI II.B.2 distinguishes the riveted superstructure side sheets.
+// Follow the frame rhythm. Relief fades before the heads become subpixel.
+const rivets = `
+  vec2 offset=(fract(vec2((local.x+.21)/.6, local.y/.082)+.5)-.5)*vec2(.6,.082);
+  float head=lineAt(length(offset),.008,length(fwidth(local.xy)))*fade;
+  relief+=head*.002;
+  diffuseColor.rgb*=1.-.18*head;
 `
 const boot = `
   diffuseColor.rgb *= mix(vec3(.19,.23,.26),vec3(1.),smoothstep(.36,.39,local.y));
@@ -129,11 +142,15 @@ export function exteriorMaterial(color: number) {
   const surface =
     color === paint.deck
       ? decking
-      : color === paint.hull
-        ? plating + boot
-        : [paint.bridge, paint.steel].includes(color)
-          ? plating
-          : ''
+      : color === paint.tread
+        ? plating + tread
+        : color === paint.casing
+          ? plating + boot + rivets
+          : color === paint.hull
+            ? plating + boot
+            : [paint.bridge, paint.steel].includes(color)
+              ? plating
+              : ''
   material.customProgramCacheKey = () => surface
   material.onBeforeCompile = (shader) => {
     shader.vertexShader =
