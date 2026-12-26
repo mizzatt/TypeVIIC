@@ -58,6 +58,16 @@ const decking = `
   float seam=lineAt(abs(fract(across)-.5),.037,fwidth(across));
   float end=lineAt(abs(fract(along)-.5),.0016,fwidth(local.x)/3.6);
   float joint=max(seam,end);
+  // ONI enclosure C, photos 1–3. Interrupt the main-deck seams with
+  // cross ties between drainage slots. The bridge is a separate floor.
+  float footprint=length(fwidth(local.xz));
+  if(local.y<2.){
+    float transverse=abs(fract(local.x/.62)-.5)*.62;
+    float lateral=abs(fract(across)-.5)*.127;
+    vec2 gap=vec2(max(transverse-.239,0.),lateral);
+    float slot=lineAt(length(gap),.017,footprint);
+    joint=max(joint,slot*1.18);
+  }
   float tint=randomValue(vec2(plank,floor(along+.5)));
   diffuseColor.rgb *= mix(vec3(.76,.79,.83), vec3(1.1,1.04,.99),tint);
   diffuseColor.rgb *= mix(.86,(.72+.36*coarse+.26*grain)*(1.-joint*.8),closeUp);

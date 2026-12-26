@@ -4,6 +4,8 @@ Follow a moving early wartime Type VIIC from the surface into deep water. Choose
 
 ![Side and plan views with provisional pressure envelope and compartment zones](docs/dimensions.svg)
 
+[Inspect the August 1941 exterior audit](docs/exterior-audit.md) for 17 before-and-after views of the bridge, compass fairing, railings and deck. The source notes distinguish photographs of U-570 at capture from later views of HMS Graph.
+
 [Compare the exterior before and after Phase 3.5](docs/phase-35.md). The screws turn with forward movement. Try a low orbit towards the stern at Submerged depth. Both guns are fixed museum displays. The close inspection views use a separate test camera beyond the visitor orbit limits.
 
 ## Run locally
@@ -65,6 +67,7 @@ For a single offline file, run `npm run portable` and open `dist/TypeVIIC.html` 
 - During a dive and ascent look for the changing line of foam, spray at the bridge, the wake left behind and a continuous change of lighting. Check the scope from above and below. Verify the camera follows forward motion without jumping at reset.
 - Check the tapered saddle tanks, bridge, bow planes, stern gear and keel from both sides.
 - Inspect both sides of the tower. The separate rungs should reach the narrow landing under the top rail. Look down from above to see the shared bridge and rear platform and the closed hatch between the periscopes.
+- Look for the curved metal shelf below the upper wind rim and a continuous steel face around the bridge floor. Follow the wires outside the rungs to the low bars near the gun. The port rail ends sooner than the starboard rail.
 - Check the barrel above the rear rail and the two wires to either side. From below the stern check that the top of each propeller moves outboard, the hub stays centred and the speed eases with the boat.
 - Try each quality preset. Watch the shadow edges, water detail and canvas resolution. Pixel density is capped by the screen, so Medium and High can have the same backing size.
 - Resize the window, enter and exit fullscreen and check the help panel. Confirm buttons remain reachable.

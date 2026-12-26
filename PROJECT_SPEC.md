@@ -38,7 +38,7 @@ For every significant modelling or rendering change, capture matching overview a
 
 Follow the [verification steps](AGENTS.md#every-significant-modelling-or-rendering-change). Report the comparison views, reference findings, measured performance across Low, Medium and High, remaining inaccuracies, visual limitations and checks that could not be completed. Automated tests establish only the properties they check. Claims of historical accuracy or photorealism require sufficient historical and visual evidence.
 
-## Implemented through Phase 3.5
+## Implemented through Phase 3.6
 
 - One procedural exterior in an animated ocean, with sunlight, sky, fog, wave motion, underwater colour and lighting. Maintain a full-viewport scene and compact controls for modes, state, depth, help, reset, fullscreen and three quality levels.
 - A damped external camera with bounded zoom, resize handling and a shared vessel model. Four selectable destinations share a controller. Submerging and Surfacing are temporary states with conflicting requests locked out.
@@ -58,6 +58,10 @@ The [motion study](docs/phase-3.md) records the current settings. Periscope dept
 Keep both gun models as static museum displays. Exclude firing, targeting and functional mechanisms. Preserve the single early aft platform, continuous top rail and the clearances around the aerials, grab rails and deck paths. Check against the [matched views](docs/phase-35.md) when revising fittings or surface finishes.
 
 Keep both propellers independent of the static hull. Rotate around their inclined local shafts, tops moving outboard during forward travel. Use the existing smooth travel signal across all four modes, with restrained particle trails below water. Rotation and wash convey movement visually. No propulsion calculations or additional controls are required.
+
+### August 1941 exterior · Phase 3.6
+
+The [exterior audit](docs/exterior-audit.md) links each correction to evidence and matching camera views. The bridge has an inset timber surface, a metal spray shelf, a separate wind flange and three seat boards per side. The compass cover blends into the forward tower base. Flexible lines span the tower between braced ends and lower rigid bars flank the gun. The exact rail stations and fitting profiles are reconstructions. Keep later British service markings out of the August configuration. The emblem location, original finish and draught marks remain open.
 
 ## Confirmed future requirements
 

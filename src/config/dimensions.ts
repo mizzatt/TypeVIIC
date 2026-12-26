@@ -5,6 +5,27 @@ export const boat = {
   draught: 4.74,
   pressureHull: { length: 50.5, beam: 4.7, centerX: -0.65, capLength: 0.75 },
   bridge: { aft: -2.5, front: 4.55, beam: 2.25, top: 4.65, platform: 3.08, basketX: -1 },
+  // Phase 3.6 visually reconstructed profiles. See docs/exterior-audit.md.
+  screen: {
+    skin: 0.038,
+    sprayReach: 0.235,
+    sprayRise: 0.23,
+    lip: 0.018,
+    windReach: 0.112,
+    windRise: 0.225,
+  },
+  // X, half breadth and height over the local deck. First section enters the fairwater.
+  compass: [
+    [4.13, 0.5, 0.99],
+    [4.34, 0.475, 0.949],
+    [4.56, 0.446, 0.87],
+    [4.88, 0.399, 0.768],
+    [5.16, 0.336, 0.667],
+    [5.39, 0.256, 0.562],
+    [5.54, 0.154, 0.418],
+    [5.61, 0.081, 0.252],
+    [5.64, 0, 0],
+  ],
   // Estimated access dimensions, see docs/bridge-access.md. Z signs mirror the sides.
   access: {
     rungX: 0.46,
@@ -28,12 +49,18 @@ export const boat = {
   hatchStations: [-15.4, 13.6],
   markerBuoys: [-4, 11.1],
   bollardStations: [-29, -23, 21, 26],
-  railSpans: [
-    [-13, -4],
-    [-3, 5],
-    [6, 12],
-  ],
-  railHeight: 0.86,
+  deckRail: {
+    aftFoot: -5.15,
+    aftPeak: -4.04,
+    aftBrace: -3.22,
+    foreBrace: 3.84,
+    forePeak: 4.55,
+    posts: [5.56, 6.89, 7.74, 8.82, 9.6],
+    starboardEnd: 10.64,
+    portEnd: 9.73,
+    wireHeight: 1.02,
+    barHeight: 0.53,
+  },
   anchorX: 29.52,
   deckGunX: 7.7,
   // Static display poses, measured from each mounting surface.
