@@ -26,7 +26,7 @@ Prioritise historical accuracy, realistic rendering and immersive exploration. A
 
 ### Exterior continuity
 
-Keep the gun displays static. Preserve the independent local shaft axes, accumulated travel signal and clear passage around the tower. Before changing the exterior, consult [Phase 3.5 views and settings](docs/phase-35.md) and repeat the relevant checks in tests/access.test.mjs and tests/exterior.test.mjs. Keep close inspection cameras separate from visitor controls.
+Keep the gun displays static. Preserve the independent local shaft axes, accumulated travel signal and clear passage around the tower. Before changing the exterior, consult the [Phase 3.6 exterior audit and camera pairs](docs/exterior-audit.md) and [Phase 3.5 views and settings](docs/phase-35.md). Repeat the relevant checks in tests/access.test.mjs, tests/exterior.test.mjs and tests/historical-exterior.test.mjs. Keep close inspection cameras separate from visitor controls.
 
 ### Every significant modelling or rendering change
 

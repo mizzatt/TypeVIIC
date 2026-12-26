@@ -1,6 +1,6 @@
 # Development roadmap
 
-Phases 1 through 3.5 are implemented. The remaining milestones are confirmed future scope. Apply the [historical and visual standards](PROJECT_SPEC.md#standards-for-every-phase) throughout all eight phases. Capture baseline views before each significant modelling or rendering change and follow the [visual verification steps](AGENTS.md#every-significant-modelling-or-rendering-change).
+Phases 1 through 3.6 are implemented. The remaining milestones are confirmed future scope. Apply the [historical and visual standards](PROJECT_SPEC.md#standards-for-every-phase) throughout all eight phases. Capture baseline views before each significant modelling or rendering change and follow the [visual verification steps](AGENTS.md#every-significant-modelling-or-rendering-change).
 
 ## Phase 1 · Exterior and environment foundation — implemented
 
@@ -33,6 +33,13 @@ See [Phase 3 evidence and limitations](docs/phase-3.md). Check frame times on de
 - [x] Animate independent screws from continuous forward travel with a small submerged particle trail. Retain all Phase 3 controls, camera limits and water transitions.
 - [x] Compare [18 pairs of inspection views](docs/phase-35.md), record preset costs and update the [reference register](HISTORICAL_REFERENCES.md#phase-35-exterior).
 - [ ] Verify exact attachments, gun profiles and propeller material against additional primary evidence. Profile the added geometry on hardware, particularly on Low.
+
+## Phase 3.6 · August 1941 exterior audit — implemented
+
+- [Compare 17 matched views and their evidence](docs/exterior-audit.md). Separate capture evidence from inspection conditions and later British service.
+- Recess the bridge floor, distinguish spray and wind deflectors, integrate the compass cover and reconstruct the central wire and bar rails with different forward ends.
+- Record the six seat boards, lamp channels, intakes, aerial feed and deck drainage. Carry unresolved rail stations, intake details, markings and colour into future research.
+- Preserve the existing 67.10 m hull, cameras, movement, sea and animated screws. Check crew clearance with the future body and collision model in Phase 4.
 
 ## Phase 4 · Interior structure, first-person movement, collision and cameras — next
 

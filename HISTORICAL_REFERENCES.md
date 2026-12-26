@@ -71,6 +71,18 @@ The [British technical inspection of U-570 / HMS Graph](https://www.uboatarchive
 
 All new surfaces and meshes are generated locally. No historical scans, third-party texture sets or model assets are redistributed. Seek dated close side views of both mounts and the aerial fastenings, a shaft drawing and original material specifications before asserting finer detail.
 
+## Phase 3.6 · August 1941 exterior
+
+The [exterior audit](docs/exterior-audit.md) records the source dates, readings from the plan, model dimensions and 17 matched views. Its tower, forward lead and rail descriptions supersede the earlier approximations. The Phase 3.5 gun and shaft notes still apply.
+
+| Component | Primary evidence | Interpretation and limits |
+| --- | --- | --- |
+| Spray shelf, screen and upper rim | [Capture 158](https://www.uboatarchive.net/U-570/U-570_158.jpg), [inspection 1](https://www.uboatarchive.net/U-570/U-570Photo1.htm), [David Taylor profile](https://www.uboatarchive.net/U-570/U-570GeneralPlanDavidTaylorHR.htm) | Distinct lower shelf and upper flare. The plan suggests a projection near 0.23 m. [HMS Graph views](https://www.destinationsjourney.com/historical-military-photographs/hms-graph-type-viic-u-boat/) help interpret the section, with less weight for capture-day details. |
+| Deck rails and wire stays | [ONI](https://www.uboatarchive.net/U-570/U-570ONIReport.htm) II.B.3 and [photos 1–3](https://www.uboatarchive.net/U-570/U-570Photographs.htm) | Central runs only. [Martindale, pp. 22–24](https://www.uboatarchive.net/Modeling/type_VII_mods.pdf#page=22) supports a modified port end. The exact return, wire sag and post stations are inferred. |
+| Compass | ONI II.F, capture 158 and David Taylor plan | Raised integral cover. Compare Martindale p. 32 fig. 41a. The photograph leaves the far side unresolved. Exclude the separate Askania fit. |
+| Seats, mesh, lights and aerial feed | Inspection 1 and 4–6, capture 158 and British Aerial Systems (i) | Martindale pp. 12–13 and 18–20 identifies three seats per side and gives comparative evidence for vents and lamps. The mesh and hood details are less certain than the seat count. |
+| Deck and casing | Inspection 1–3, capture 158 | [The Wolf Pack, pp. 60–61](https://www.uboatarchive.net/Modeling/the_wolf_pack_compr.pdf#page=60) identifies the ten-hole group and [volume II, pp. 133–140](https://www.uboatarchive.net/Modeling/the_wolf_pack_2.pdf#page=133) the slotted deck. Verify the drainage banks and hatch stations separately. Seek dated, legible views of the badge and draught marks before adding either. |
+
 ## Research queue
 
 1. Obtain a dimensioned early yard lines plan and frame schedule. Check the datum, deck sheer, body offsets, tank intersections, keel, shafts, guards, rudders and propeller profiles. Record sheet identifiers, revision dates and reproduction rights.

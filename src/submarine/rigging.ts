@@ -68,6 +68,7 @@ export function aerials(m: Parts) {
   }
   const stem: Point = [32.02, 2.42, 0]
   m.rod(p.rail, [31.9, section(31.9)[3], 0], stem, 0.044)
-  m.post(p.rail, front, top - 0.165, 0, 0.237, 0.041)
-  aerial(m, [front, top + 0.072, 0], stem, 1.12)
+  const lug: Point = [front + boat.screen.windReach, top + 0.046, 0]
+  m.rod(p.rail, [front + 0.053, top - 0.1, 0], lug, 0.036)
+  aerial(m, lug, stem, 1.12)
 }

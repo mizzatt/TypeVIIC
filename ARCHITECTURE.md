@@ -51,6 +51,14 @@ A generated texture supplies waves and clouds. Analytical sky reflections and a 
 
 Teardown cancels animation, removes listeners and disposes controls, meshes, materials, the noise and waterline textures, particle pools, shadows and renderer. Vite invokes teardown on hot replacement.
 
+## Phase 3.6 fairwater and rails
+
+`submarine/tower.ts` assembles the bridge. In `fairwater.ts`, a shared curved outline supplies the outer casing, the inset floor plan and the local normals for two separate profiles. The spray shelf tapers near the grips. The wind flange is part of the upper screen. In `access.ts`, only the upper faces of the floor receive timber. Plate edges and the underside use steel. The six seat boards follow the middle basket rail. Keep the existing hatch bore and landing when revising that outline.
+
+`towerFittings.ts` builds the compass arches, inlet, intake mesh and navigation lights. `rigging.ts` connects the forward feeder. `deckRails.ts` builds the wire spans, supports and side-specific forward returns relative to the local deck height. These builders still feed static material batches. The apparent deck slots are material relief and the small casing vents are surface details. Neither creates a collision opening.
+
+Use [the audit cameras](docs/phase-36/cameras.json) and [component notes](docs/exterior-audit.md) alongside `tests/historical-exterior.test.mjs`. The tests sample rendered triangles, rail spans and fitting counts. First-person reach and collision remain future work.
+
 ## Phase 3.5 exterior
 
 `createSubmarine()` still returns a single Three.js group. Its `propellers` collection exposes two independently transformable meshes and absolute updates. Each shaft uses the line from the hub centre to the same root used in `stern.ts`. Local +X is aligned to that line. The blades use mirrored sections around a turned hub. World restores the alignment each frame and applies signed local rotation of 0.68 radians per metre of `sim.distance`. The controller integrates its eased speed, so changing modes, redrawing the same instant and rebasing X require no additional rotor state.

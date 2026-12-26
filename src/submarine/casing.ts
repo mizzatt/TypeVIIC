@@ -56,6 +56,15 @@ export function casing(m: Parts) {
     for (let x = -11.8; x < 11.6; x += 0.54) slot(x, 0.42, 0.07, 0.31)
     for (let x = 28.3; x < 31.3; x += 0.45)
       if (s < 0 || Math.abs(x - boat.anchorX) > 0.26) slot(x, 0, 0.088, 0.335)
+    // The Wolf Pack pp. 60–61, U-570 ten-hole curve, mirrored about
+    // the centreline. Positions and diameters are visual estimates.
+    const vents = [-0.69, -0.575, -0.418, -0.308, -0.151, -0.041, 0.116, 0.226, 0.412, 0.682]
+    for (const dx of vents) {
+      const r = 0.028 - 0.013 * dx
+      const x = boat.deckGunX + dx
+      const down = 0.191 - 0.089 * dx * dx
+      m.rod(p.hole, edge(x, down, -0.009), edge(x, down, 0.004), r, r, 14)
+    }
     // Screened diesel exhaust outlet aft of the saddles.
     m.box(p.trim, edge(-21.5, 0.19), [0.45, 0.29, 0.075])
     for (let i = 0; i < 4; i++)

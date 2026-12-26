@@ -1,3 +1,4 @@
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import * as T from 'three'
 import { boat, section } from '../config/dimensions.ts'
 import { Parts, paint as p, type Point } from './parts.ts'
@@ -45,6 +46,18 @@ export function platformRail(m: Parts) {
       for (const h of [railHeight / 2, railHeight])
         m.rod(p.rail, point(i - 1, h), point(i, h), h === railHeight ? 0.025 : 0.014)
   }
+  // Three independent boards per side, carried on the middle rail.
+  for (const i of [0, 1, 2, count - 3, count - 2, count - 1]) {
+    const a = new T.Vector3(...point(i, railHeight / 2))
+    const b = new T.Vector3(...point(i + 1, railHeight / 2))
+    const mid = a.clone().lerp(b, 0.5)
+    const inward = new T.Vector3(basketX, mid.y, 0).sub(mid).normalize()
+    const board = new RoundedBoxGeometry(a.distanceTo(b) - 0.074, 0.041, 0.234, 2, 0.012)
+    board.rotateY(Math.atan2(a.z - b.z, b.x - a.x))
+    mid.addScaledVector(inward, 0.084)
+    mid.y += 0.031
+    m.add(p.plank, board, mid.toArray())
+  }
   for (const s of [-1, 1]) {
     const end = point(s === 1 ? 0 : count, railHeight)
     const bend: Point = [screenX - 0.13, top - 0.24, s * screenZ]
@@ -89,8 +102,16 @@ export function bridgeFloor(m: Parts, plan: number[][]) {
     curveSegments: 32,
   })
   floor.rotateX(-Math.PI / 2)
-  floor.setIndex(Array.from({ length: floor.attributes.position.count }, (_, i) => i))
-  m.add(p.deck, floor, [0, platform - plate, 0])
+  // Timber is only the upward walking face. Keep the plate edge and
+  // underside metal, including the exposed portion around the basket.
+  const timber: number[] = [],
+    steel: number[] = []
+  for (let i = 0; i < floor.attributes.position.count; i += 3) {
+    const indices = floor.attributes.normal.getY(i) > 0.99 ? timber : steel
+    indices.push(i, i + 1, i + 2)
+  }
+  m.add(p.deck, floor.clone().setIndex(timber), [0, platform - plate, 0])
+  m.add(p.steel, floor.setIndex(steel), [0, platform - plate, 0])
   m.post(p.steel, basketX, platform - 0.19, 0, 0.19 - plate, basketRadius - 0.18, basketRadius, 48)
   m.add(p.steel, new T.CylinderGeometry(radius, radius, hatch.lip + plate, 64, 1, true), [
     x,
