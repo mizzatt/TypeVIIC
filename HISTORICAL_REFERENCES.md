@@ -43,6 +43,10 @@ The pressure envelope uses a provisional centre at X = −0.65 m, spanning −25
 
 These are contiguous planning zones. The table does not imply six pressure-resistant divisions. The U.S. report singles out the two control room bulkheads. The tapered ends include unusable volume. Deck levels, passage widths and door clearances remain undetermined.
 
+## Bridge access
+
+The [ladder and hatch review](docs/bridge-access.md) compares U-570 with the 1940 manual drawings, other boats and secondary research. The model places individual rungs on the port and starboard sides just ahead of the rear platform. The top rail continues to the screen. The count, offsets, symmetry and crouched transfer are provisional. U-570 inspection photo 9 documents the internal ladder only. The upper hatch and the proposed lower connection have separate roles. Confirm their exact alignment and the exterior fittings against dated close-ups and yard sections before implementing traversal.
+
 ## Research queue
 
 1. Obtain a dimensioned early yard lines plan and frame schedule. Check the datum, deck sheer, body offsets, tank intersections, keel, shafts, guards, rudders and propeller profiles. Record sheet identifiers, revision dates and reproduction rights.

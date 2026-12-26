@@ -5,6 +5,22 @@ export const boat = {
   draught: 4.74,
   pressureHull: { length: 50.5, beam: 4.7, centerX: -0.65, capLength: 0.75 },
   bridge: { aft: -2.5, front: 4.55, beam: 2.25, top: 4.65, platform: 3.08, basketX: -1 },
+  // Estimated access dimensions, see docs/bridge-access.md. Z signs mirror the sides.
+  access: {
+    rungX: 0.46,
+    rungWidth: 0.39,
+    rungCount: 5,
+    rungRadius: 0.018,
+    neckHalfWidth: 0.75,
+    standOff: 0.16,
+    screenX: 0.97,
+    screenZ: 0.95,
+    basketRadius: 1.25,
+    railEndAngle: 0.85,
+    railHeight: 1.16,
+    hatch: { x: 2.51, z: 0, radius: 0.31, lip: 0.065, plate: 0.03 },
+    sightX: 3.19,
+  },
   scopes: [
     { x: 3.85, top: 7.35 },
     { x: 1.5, top: 9.35 },

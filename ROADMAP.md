@@ -1,6 +1,6 @@
 # Development roadmap
 
-Phases 1 and 2 are implemented. The remaining milestones are confirmed future scope. Historical research remains open throughout.
+Phases 1 and 2 are implemented. The remaining milestones are confirmed future scope. Apply the [historical and visual standards](PROJECT_SPEC.md#standards-for-every-phase) throughout all eight phases. Capture baseline views before each significant modelling or rendering change and follow the [visual verification steps](AGENTS.md#every-significant-modelling-or-rendering-change).
 
 ## Phase 1 · Exterior and environment foundation — implemented
 
@@ -14,6 +14,7 @@ Phases 1 and 2 are implemented. The remaining milestones are confirmed future sc
 - [x] Adopt the approved 67.10 m length. Compare the model with U-570 drawings, photographs and reports. Record sources and remaining uncertainty.
 - [x] Refine the stem, stern, saddle tanks, deck, bridge, casing openings, diving planes and external fittings.
 - [x] Define a tapered pressure envelope and six provisional longitudinal zones. Test assembled dimensions, pressure clearance and layout continuity.
+- [x] Review [bridge access](docs/bridge-access.md), correct the obstructed side routes and check the closed upper hatch against the proposed control-room connection.
 - [ ] Research follow-up across later phases includes yard-specific hull offsets, opening patterns, fittings, exact compartment boundaries and validation against dated views. See [research queue](HISTORICAL_REFERENCES.md#research-queue).
 
 ## Phase 3 · Expanded depth states, cinematic movement and water interaction — next
@@ -27,6 +28,7 @@ Phases 1 and 2 are implemented. The remaining milestones are confirmed future sc
 
 - [ ] Validate the pressure envelope and passage dimensions before creating connected, walkable rooms.
 - [ ] Support free first-person movement, collisions, safe hatch and ladder traversal and switching between interior and exterior cameras on a moving boat.
+- [ ] Implement climbing and descent on both sides, including a crouched transfer under the top rail. Validate reach, camera, lid swing and clearances through the enclosed tower and lower hatch.
 
 ## Phase 5 · Detailed interior modelling and equipment interaction
 

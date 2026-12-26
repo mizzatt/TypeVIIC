@@ -16,6 +16,7 @@ Positive simulation depth moves the model toward negative world Y. Heave, roll a
 | config/settings.ts | Environmental parameters, dive duration and depth, camera defaults and rendering presets |
 | rendering/Renderer.ts | WebGL 2 canvas, antialiasing, pixel density cap, shadows and draw call |
 | submarine/model.ts | Assemble one exterior from hull, saddles, casing, stern, tower, scopes and deck builders |
+| submarine/access.ts | Exterior steps, handholds, rail, shared upper floor with aperture and separate hatch cover builder |
 | submarine/loft.ts | Join matching section rows into indexed strips |
 | interior/layout.ts | Pressure section function and longitudinal planning zones, independent of rendering |
 | submarine/parts.ts | Primitive construction, static batching by finish and procedural material variation |
@@ -48,6 +49,8 @@ The ordered station columns in `config/dimensions.ts` are longitudinal X, half-b
 Use `pressureSection(x)` in `interior/layout.ts` to obtain a local centre height and radius. The return value is undefined outside the body. Inside it, the reference circle satisfies (Y − centerY)² + Z² ≤ radius². The function reserves a radial modelling margin and approximates the caps. It gives neither collision clearance nor walkable space. Use the six ordered intervals in `compartments` as planning limits. Confirm real bulkhead locations before placing partitions. See [historical notes](HISTORICAL_REFERENCES.md) for their basis.
 
 `tests/geometry.test.mjs` assembles the actual Three.js model under Node to check finite attributes and design extents. It also casts rays from 101 pressure sections in 32 directions against the bare body, deck and keel. Sampling guards against local regressions without asserting exhaustive containment or historical verification.
+
+The tower and access builders share the lower casing profile. The bridge floor joins the rear circle at X = 0 and uses the casing outline forward. The closed hatch cover is built separately and batched with the static model. Give it a movable group before animating it. `bridgeLink` in `interior/layout.ts` pairs the upper opening with a provisional control-room connection on the pressure crown. No lower cut or collision path exists. [Access tests](tests/access.test.mjs) probe both side routes and the upper hatch. See the [review](docs/bridge-access.md) for their limits.
 
 Regenerate [the dimensional study](docs/dimensions.svg) from the project root with `node scripts/dimensions.mjs` when editing stations or planning zones. Both projections use the same horizontal and vertical scale.
 

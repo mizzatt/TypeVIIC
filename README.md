@@ -50,6 +50,7 @@ For a single offline file, run `npm run portable` and open `dist/TypeVIIC.html` 
 - Confirm the whole boat fits at startup. Watch the waves and boat motion. Orbit toward both ends, scroll in and out, then reset.
 - Select Submerged. Check the intermediate state, disabled buttons, waterline crossing, increasing depth and underwater lighting. Inspect the underside. Surface and repeat twice.
 - Check the tapered saddle tanks, bridge, bow planes, stern gear and keel from both sides.
+- Inspect both sides of the tower. The separate rungs should reach the narrow landing under the top rail. Look down from above to see the shared bridge and rear platform and the closed hatch between the periscopes.
 - Try each quality preset. Watch the shadow edges, water detail and canvas resolution. Pixel density is capped by the screen, so Medium and High can have the same backing size.
 - Resize the window, enter and exit fullscreen and check the help panel. Confirm buttons remain reachable.
 
@@ -58,6 +59,7 @@ For a single offline file, run `npm run portable` and open `dist/TypeVIIC.html` 
 - [Project specification](PROJECT_SPEC.md) and [roadmap](ROADMAP.md)
 - [Architecture and coordinates](ARCHITECTURE.md)
 - [Historical references and approximations](HISTORICAL_REFERENCES.md)
+- [Bridge access review and remaining uncertainties](docs/bridge-access.md)
 - [Instructions for future Codex work](AGENTS.md)
 
 MIT licensed. See [LICENSE](LICENSE).
