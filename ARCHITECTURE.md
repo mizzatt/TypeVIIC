@@ -19,7 +19,10 @@ Positive simulation depth moves the model toward negative world Y. Heave, roll a
 | submarine/access.ts | Exterior steps, handholds, rail, shared upper floor with aperture and separate hatch cover builder |
 | submarine/loft.ts | Join matching section rows into indexed strips |
 | interior/layout.ts | Pressure section function and longitudinal planning zones, independent of rendering |
-| submarine/parts.ts | Primitive construction, static batching by finish and procedural material variation |
+| submarine/parts.ts, materials.ts | Geometry batching, finish palette, object-space colour, relief and roughness |
+| submarine/guns.ts, rigging.ts | Two inert displays and three aerial runs with individual insulators |
+| submarine/propellers.ts | Shared shaft datums and an independently merged rotor per side |
+| environment/ScrewWash.ts | A single fixed-size point cloud attached to the boat |
 | environment/Environment.ts | Directional and hemisphere lighting, shadow map, fog, shared uniforms |
 | environment/ocean.ts, sky.ts, noise.ts | Nonuniform water grid, displacement, atmospheric shading and local tileable noise |
 | environment/Waterline.ts | Hull contact samples and wake history shared by water and spray |
@@ -40,13 +43,23 @@ The camera computes a separate rendered pose from damped orbit input. The normal
 
 ## Rendering and lifecycle
 
-The outer casing connects longitudinal stations by indexed strips. Small fittings use local mesh coordinates. Builders batch geometry by material once at startup. Moving equipment will need its own unmerged group. The pressure envelope is mathematical. No internal surfaces are drawn.
+The outer casing connects longitudinal stations by indexed strips. Small fittings use local mesh coordinates. Builders batch static geometry by finish once at startup. Give each moving assembly its own local batch and transform. The pressure envelope is mathematical. No internal surfaces are drawn.
 
 Water and sky use custom display-colour shaders. The waterline builder packs width, contact, vertical disturbance and tower contact into 160 samples across the length. A second strip stores bow, stern, bridge and scope intensity for the last 192 metres. Distance advects the strip, while shader falloff broadens and fades the wake. Spray launches from the sampled line and follows short ballistic paths. Entrained bubbles rise. Suspended particles wrap in a fading volume. Buffer sizes are fixed and preset changes adjust active counts.
 
 A generated texture supplies waves and clouds. Analytical sky reflections and a short transparency blend at the camera crossing keep the surface inexpensive. There is no offscreen reflection or refraction pass. Quality changes replace the grid, change the wave layers and reset the directional shadow map. Pixel density is capped at 0.75, 1 and 1.6 respectively. Shadows are off, 1024² or 2048². Settings last for the current page session.
 
 Teardown cancels animation, removes listeners and disposes controls, meshes, materials, the noise and waterline textures, particle pools, shadows and renderer. Vite invokes teardown on hot replacement.
+
+## Phase 3.5 exterior
+
+`createSubmarine()` still returns a single Three.js group. Its `propellers` collection exposes two independently transformable meshes and absolute updates. Each shaft uses the line from the hub centre to the same root used in `stern.ts`. Local +X is aligned to that line. The blades use mirrored sections around a turned hub. World restores the alignment each frame and applies signed local rotation of 0.68 radians per metre of `sim.distance`. The controller integrates its eased speed, so changing modes, redrawing the same instant and rebasing X require no additional rotor state.
+
+World attaches 192 shader-driven flecks to the stern. They advect over a repeating 6 m interval of travel, fading at both ends, with camera distance and above the water. World disposes the point geometry and material separately from its mesh traversal. Existing water, wake, spray, controls and simulation modules are unchanged.
+
+The standard physical materials use object-space surface variation, filtered seams, screen derivatives for small relief, and an approximation of the reflected sky and sea tinted by indirect light. Deck contact shading is a local estimate around major bases. Shadow maps still follow the preset. There is no extra scene pass. Recheck shader insertions and close views when upgrading Three.js.
+
+See [Phase 3.5 checks](docs/phase-35.md) for the capture settings. Test component triangles in a common coordinate frame. Do not assume all child positions are in boat coordinates.
 
 ## Phase 2 geometry and validation
 

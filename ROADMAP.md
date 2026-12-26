@@ -1,6 +1,6 @@
 # Development roadmap
 
-Phases 1 to 3 are implemented. The remaining milestones are confirmed future scope. Apply the [historical and visual standards](PROJECT_SPEC.md#standards-for-every-phase) throughout all eight phases. Capture baseline views before each significant modelling or rendering change and follow the [visual verification steps](AGENTS.md#every-significant-modelling-or-rendering-change).
+Phases 1 through 3.5 are implemented. The remaining milestones are confirmed future scope. Apply the [historical and visual standards](PROJECT_SPEC.md#standards-for-every-phase) throughout all eight phases. Capture baseline views before each significant modelling or rendering change and follow the [visual verification steps](AGENTS.md#every-significant-modelling-or-rendering-change).
 
 ## Phase 1 · Exterior and environment foundation — implemented
 
@@ -25,6 +25,14 @@ Phases 1 to 3 are implemented. The remaining milestones are confirmed future sco
 - [x] Test every directed mode change, input locking, camera tracking, waterline crossings and performance across graphics presets.
 
 See [Phase 3 evidence and limitations](docs/phase-3.md). Check frame times on desktop GPUs during subsequent visual work.
+
+## Phase 3.5 · Exterior detail, rendering and animation — implemented
+
+- [x] Separate the early rear platform gun, guard rail, aerials and insulators. Check the rungs, landing and narrow routes past the static displays.
+- [x] Rebuild both gun exteriors and refine joins, casing recesses, coated steel and timber. Keep both displays inert.
+- [x] Animate independent screws from continuous forward travel with a small submerged particle trail. Retain all Phase 3 controls, camera limits and water transitions.
+- [x] Compare [18 pairs of inspection views](docs/phase-35.md), record preset costs and update the [reference register](HISTORICAL_REFERENCES.md#phase-35-exterior).
+- [ ] Verify exact attachments, gun profiles and propeller material against additional primary evidence. Profile the added geometry on hardware, particularly on Low.
 
 ## Phase 4 · Interior structure, first-person movement, collision and cameras — next
 

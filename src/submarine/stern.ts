@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { shaft } from './propellers.ts'
 import { boat } from '../config/dimensions.ts'
 import { Parts, paint as p, type Point } from './parts.ts'
 
@@ -16,30 +17,6 @@ function plate(outline: number[][], thickness: number) {
   return g
 }
 
-function propeller(m: Parts, s: number) {
-  const { propellerX: x, propellerY: y, propellerRadius: r } = boat
-  const z = s * boat.shaftOffset
-  m.rod(p.trim, [-21.2, -2.18, s * 0.73], [x, y, z], 0.26, 0.11)
-  m.rod(p.trim, [x + 0.67, -0.85, s * 0.47], [x + 0.49, y, z], 0.095)
-  m.rod(p.trim, [x + 0.7, -1.7, 0], [x + 0.49, y, z], 0.083)
-  m.rod(p.bronze, [x + 0.28, y, z], [x - 0.36, y, z], 0.175, 0.073)
-  for (let i = 0; i < 3; i++) {
-    const blade = plate(
-      [
-        [-0.07, 0.07],
-        [-0.16, 0.38],
-        [-0.125, 0.62],
-        [0.035, r - 0.03],
-        [0.2, r - 0.06],
-        [0.25, 0.6],
-        [0.1, 0.09],
-      ],
-      0.035,
-    )
-    blade.rotateY(Math.PI / 2 + s * 0.45).rotateX((i * 2 * Math.PI) / 3)
-    m.add(p.bronze, blade, [x, y, z])
-  }
-}
 function plane(m: Parts, origin: Point, s: number, reach: number) {
   const foil = plate(
     [
@@ -78,7 +55,19 @@ export function stern(m: Parts) {
     ),
   )
   for (const s of [-1, 1]) {
-    propeller(m, s)
+    const { center, axis, root } = shaft(s)
+    const bearing = center.clone().addScaledVector(axis, 0.52).toArray()
+    m.rod(p.trim, root.toArray(), center.toArray(), 0.26, 0.106, 24)
+    m.rod(p.trim, [boat.propellerX + 0.67, -0.85, s * 0.47], bearing, 0.095)
+    m.rod(p.trim, [boat.propellerX + 0.7, -1.7, 0], bearing, 0.083)
+    m.rod(
+      p.rail,
+      center.clone().addScaledVector(axis, 0.34).toArray(),
+      center.clone().addScaledVector(axis, 0.68).toArray(),
+      0.145,
+      0.152,
+      24,
+    )
     const z = s * 0.93
     m.rod(p.trim, [-30.18, -0.56, 0], [-30.18, -1.45, z], 0.093)
     m.rod(p.trim, [-30.15, -3.22, 0], [-30.15, -3.22, z], 0.09)

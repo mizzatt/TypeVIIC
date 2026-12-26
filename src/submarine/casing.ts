@@ -1,3 +1,4 @@
+import { strip } from './loft.ts'
 import { boat, section } from '../config/dimensions.ts'
 import { Parts, paint as p, type Point } from './parts.ts'
 
@@ -20,27 +21,41 @@ export function casing(m: Parts) {
       return [x, y - down, s * (d + lift)]
     }
     function slot(x: number, width: number, height: number, down: number) {
-      const a = x - width / 2,
-        b = x + width / 2
-      const slope = (section(b)[2] - section(a)[2]) / width
-      m.box(p.hole, edge(x, down), [width, height, 0.026], -s * Math.atan(slope))
-      for (const end of [a, b])
-        m.rod(p.hole, edge(end, down, -0.01), edge(end, down, 0.026), height / 2, height / 2, 12)
+      // Drape the reveal and backing across the actual taper and sheer.
+      // Only millimetres proud of the intact skin, including at the stem.
+      const rim: Point[][] = [],
+        backing: Point[][] = []
+      for (const sign of [1, -1]) {
+        for (let i = 0; i <= 8; i++) {
+          const a = Math.PI * (i / 8 - 0.5)
+          const at = (r: number, lift: number) =>
+            edge(x + sign * (width / 2 + r * Math.cos(a)), down + sign * r * Math.sin(a), lift)
+          const radius = height / 2
+          const inner = at(radius - 0.004, 0.004)
+          rim.push([at(radius + 0.014, -0.004), at(radius + 0.006, 0.017), inner])
+          backing.push([inner, edge(x, down, 0.004)])
+        }
+      }
+      strip(m, [...rim, rim[0]], p.rail)
+      strip(m, [...backing, backing[0]], p.hole)
     }
     for (const [start, count, step, width, height] of [
       [-31.8, 7, 0.5, 0.18, 0.12],
       [-28, 12, 0.52, 0.22, 0.14],
-      [-21.1, 9, 0.56, 0.27, 0.14],
+      [-20.54, 8, 0.56, 0.27, 0.14],
       [-15, 6, 0.51, 0.22, 0.09],
       [12.2, 7, 0.53, 0.23, 0.1],
       [16.4, 13, 0.52, 0.25, 0.14],
       [23.9, 8, 0.52, 0.24, 0.14],
       [28.5, 7, 0.45, 0.13, 0.12],
     ])
-      for (let i = 0; i < count; i++) slot(start + i * step, width, height, 0.2)
+      for (let i = 0; i < count; i++) {
+        const center = start + i * step
+        slot(center, width, height, 0.2)
+      }
     for (let x = -11.8; x < 11.6; x += 0.54) slot(x, 0.42, 0.07, 0.31)
     for (let x = 28.3; x < 31.3; x += 0.45)
-      m.rod(p.hole, edge(x, 0.33, -0.015), edge(x, 0.33, 0.019), 0.047)
+      if (s < 0 || Math.abs(x - boat.anchorX) > 0.26) slot(x, 0, 0.088, 0.335)
     // Screened diesel exhaust outlet aft of the saddles.
     m.box(p.trim, edge(-21.5, 0.19), [0.45, 0.29, 0.075])
     for (let i = 0; i < 4; i++)

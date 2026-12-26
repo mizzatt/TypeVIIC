@@ -1,3 +1,5 @@
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
+import { platformGun } from './guns.ts'
 import * as T from 'three'
 import { boat, section } from '../config/dimensions.ts'
 import { Parts, paint as p, type Point } from './parts.ts'
@@ -60,16 +62,30 @@ export function tower(m: Parts) {
       rail([a, top - 0.2, b * s * 1.065], [x, top - 0.2, w * s * 1.065], 0.045)
     }
     climbingRungs(m, s)
-    m.box(p.trim, [2.24, platform - 0.34, s * 1.105], [1.24, 0.42, 0.135])
+    m.add(p.rail, new RoundedBoxGeometry(1.24, 0.42, 0.135, 2, 0.03), [
+      2.24,
+      platform - 0.34,
+      s * 1.105,
+    ])
+    m.add(p.hole, new RoundedBoxGeometry(1.17, 0.357, 0.012, 2, 0.005), [
+      2.24,
+      platform - 0.34,
+      s * 1.173,
+    ])
     for (let i = 0; i < 11; i++)
-      m.box(p.steel, [1.7 + i * 0.108, platform - 0.34, s * 1.175], [0.036, 0.37, 0.028])
+      m.add(p.steel, new RoundedBoxGeometry(0.036, 0.37, 0.035, 1, 0.006), [
+        1.7 + i * 0.108,
+        platform - 0.34,
+        s * 1.18,
+      ])
     // Turn the horizontal grab back into the casing before the rung bank.
     rail([0.91, 2.32, s * 0.9], [0.91, 2.32, s * 1.11], 0.018)
     rail([0.91, 2.32, s * 1.11], [1.2, 2.32, s * 1.22], 0.018)
     rail([1.2, 2.32, s * 1.22], [3.22, 2.32, s * 1.22])
     for (const x of [1.2, 2.2, 3.22]) rail([x, 2.32, s * 0.98], [x, 2.32, s * 1.22])
-    m.box(p.steel, [1.22, 3.79, s * 1.045], [0.48, 0.42, 0.23])
-    m.box(p.hole, [1.22, 3.84, s * 1.165], [0.32, 0.16, 0.024])
+    m.add(p.steel, new RoundedBoxGeometry(0.48, 0.42, 0.23, 3, 0.055), [1.22, 3.79, s * 1.045])
+    m.add(p.trim, new RoundedBoxGeometry(0.344, 0.191, 0.037, 2, 0.018), [1.22, 3.83, s * 1.158])
+    m.add(p.hole, new RoundedBoxGeometry(0.303, 0.144, 0.012, 1, 0.005), [1.22, 3.83, s * 1.177])
   }
   bridgeFloor(m, plan)
   // Streamlined housing leading down to the deck ahead of the fairwater.
@@ -80,16 +96,7 @@ export function tower(m: Parts) {
   ])
   m.post(p.rail, 4.92, deck + 0.8, 0, 0.09, 0.24)
   platformRail(m)
-  m.post(p.rail, basketX, platform, 0, 0.82, 0.23, 0.095)
-  m.box(p.trim, [basketX, platform + 0.92, 0], [0.78, 0.22, 0.21])
-  m.rod(
-    p.black,
-    [basketX - 0.33, platform + 0.92, 0],
-    [basketX - 1.65, platform + 1, 0],
-    0.065,
-    0.036,
-  )
-  m.box(p.black, [basketX - 0.18, platform + 1.09, 0.13], [0.26, 0.33, 0.12])
+  platformGun(m)
 }
 
 export function scopes(m: Parts) {
