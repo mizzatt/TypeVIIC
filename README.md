@@ -1,6 +1,8 @@
 # Type VIIC · U-boat Explorer
 
-Orbit an early wartime Type VIIC, watch it cross the waterline and examine the hull underwater. Phase 1 is a full-scale exterior study. The shape and fittings are provisional. See the [historical record](HISTORICAL_REFERENCES.md) for the evidence and open questions.
+Orbit an early wartime Type VIIC, watch it cross the waterline and examine the hull underwater. Phase 2 uses a 67.10 m exterior informed by U-570 plans and photographs. It includes a provisional pressure envelope and compartment layout for future development. The current viewer supports exterior exploration in Surface and Submerged modes. Interior access, additional operating depths, audio and optional scenarios are future work. See the [historical record](HISTORICAL_REFERENCES.md) for the evidence and open questions.
+
+![Side and plan views with provisional pressure envelope and compartment zones](docs/dimensions.svg)
 
 ## Run locally
 
@@ -38,7 +40,7 @@ npm run build
 npm run preview
 ```
 
-Tests use Node's built-in runner. The build checks TypeScript again and writes a static site to `dist/`. Serve the entire directory over HTTP. For local production testing open the preview URL, usually <http://localhost:4173>. Opening index.html directly from disk can block ES modules.
+Tests use Node's built-in runner on Node 24. They cover the simulation, camera clearance, assembled model dimensions, the planning zones and sampled clearance between the pressure envelope and outer mesh. The build checks TypeScript again and writes a static site to `dist/`. Serve the entire directory over HTTP. For local production testing open the preview URL, usually <http://localhost:4173>. Opening index.html directly from disk can block ES modules.
 
 For a single offline file, run `npm run portable` and open `dist/TypeVIIC.html` in the browser. This version includes the compiled script, styles and licence notices inline.
 
@@ -47,6 +49,7 @@ For a single offline file, run `npm run portable` and open `dist/TypeVIIC.html` 
 - Open developer tools. Check the console for errors and the Network tab for unexpected third-party requests.
 - Confirm the whole boat fits at startup. Watch the waves and boat motion. Orbit toward both ends, scroll in and out, then reset.
 - Select Submerged. Check the intermediate state, disabled buttons, waterline crossing, increasing depth and underwater lighting. Inspect the underside. Surface and repeat twice.
+- Check the tapered saddle tanks, bridge, bow planes, stern gear and keel from both sides.
 - Try each quality preset. Watch the shadow edges, water detail and canvas resolution. Pixel density is capped by the screen, so Medium and High can have the same backing size.
 - Resize the window, enter and exit fullscreen and check the help panel. Confirm buttons remain reachable.
 

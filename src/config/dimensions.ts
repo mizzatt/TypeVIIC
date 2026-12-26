@@ -1,51 +1,78 @@
-// Metres, relative to the calm surface. Stations run from stern to bow.
+// Metres relative to calm water. See HISTORICAL_REFERENCES.md for the scan datum.
 export const boat = {
-  length: 67.2,
+  length: 67.1,
   beam: 6.2,
   draught: 4.74,
-  pressureHull: { length: 50.5, beam: 4.7 },
-  bridge: { length: 6.5, beam: 2.05, top: 5.7, platform: 4.32 },
+  pressureHull: { length: 50.5, beam: 4.7, centerX: -0.65, capLength: 0.75 },
+  bridge: { aft: -2.5, front: 4.55, beam: 2.25, top: 4.65, platform: 3.08, basketX: -1 },
   scopes: [
-    { x: 0.8, top: 9.15 },
-    { x: -0.52, top: 8.35 },
+    { x: 3.85, top: 7.35 },
+    { x: 1.5, top: 9.35 },
   ],
-  hatchStations: [-23, -15, -7, 4.78, 15, 22],
-  bollardStations: [-29, -27, 24, 27, 29],
+  hatchStations: [-15.4, 13.6],
+  markerBuoys: [-4, 11.1],
+  bollardStations: [-29, -23, 21, 26],
   railSpans: [
-    [-19, -4],
+    [-13, -4],
     [-3, 5],
-    [6, 15],
+    [6, 12],
   ],
-  railHeight: 0.79,
-  deckGunX: 7.85,
-  shaftOffset: 1.2,
+  railHeight: 0.86,
+  anchorX: 29.52,
+  deckGunX: 7.7,
+  shaftOffset: 1.22,
   propellerRadius: 0.81,
+  propellerX: -27.85,
+  propellerY: -2.51,
+  bowPlaneX: 25.35,
+  sternPlaneX: -28.55,
+  keelHalfWidth: 0.38,
 }
 const half = boat.length / 2
-// x, half beam at saddle, half deck width, deck height, keel height
+const ph = boat.pressureHull
+export const pressureAft = ph.centerX - ph.length / 2
+export const pressureForward = ph.centerX + ph.length / 2
+const midRadius = ph.beam / 2 + 0.05
+
+// Hand-faired stations. X, overall half-beam (including saddles), deck half-width,
+// deck Y, lowest Y including keel, bare body half-width, body centre Y.
+// The exposed ends outside the pressure body use flattened sections.
 export const stations = [
-  [-half, 0.035, 0.025, 1.22, 0.47],
-  [-33, 0.48, 0.43, 1.24, 0.06],
-  [-31, 0.82, 0.79, 1.26, -0.44],
-  [-28, 1.05, 0.98, 1.29, -1.62],
-  [-25, 1.36, 1.13, 1.34, -2.89],
-  [-21, 1.73, 1.28, 1.42, -3.78],
-  [-17, 2.15, 1.39, 1.54, -4.27],
-  [-14, 2.65, 1.44, 1.6, -4.55],
-  [-9, boat.beam / 2, 1.49, 1.63, -boat.draught],
-  [8, boat.beam / 2, 1.49, 1.63, -boat.draught],
-  [14, 2.65, 1.44, 1.67, -4.59],
-  [18, 2.09, 1.37, 1.73, -4.32],
-  [22, 1.72, 1.29, 1.83, -4],
-  [26, 1.31, 1.14, 1.99, -3.64],
-  [29, 0.92, 0.89, 2.16, -3.31],
-  [31, 0.57, 0.56, 2.31, -2.95],
-  [32.25, 0.29, 0.285, 2.43, -2.28],
-  [33, 0.14, 0.135, 2.52, 0.31],
-  [half, 0.025, 0.02, 2.6, 2.58],
+  [-half, 0, 0, 0.48, -0.44, 0, 0.02],
+  [-32.9, 0.23, 0.19, 0.55, -0.68, 0.23, -0.08],
+  [-31, 0.56, 0.53, 0.72, -0.82, 0.56, -0.12],
+  [-29, 0.79, 0.76, 0.86, -1.35, 0.79, -0.47],
+  [-27, 0.96, 0.92, 0.93, -1.98, 0.96, -0.89],
+  [pressureAft, 1.07, 0.99, 0.96, -2.28, 1.07, -1.15],
+  [pressureAft + ph.capLength, 1.14, 1.02, 0.99, -2.39, 1.14, -1.25],
+  [-22, 1.45, 1.07, 1.05, -2.91, 1.45, -1.46],
+  [-19, 1.71, 1.11, 1.09, -3.39, 1.71, -1.68],
+  [-17, 1.89, 1.15, 1.12, -3.68, 1.89, -1.79],
+  [-15, 2.1, 1.24, 1.15, -4.07, 2, -1.82],
+  [-12, 2.55, 1.42, 1.17, -4.54, 2.14, -1.86],
+  [-9, 2.81, 1.53, 1.18, -4.62, 2.24, -1.88],
+  [-5, 3, 1.61, 1.19, -4.7, 2.34, -1.89],
+  [-1.9, boat.beam / 2, 1.65, 1.2, -boat.draught, midRadius, -1.9],
+  [1.5, boat.beam / 2, 1.65, 1.2, -boat.draught, midRadius, -1.9],
+  [5.7, boat.beam / 2, 1.63, 1.21, -boat.draught, midRadius, -1.9],
+  [9, 2.97, 1.57, 1.23, -4.68, 2.34, -1.88],
+  [12, 2.68, 1.38, 1.25, -4.6, 2.26, -1.84],
+  [15, 2.32, 1.22, 1.28, -4.45, 2.13, -1.77],
+  [17, 2.02, 1.15, 1.31, -4.06, 2.02, -1.68],
+  [20, 1.83, 1.09, 1.36, -3.39, 1.83, -1.56],
+  [pressureForward - ph.capLength, 1.56, 1.02, 1.43, -2.93, 1.56, -1.37],
+  [pressureForward, 1.48, 1, 1.45, -2.82, 1.48, -1.32],
+  [26, 1.33, 0.96, 1.48, -2.72, 1.33, -1.25],
+  [28, 1.04, 0.88, 1.52, -2.64, 1.04, -1.2],
+  [30, 0.71, 0.67, 1.57, -2.34, 0.71, -1.04],
+  [31.3, 0.42, 0.41, 1.61, -1.71, 0.42, -0.62],
+  [32.5, 0.2, 0.19, 1.65, -0.39, 0.2, 0.27],
+  [33.35, 0.07, 0.06, 1.6, 0.83, 0.07, 1.09],
+  [half, 0, 0, 1.39, 1.25, 0, 1.29],
 ]
+
 export function section(x: number) {
-  const i = stations.findIndex((s) => s[0] >= x)
+  const i = stations.findIndex((row) => row[0] >= x)
   if (i < 1) return stations[i === 0 ? 0 : stations.length - 1]
   const a = stations[i - 1],
     b = stations[i]

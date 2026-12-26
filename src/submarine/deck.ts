@@ -1,20 +1,21 @@
-import { boat, section, stations } from '../config/dimensions'
-import { Parts, paint as p, type Point } from './parts'
+import { boat, section, stations } from '../config/dimensions.ts'
+import { Parts, paint as p, type Point } from './parts.ts'
 
 function gun(m: Parts) {
   const x = boat.deckGunX
-  m.post(p.rail, x, 1.63, 0, 0.28, 0.62, 0.34)
-  m.post(p.steel, x, 1.91, 0, 0.73, 0.31, 0.19)
-  m.box(p.rail, [x, 2.75, 0], [1.33, 0.42, 0.46])
-  m.rod(p.steel, [x, 2.84, 0], [x + 1.69, 2.94, 0], 0.177, 0.127)
-  m.rod(p.rail, [x + 1.68, 2.94, 0], [x + 4.14, 3.09, 0], 0.112, 0.078)
-  m.rod(p.black, [x + 4.07, 3.087, 0], [x + 4.24, 3.1, 0], 0.101)
+  const y = section(x)[3]
+  m.post(p.rail, x, y, 0, 0.28, 0.62, 0.34)
+  m.post(p.steel, x, y + 0.28, 0, 0.73, 0.31, 0.19)
+  m.box(p.rail, [x, y + 1.12, 0], [1.33, 0.42, 0.46])
+  m.rod(p.steel, [x, y + 1.21, 0], [x + 1.69, y + 1.31, 0], 0.177, 0.127)
+  m.rod(p.rail, [x + 1.68, y + 1.31, 0], [x + 4.14, y + 1.46, 0], 0.112, 0.078)
+  m.rod(p.black, [x + 4.07, y + 1.457, 0], [x + 4.24, y + 1.47, 0], 0.101)
   for (const s of [-1, 1]) {
-    m.box(p.steel, [x, 2.63, s * 0.29], [0.66, 0.48, 0.124])
-    m.rod(p.trim, [x - 0.18, 2.61, s * 0.26], [x - 0.18, 2.61, s * 0.63], 0.044)
-    m.rod(p.rail, [x - 0.18, 2.61, s * 0.58], [x - 0.18, 2.61, s * 0.62], 0.19)
-    m.rod(p.rail, [x - 0.38, 2.45, s * 0.37], [x - 0.46, 2.9, s * 0.94], 0.041)
-    m.box(p.trim, [x - 0.52, 2.92, s * 0.94], [0.32, 0.096, 0.081])
+    m.box(p.steel, [x, y + 1.0, s * 0.29], [0.66, 0.48, 0.124])
+    m.rod(p.trim, [x - 0.18, y + 0.98, s * 0.26], [x - 0.18, y + 0.98, s * 0.63], 0.044)
+    m.rod(p.rail, [x - 0.18, y + 0.98, s * 0.58], [x - 0.18, y + 0.98, s * 0.62], 0.19)
+    m.rod(p.rail, [x - 0.38, y + 0.82, s * 0.37], [x - 0.46, y + 1.27, s * 0.94], 0.041)
+    m.box(p.trim, [x - 0.52, y + 1.29, s * 0.94], [0.32, 0.096, 0.081])
   }
 }
 export function deck(m: Parts) {
@@ -26,6 +27,12 @@ export function deck(m: Parts) {
       const z = 0.13 * j
       if (Math.abs(z) < Math.min(b, d)) m.rod(p.black, [a, c, z], [x, y, z], 0.011, 0.011, 4)
     }
+  }
+  for (const x of boat.markerBuoys) {
+    const y = section(x)[3]
+    m.post(p.trim, x, y - 0.02, -0.61, 0.075, 0.45, 0.45, 32)
+    m.post(p.steel, x, y + 0.055, -0.61, 0.04, 0.39, 0.39, 32)
+    m.ring(p.trim, [x, y + 0.098, -0.61], 0.16, 0.02)
   }
   for (const x of boat.hatchStations) {
     const y = section(x)[3]
@@ -53,12 +60,15 @@ export function deck(m: Parts) {
       m.post(p.trim, x, y, s * 0.36, 0.23, 0.096)
       m.post(p.black, x, y + 0.23, s * 0.36, 0.05, 0.13)
     }
-    m.rod(p.rail, [-31, 1.26, s * 0.66], [-31.36, 2.43, s * 0.58], 0.041)
-    aerial(m, [-31.36, 2.43, s * 0.58], [-1.27, 5.94, s * 0.66])
+    m.rod(p.rail, [-30.1, section(-30.1)[3], s * 0.48], [-30.5, 1.68, s * 0.46], 0.041)
+    aerial(m, [-30.5, 1.68, s * 0.46], [0.27, boat.bridge.top + 0.09, s * 0.68])
   }
-  m.rod(p.rail, [32.55, 2.37, 0], [32.99, 3.44, 0], 0.048)
-  m.rod(p.rail, [31.77, 2.35, 0], [32.99, 3.44, 0], 0.034)
-  aerial(m, [1.78, 6.34, -0.24], [32.99, 3.44, 0])
+  // Foredeck capstan and a simple stem post. No net cutter on the inspection boat.
+  const capstan = section(25)[3]
+  m.post(p.rail, 25, capstan, 0, 0.32, 0.24, 0.18)
+  m.post(p.trim, 25, capstan + 0.32, 0, 0.09, 0.26)
+  m.rod(p.rail, [31.9, section(31.9)[3], 0], [32.02, 2.42, 0], 0.044)
+  aerial(m, [3.85, boat.bridge.top + 0.22, 0], [32.02, 2.42, 0])
 }
 function aerial(m: Parts, a: Point, b: Point) {
   const point = (t: number): Point => [
