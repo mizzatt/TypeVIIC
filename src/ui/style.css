@@ -1,0 +1,274 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    14px Arial,
+    Helvetica,
+    sans-serif;
+  color: #fff;
+  background: #123349;
+  --accent: #f2d199;
+  --glass: rgba(8, 22, 33, 0.81);
+}
+body {
+  margin: 0;
+}
+canvas,
+body:before {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+canvas {
+  cursor: grab;
+}
+canvas:active {
+  cursor: grabbing;
+}
+body:before {
+  content: '';
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(#081d3380, transparent 20%, transparent 72%, #03121fa8);
+}
+header,
+footer {
+  position: fixed;
+  z-index: 2;
+  left: 3%;
+  right: 3%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  text-shadow: 0 1px 6px #03203755;
+}
+header {
+  top: 4%;
+}
+.brand,
+nav,
+button,
+.modes,
+.hints,
+.status div,
+#quality div {
+  display: flex;
+  align-items: center;
+}
+.brand {
+  gap: 17px;
+}
+.brand > div {
+  border-left: 1px solid #ffffff6b;
+  padding-left: 18px;
+}
+h1 {
+  font-size: 22px;
+  letter-spacing: 3.1px;
+  line-height: 1;
+  margin: 0 0 6px;
+}
+.brand span {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.15px;
+}
+nav {
+  gap: 9px;
+}
+button {
+  pointer-events: auto;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+  font:
+    600 14px Arial,
+    sans-serif;
+  border-radius: 8px;
+  transition: background 0.18s;
+}
+nav button {
+  height: 42px;
+  width: 42px;
+  background: #0b243763;
+  border: 1px solid #ffffff4d;
+  backdrop-filter: blur(10px);
+}
+button svg,
+.hints svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+button:hover:not(:disabled),
+body:has(#quality:popover-open) #settings {
+  background: #416077;
+}
+button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+footer {
+  bottom: 4.5%;
+}
+.status div {
+  gap: 10px;
+}
+.status {
+  font-size: 14px;
+  letter-spacing: 1.9px;
+  text-transform: uppercase;
+}
+.status i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #85e5bc;
+  box-shadow: 0 0 10px #5cffa678;
+}
+.status.busy i {
+  background: var(--accent);
+}
+.depth {
+  margin-top: 9px;
+  color: #c2d0da;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+.depth span {
+  font-size: 14px;
+  font-weight: bold;
+  color: white;
+  letter-spacing: 0.6px;
+  text-transform: none;
+  font-variant-numeric: tabular-nums;
+}
+.modes,
+[popover] {
+  pointer-events: auto;
+  background: var(--glass);
+  border: 1px solid #ffffff3b;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 6px 24px #0614213d;
+  border-radius: 14px;
+  padding: 6px;
+}
+.modes {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.modes button {
+  height: 44px;
+  padding: 0 22px;
+}
+button[aria-pressed='true'],
+button[aria-pressed='true']:hover:not(:disabled) {
+  color: #142533;
+  background: var(--accent);
+}
+button:disabled {
+  cursor: wait;
+}
+.hints {
+  gap: 7px;
+  color: #f0f5fa;
+  font-size: 13px;
+}
+.hints svg {
+  width: 19px;
+  height: 19px;
+  margin-left: 16px;
+}
+[popover] {
+  color: white;
+  inset: calc(4% + 53px) 3% auto auto;
+  margin: 0;
+  padding: 20px;
+  min-width: 245px;
+}
+h2 {
+  margin: 0 0 16px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+#quality button {
+  padding: 10px 13px;
+}
+dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  row-gap: 12px;
+  margin: 0;
+}
+dd {
+  color: var(--accent);
+  text-align: right;
+}
+#error {
+  position: fixed;
+  top: 40%;
+  width: 100%;
+  text-align: center;
+  background: #092239;
+  padding: 1rem;
+}
+@media (max-width: 940px) {
+  .hints {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  .brand svg {
+    display: none;
+  }
+  .brand > div {
+    border: 0;
+    padding: 0;
+  }
+  h1 {
+    font-size: 16px;
+  }
+  .brand span {
+    font-size: 8px;
+    letter-spacing: 1.4px;
+  }
+  nav {
+    gap: 4px;
+  }
+  nav button {
+    width: 35px;
+    height: 35px;
+  }
+  .modes {
+    bottom: 0;
+  }
+  .modes button {
+    padding: 0 14px;
+  }
+  .status {
+    position: absolute;
+    bottom: 72px;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+  .depth {
+    margin: 0;
+  }
+}
