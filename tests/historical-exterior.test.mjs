@@ -74,7 +74,7 @@ test('central stays, two wire heights, two low bars and asymmetric forward termi
     assert.ok(Math.max(...heights) > 2.14 && Math.max(...heights) < 2.23)
   }
   clear(rails, 'short port end', [9.85, 1, -2], [11, 2.4, -1])
-  assert.ok(at(rails, [10, 2.6, 1.448], [0, -1, 0]))
+  assert.ok(at(rails, [10, 2.6, section(10)[2] - 0.059], [0, -1, 0]))
 })
 
 test('three distinct timber seats rest on each side of the basket, clear of the landing', () => {

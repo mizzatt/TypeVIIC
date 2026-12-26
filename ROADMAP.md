@@ -1,6 +1,6 @@
 # Development roadmap
 
-Phases 1 through 3.6 are implemented. The remaining milestones are confirmed future scope. Apply the [historical and visual standards](PROJECT_SPEC.md#standards-for-every-phase) throughout all eight phases. Capture baseline views before each significant modelling or rendering change and follow the [visual verification steps](AGENTS.md#every-significant-modelling-or-rendering-change).
+Phases 1 through 3.7 are implemented. The remaining milestones are confirmed future scope. Apply the [historical and visual standards](PROJECT_SPEC.md#standards-for-every-phase) throughout all eight phases. Capture baseline views before each significant modelling or rendering change and follow the [visual verification steps](AGENTS.md#every-significant-modelling-or-rendering-change).
 
 ## Phase 1 · Exterior and environment foundation — implemented
 
@@ -40,6 +40,14 @@ See [Phase 3 evidence and limitations](docs/phase-3.md). Check frame times on de
 - Recess the bridge floor, distinguish spray and wind deflectors, integrate the compass cover and reconstruct the central wire and bar rails with different forward ends.
 - Record the six seat boards, lamp channels, intakes, aerial feed and deck drainage. Carry unresolved rail stations, intake details, markings and colour into future research.
 - Preserve the existing 67.10 m hull, cameras, movement, sea and animated screws. Check crew clearance with the future body and collision model in Phase 4.
+
+## Phase 3.7 · Historical hull and deck reconstruction — implemented
+
+- [x] Compare the captured plan and US redraw, record the scale and review six transverse sections. Reconstruct the end profiles, sheer, deck breadth, saddle lobes, keel, planes and rudders.
+- [x] Build slotted decking, steel ends, closed panels, housed mooring pairs, anchor well and separate side openings. Preserve the tower and moving screws. Sample the new contours for water contact.
+- [x] Record [23 comparison pairs and section guides](docs/hull-deck-audit.md), evidence strength and the main-deck inventory.
+- [ ] Check the measured 20–31% software draw-time increase on hardware. Profile the planking and casing on all presets before changing distant detail.
+- [ ] Seek yard offsets, sharp end views, documented cover functions, shoulder fittings, markings and hardware performance profiles. Use the revised deck margins in Phase 4.
 
 ## Phase 4 · Interior structure, first-person movement, collision and cameras — next
 

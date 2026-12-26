@@ -49,7 +49,7 @@ for (const [side, s] of [
     // still needs an articulated body and reach check here.
     check('beside fairwater', 0.7, 5, 1.32, 2.96, 1.26, 1.54)
     check('beside deck gun', 6.5, 9.05, 1.27, 3.02, 0.97, 1.43)
-    check('approach from aft', -2.4, 0.7, 1.23, 2.84, 1.04, 1.51)
+    check('approach from aft', -2.4, 0.7, 1.23, 2.84, 0.99, 1.39)
     check('climb', 0.22, 0.7, 1.23, 4.12, 1.02, 1.5)
     check('under top rail', 0.22, 0.7, 3.095, 4.15, 0.23, 1.5)
     check('landing', -0.4, 0.82, 3.1, 4.9, 0.19, 0.63)

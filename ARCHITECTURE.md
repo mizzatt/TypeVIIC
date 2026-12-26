@@ -43,7 +43,7 @@ The camera computes a separate rendered pose from damped orbit input. The normal
 
 ## Rendering and lifecycle
 
-The outer casing connects longitudinal stations by indexed strips. Small fittings use local mesh coordinates. Builders batch static geometry by finish once at startup. Give each moving assembly its own local batch and transform. The pressure envelope is mathematical. No internal surfaces are drawn.
+The bare body connects longitudinal stations by indexed strips. A separate perforated sheet follows its upper edge. Small fittings use local mesh coordinates. Builders batch static geometry by finish once at startup. Give each moving assembly its own local batch and transform. The pressure envelope is mathematical. No internal surfaces are drawn.
 
 Water and sky use custom display-colour shaders. The waterline builder packs width, contact, vertical disturbance and tower contact into 160 samples across the length. A second strip stores bow, stern, bridge and scope intensity for the last 192 metres. Distance advects the strip, while shader falloff broadens and fades the wake. Spray launches from the sampled line and follows short ballistic paths. Entrained bubbles rise. Suspended particles wrap in a fading volume. Buffer sizes are fixed and preset changes adjust active counts.
 
@@ -51,11 +51,18 @@ A generated texture supplies waves and clouds. Analytical sky reflections and a 
 
 Teardown cancels animation, removes listeners and disposes controls, meshes, materials, the noise and waterline textures, particle pools, shadows and renderer. Vite invokes teardown on hot replacement.
 
+## Phase 3.7 hull, apertures and deck
+
+- `submarine/hull.ts` joins the body to the lower sill of the casing. The central arc stays clear of the pressure envelope. `saddles.ts` uses the overall breadth beyond the bare body to define a separate shoulder on each side. Crown plates follow the local tank mesh. `environment/Waterline.ts` caches body and tank cross sections at 160 sample points, then intersects those polylines with the current mean surface. It keeps the existing wake history and contact texture format.
+- `submarine/casing.ts` records openings by side and group, triangulates the plate around them and splits long triangles at station changes before applying the taper and sheer. The returns end against dark inner surfaces. Keep panel breaks in the webs when moving apertures. The anchor remains a separate static detail in the starboard recess.
+- `submarine/planking.ts` clips timber lanes at the deck edge, shares one geometry for the boards and spacers, then adds perimeter steel and tread plates. `config/deckLayout.ts` stores main-deck closure IDs, centres and dimensions. `submarine/deck.ts` builds the closures and mooring gear. IDs refer to layout entries, since static batching discards individual object identity. Keep the walking surface continuous for collision across the narrow timber gaps. Moving covers will need a separate group and a verified opening underneath.
+- `submarine/stern.ts` builds the appendages without reparenting either rotor. See [verification views](docs/hull-deck-audit.md) and [regression checks](tests/hull-deck.test.mjs). The [viewer](docs/phase-37/review.html) reads local image files and requires no runtime dependency. The production build excludes the study.
+
 ## Phase 3.6 fairwater and rails
 
 `submarine/tower.ts` assembles the bridge. In `fairwater.ts`, a shared curved outline supplies the outer casing, the inset floor plan and the local normals for two separate profiles. The spray shelf tapers near the grips. The wind flange is part of the upper screen. In `access.ts`, only the upper faces of the floor receive timber. Plate edges and the underside use steel. The six seat boards follow the middle basket rail. Keep the existing hatch bore and landing when revising that outline.
 
-`towerFittings.ts` builds the compass arches, inlet, intake mesh and navigation lights. `rigging.ts` connects the forward feeder. `deckRails.ts` builds the wire spans, supports and side-specific forward returns relative to the local deck height. These builders still feed static material batches. The apparent deck slots are material relief and the small casing vents are surface details. Neither creates a collision opening.
+`towerFittings.ts` builds the compass arches, inlet, intake mesh and navigation lights. `rigging.ts` connects the forward feeder. `deckRails.ts` builds the wire spans, supports and side-specific forward returns relative to the local deck height. These builders still feed static material batches. Phase 3.7 replaces the simulated main deck slots and casing recesses with geometry. Neither creates a crew access route.
 
 Use [the audit cameras](docs/phase-36/cameras.json) and [component notes](docs/exterior-audit.md) alongside `tests/historical-exterior.test.mjs`. The tests sample rendered triangles, rail spans and fitting counts. First-person reach and collision remain future work.
 

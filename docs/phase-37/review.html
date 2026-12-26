@@ -1,0 +1,268 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>U 570 · Hull and deck study</title>
+<style>
+*{box-sizing:border-box}
+body{background:#10232b;color:#f6f2e7;margin:auto;max-width:1360px;padding:3vw 4vw;font:16px/1.45 system-ui}
+header,section,.row{display:flex;gap:15px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header,small,strong{font:600 12px/1.45 system-ui;letter-spacing:.125em;text-transform:uppercase;color:#aac7cc}
+header{border-bottom:1px solid #47626a;padding-bottom:14px}
+h1{font:normal clamp(32px,4.5vw,58px)/1.08 Georgia;margin:24px 0 8px}
+h2{font:normal 26px Georgia;margin:0}
+p{color:#cedadd;margin:6px 0}
+a,strong{color:#efc17a;text-underline-offset:4px}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:18px 0 26px}
+button{font:14px system-ui;cursor:pointer;color:#dce9e8;background:#193642;border:1px solid #40606b;padding:6px 9px;border-radius:5px}
+button:hover{border-color:#efc17a}button[aria-pressed=true]{background:#efc17a;color:#10232b}
+#stage{position:relative;overflow:hidden;margin:16px auto 4px;max-width:100%;background:#bdced1}
+#stage img,#stage input{position:absolute;inset:0;width:100%;height:100%}
+#stage input{opacity:0;cursor:ew-resize;margin:0}
+#stage span{position:absolute;top:8px;font:12px system-ui;letter-spacing:.08em;background:#11252cdd;border-radius:4px;padding:4px 9px}
+#bar{position:absolute;top:0;bottom:0;width:2px;box-shadow:0 0 3px #0007;background:white}
+#range{width:100%;margin:10px 0}
+input{accent-color:#efc17a}
+label{cursor:pointer}
+article{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:14px 0 22px}
+details{margin:14px 0;padding:12px 0;border-top:1px solid #47626a}
+summary{cursor:pointer;color:#efc17a}details img{width:100%;margin-top:12px}
+@media(max-width:650px){article{grid-template-columns:1fr;gap:8px}button{font-size:12px}#stage span{font-size:10px;top:3px}}
+</style>
+<header><span>Type VIIC &nbsp; / &nbsp; U 570</span><span>August 1941 &nbsp; • &nbsp; Phase 3.7</span></header>
+<h1>Hull and deck study</h1>
+<p>Choose a view and drag the divider to compare the two models. Source links open online.</p>
+<nav aria-label="Inspection views"></nav>
+<section><h2></h2><a id="ref" target="_blank" rel="noopener"></a></section>
+<div id="stage"><img id="right" alt="Phase 3.7"><img id="left" alt="Phase 3.6"><img id="guide" alt="Drawing guides" hidden><div id="bar"></div>
+<span style="left:9px">3.6</span><span style="right:9px">3.7</span><input id="drag" type="range" aria-label="Move divider" tabindex="-1"></div>
+<input id="range" type="range" aria-label="Previous model share">
+<div id="legend"><div class="row"><label><input id="guides" type="checkbox" checked> Drawing guides</label><small id="key"></small></div>
+<p>These lines join approximate readings of the reproduced plan. They exclude appendages and do not establish exact offsets.</p></div>
+<article aria-live="polite"><div><strong>Phase 3.6</strong><p id="old"></p></div><div><strong>Phase 3.7</strong><p id="updated"></p></div></article>
+<details open><summary>Six transverse sections</summary><img id="cuts" alt="Six hull and saddle section comparisons">
+<p>Lines show model cuts with simplified casing and deck edges. Dots mark estimated extents from the drawing. Overlapping curves include buried geometry at the tank joints.</p></details>
+<small>Project dimensions &nbsp; / &nbsp; 67.10 m length &nbsp; · &nbsp; 6.20 m beam &nbsp; · &nbsp; 4.74 m draught</small>
+<script>
+const views=[
+ [
+  "starboard",
+  "Starboard elevation",
+  "David Taylor plan",
+  "https://www.uboatarchive.net/U-570/U-570GeneralPlanDavidTaylorHR.htm",
+  "The forefoot was shallow and the aft keel narrow.",
+  "Compare the longer low bow, rising afterbody and broader keel. The lower guide follows the body and excludes the skeg."
+ ],
+ [
+  "port",
+  "Port elevation",
+  "David Taylor plan",
+  "https://www.uboatarchive.net/U-570/U-570GeneralPlanDavidTaylorHR.htm",
+  "Continuous vents and a square exhaust matched the opposite side.",
+  "The stepped shoulder and separate short port bank are visible. The exhaust follows the early class pattern."
+ ],
+ [
+  "overhead",
+  "Deck plan",
+  "David Taylor plan",
+  "https://www.uboatarchive.net/U-570/U-570GeneralPlanDavidTaylorHR.htm",
+  "The deck narrowed evenly forward and was too broad aft of the tower.",
+  "The gun platform now widens separately. The asymmetric closures divide storage from the central passage. The rails and planes extend beyond the deck guide."
+ ],
+ [
+  "bow",
+  "Bow elevation",
+  "David Taylor plan",
+  "https://www.uboatarchive.net/U-570/U-570GeneralPlanDavidTaylorHR.htm",
+  "The forward planes sat high and the tank lobes were narrow.",
+  "Low fixed planes and fuller shoulders follow the transverse evidence. The guards remain estimated."
+ ],
+ [
+  "stern",
+  "Stern elevation",
+  "David Taylor plan",
+  "https://www.uboatarchive.net/U-570/U-570GeneralPlanDavidTaylorHR.htm",
+  "The twin rudders were widely spaced and the keel thin.",
+  "The revised rudders bracket the central skeg. Propeller axes and rotation remain independent."
+ ],
+ [
+  "foredeck",
+  "Forward deck",
+  "Inspection photo 2",
+  "https://www.uboatarchive.net/U-570/U-570Photo2.htm",
+  "A circular buoy cover and generic discs stood above wide seams.",
+  "A low port buoy cover, loading panels and housed bitts distinguish the areas ahead of the gun. The open inspection configuration is excluded."
+ ],
+ [
+  "aftdeck",
+  "After deck",
+  "Inspection photo 3",
+  "https://www.uboatarchive.net/U-570/U-570Photo3.htm",
+  "The afterdeck was broad and almost bare.",
+  "Look along the slotted timber and tank shoulders towards the after escape and service covers. Weld positions remain illustrative."
+ ],
+ [
+  "storage",
+  "Storage covers",
+  "Inspection photo 1",
+  "https://www.uboatarchive.net/U-570/U-570Photo1.htm",
+  "Two circular hatches represented the deck loading areas.",
+  "Divided lids close the external stowage runs. The adjacent port group follows the space marked for a boat on the drawing. Its contents are unresolved."
+ ],
+ [
+  "grip",
+  "Stem and tread",
+  "The Wolf Pack I",
+  "https://www.uboatarchive.net/Modeling/the_wolf_pack_compr.pdf",
+  "Planking reached the tip and a single rod took the wire.",
+  "Steel tread, the lead eye, forward fairleads and flush pair occupy the taper. No cutter or later British fittings are shown."
+ ],
+ [
+  "anchor",
+  "Anchor well",
+  "British report",
+  "https://www.uboatarchive.net/U-570/U-570BritishReport.htm",
+  "A straight exposed rod and simple hooks stood off the plating.",
+  "A shallow cheek, hawse opening and shaped flukes follow the starboard taper. The anchor count is firm. The recess profile is comparative."
+ ],
+ [
+  "mooring",
+  "Mooring station",
+  "British report",
+  "https://www.uboatarchive.net/U-570/U-570BritishReport.htm",
+  "The after third lacked its housed bollards.",
+  "Both pairs flank the engine access area. Seat positions, head outlines and box assignments are estimates."
+ ],
+ [
+  "tank",
+  "Starboard shoulder",
+  "Inspection photo 3",
+  "https://www.uboatarchive.net/U-570/U-570Photo3.htm",
+  "A featureless narrow lobe ran below a row of simulated slots.",
+  "The crown rolls into the body beneath open casing bays. The circular and oval plates have uncertain functions."
+ ],
+ [
+  "shoulder",
+  "Port shoulder",
+  "David Taylor plan",
+  "https://www.uboatarchive.net/U-570/U-570GeneralPlanDavidTaylorHR.htm",
+  "The body met the old tank with a pointed taper.",
+  "The shorter, lower return follows the transition towards frame 14. The seam pattern remains provisional."
+ ],
+ [
+  "exhaust",
+  "Exhaust and stern vents",
+  "The Wolf Pack I",
+  "https://www.uboatarchive.net/Modeling/the_wolf_pack_compr.pdf",
+  "A rectangular grille interrupted the aft row.",
+  "The early oval exhaust sits above the long row. The exact August outlet style is unconfirmed."
+ ],
+ [
+  "transom",
+  "Aft mooring",
+  "British report",
+  "https://www.uboatarchive.net/U-570/U-570BritishReport.htm",
+  "Fixed posts and two single struts stood on timber.",
+  "A housed centre pair, two tripod supports and low covers stand on a steel end. The light and terminal hardware remain incomplete."
+ ],
+ [
+  "keel",
+  "Keel and afterbody",
+  "British report",
+  "https://www.uboatarchive.net/U-570/U-570BritishReport.htm",
+  "The keel pinched out early and the stern taper was steep.",
+  "A wider box blends into the afterbody. The V-shaped shoe remains a visual approximation."
+ ],
+ [
+  "gear",
+  "Stern gear",
+  "US inspection",
+  "https://www.uboatarchive.net/U-570/U-570ONIReport.htm",
+  "The rudders had narrow edges and an oversized after plane chord.",
+  "Deeper shoe, short thick planes, rounded guards, bearing details and twin rudders. The moving screws retain their existing shafts."
+ ],
+ [
+  "stem",
+  "Forefoot",
+  "David Taylor plan",
+  "https://www.uboatarchive.net/U-570/U-570GeneralPlanDavidTaylorHR.htm",
+  "The underside turned up early and the planes were too high.",
+  "A deeper forefoot leads into the rounded stem. The plans show cutters omitted by the captured boat. The lower port recesses remain unresolved."
+ ],
+ [
+  "starVents",
+  "Starboard drainage",
+  "The Wolf Pack III",
+  "https://www.uboatarchive.net/Modeling/the_wolf_pack_3.pdf#page=164",
+  "Both sides shared a single line of repeated shapes.",
+  "25 horizontal upper openings and 14 lower openings, plus a four-slot rise and an isolated high vent. The exact pitch is inferred."
+ ],
+ [
+  "portVents",
+  "Port drainage",
+  "The Wolf Pack III",
+  "https://www.uboatarchive.net/Modeling/the_wolf_pack_3.pdf#page=164",
+  "The shorter upper row was missing.",
+  "21 horizontal upper and 16 lower openings. The longer port channel reaches farther forward under the deck."
+ ],
+ [
+  "surface",
+  "Surface passage",
+  "Capture sequence",
+  "https://www.uboatarchive.net/U-570/U-570CapturePhotos.htm",
+  "The old visible waterline followed a generic width blend.",
+  "The foam now follows sampled tank and hull sections. The historical sea state and loading cannot be reproduced from a photograph."
+ ],
+ [
+  "submerged",
+  "Submerged passage",
+  "David Taylor plan",
+  "https://www.uboatarchive.net/U-570/U-570GeneralPlanDavidTaylorHR.htm",
+  "The previous planes sit above the moving screws.",
+  "Check the revised tail silhouette in the same water and light. This is a rendering check only."
+ ],
+ [
+  "underbow",
+  "Submerged bow",
+  "David Taylor plan",
+  "https://www.uboatarchive.net/U-570/U-570GeneralPlanDavidTaylorHR.htm",
+  "A lighter forward body carried high planes.",
+  "The low fixed foils and their guards are visible below the fuller forefoot. Their span and fairing details remain inferred."
+ ]
+]
+const embedded={}
+const file=n=>embedded[n]||n
+const by=id=>document.getElementById(id)
+const nav=document.querySelector('nav')
+by('cuts').src=file('sections.png')
+let selected=0
+function move(v){
+ by('bar').style.left=v+'%'
+ by('left').style.clipPath='inset(0 '+(100-v)+'% 0 0)'
+ by('range').value=by('drag').value=v
+}
+for(const k of ['range','drag'])by(k).oninput=e=>move(e.target.value)
+by('guides').onchange=()=>by('guide').hidden=selected>=3||!by('guides').checked
+views.forEach(([k,name,ref,url,old,updated],i)=>{
+ const b=document.createElement('button')
+ b.textContent=name
+ nav.append(b)
+ b.onclick=()=>{
+  selected=i
+  for(const el of nav.children)el.setAttribute('aria-pressed',el===b)
+  document.querySelector('h2').textContent=String(i+1).padStart(2,'0')+' / '+name
+  by('ref').textContent=ref+' (online)'
+  by('ref').href=url
+  by('stage').style.aspectRatio=i<3?'1920/456':i<5?'1104/936':'16/9'
+  by('stage').style.width=i==3||i==4?'min(79vh,100%)':'100%'
+  by('left').src=file('before-'+k+'.jpg')
+  by('right').src=file('after-'+k+'.jpg')
+  if(i<3)by('guide').src=file(k+'.svg')
+  by('legend').hidden=i>=3
+  by('guides').onchange()
+  by('key').textContent='Teal · Deck     /     Orange · '+(i==2?'Beam':'Underside     /     Blue · Waterline')
+  by('old').textContent=old
+  by('updated').textContent=updated
+  move(50)
+ }
+})
+nav.firstChild.click()
+</script></html>

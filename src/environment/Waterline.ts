@@ -1,5 +1,8 @@
 import * as T from 'three'
 import { boat, section } from '../config/dimensions.ts'
+import { profile } from '../submarine/hull.ts'
+import { tankProfile } from '../submarine/saddles.ts'
+import type { Point } from '../submarine/parts.ts'
 import { attackScope, dive } from '../config/settings.ts'
 import type { DiveController } from '../simulation/DiveController.ts'
 
@@ -9,6 +12,21 @@ const samples = 160
 const sections = Array.from({ length: samples }, (_, i) =>
   section(length * ((i + 0.5) / samples - 0.5)),
 )
+// Cache the actual body and shoulder polylines once. Width changes with
+// immersion, especially where the mean sea cuts the tank crowns.
+const outlines = sections.map((st) => [profile(st, 1), tankProfile(st, 1)])
+function halfBreadth(rows: Point[][], h: number, fallback: number) {
+  let outer = 0
+  for (const row of rows)
+    for (let i = 1; i < row.length; i++) {
+      const a = row[i - 1],
+        b = row[i]
+      if (a[1] > h !== b[1] > h)
+        outer = Math.max(outer, T.MathUtils.lerp(a[2], b[2], (h - a[1]) / (b[1] - a[1])))
+    }
+  return outer || fallback
+}
+
 function strip(data: Uint8Array) {
   const map = new T.DataTexture(data, data.length / 4, 1)
   map.magFilter = map.minFilter = T.LinearFilter
@@ -42,7 +60,7 @@ export class Waterline {
       stern = 0,
       bridge = 0
     for (let i = 0; i < samples; i++) {
-      const [wx, beam, deck, roof, keel] = sections[i]
+      const [wx, , deck, roof, keel] = sections[i]
       const x = c * wx - s * y
       const h = -wx * s - y * c
       const hull = ramp(h - keel, -0.25, 0.22) * (1 - ramp(h - roof, -0.14, 0.42))
@@ -53,7 +71,7 @@ export class Waterline {
         taper *
         ramp(h, roof - 0.3, roof + 0.25) *
         (1 - ramp(h, boat.bridge.top - 0.35, boat.bridge.top + 0.3))
-      const width = T.MathUtils.lerp(beam, deck, ramp(h, -0.5, roof - 0.16))
+      const width = halfBreadth(outlines[i], h, h < keel + 0.12 ? 0 : deck)
       const edge = T.MathUtils.lerp(
         width,
         boat.bridge.beam * 0.5 * taper,
