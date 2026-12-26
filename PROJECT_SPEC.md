@@ -6,6 +6,38 @@ Build an immersive historical simulation of an early wartime standard German Typ
 
 The owner expects Codex tasks to handle development, testing and maintenance. Keep instructions approachable for someone who does not develop software.
 
+## Standards for every phase
+
+Historical accuracy, realistic rendering and immersive exploration are permanent priorities. Apply them to each change within the current [roadmap](ROADMAP.md) phase. Improve the affected parts progressively. Phase 8 brings the work together for final review.
+
+### Historical configuration and evidence
+
+Use the early wartime Type VIIC with **U-570 in its 1941 configuration** as the principal historical reference. Consult original drawings, contemporary photographs and inspection documentation wherever available. Distinguish the wartime fit from changes made after capture. Keep one consistent configuration. Any feature drawn from a later variant or refit needs a documented justification.
+
+Maintain the [historical reference register](HISTORICAL_REFERENCES.md) by major component. Record the boat, date, configuration and source location, including drawing numbers, photograph identifiers or report pages where available. Check proportions, placement, materials, construction and crew access to equipment and fittings.
+
+| Evidence status | What to document |
+| --- | --- |
+| Historically supported | The detail visible or stated in the source and the limits of that observation. |
+| Reconstruction choice | The model decision, the evidence behind it and any assumptions needed to apply it to the 1941 configuration. |
+| Unresolved approximation | The uncertain dimension, feature or relationship, conflicting evidence and what would resolve it. |
+
+Leave unsupported details open. Never invent a fitting, measurement or explanation to fill a gap in the record.
+
+### Visual target and asset rights
+
+Aim for the realism and immersion of dedicated submarine simulation games while keeping the experience responsive in a browser. Avoid a cartoon, plastic or simplistic procedural appearance, especially at first-person distances.
+
+- **Materials and construction.** Use physically based materials with realistic roughness, textures and normal maps. Distinguish painted steel, exposed metal, brass, rubber and timber. Round edges where appropriate, show how parts join and place weathering, corrosion and wear where exposure and use would cause them.
+- **Light and water.** Improve natural lighting and colour reproduction, environmental reflections, contact shadows and ambient occlusion. Show how water interacts with the boat and changes the appearance of wet surfaces. Account for underwater light attenuation and visibility as depth changes.
+- **Geometry and licensing.** Prefer procedural geometry when it meets the visual target. Licensed external textures and detailed 3D assets may be used for meaningful improvements. Verify redistribution rights for every external asset, including use in the repository, website and offline viewer. Document the source, creator, licence and required attribution. Permission to consult a historical reference does not establish permission to distribute it.
+
+### Visual acceptance
+
+For every significant modelling or rendering change, capture matching overview and close-up views before and after implementation. Hold the camera, viewport, lighting, depth, motion state and preset constant for each pair. Compare the model with the relevant historical views and inspect it from several angles for intersections, gaps and visual artefacts.
+
+Follow the [verification steps](AGENTS.md#every-significant-modelling-or-rendering-change). Report the comparison views, reference findings, measured performance across Low, Medium and High, remaining inaccuracies, visual limitations and checks that could not be completed. Automated tests establish only the properties they check. Claims of historical accuracy or photorealism require sufficient historical and visual evidence.
+
 ## Implemented through Phase 2
 
 - One procedural exterior in an animated ocean, with sunlight, sky, fog, wave motion, underwater colour and lighting. Maintain a full-viewport scene and compact controls for modes, state, depth, help, reset, fullscreen and three quality levels.

@@ -1,6 +1,6 @@
 # Development roadmap
 
-Phases 1 and 2 are implemented. The remaining milestones are confirmed future scope. Historical research remains open throughout.
+Phases 1 and 2 are implemented. The remaining milestones are confirmed future scope. Apply the [historical and visual standards](PROJECT_SPEC.md#standards-for-every-phase) throughout all eight phases. Capture baseline views before each significant modelling or rendering change and follow the [visual verification steps](AGENTS.md#every-significant-modelling-or-rendering-change).
 
 ## Phase 1 · Exterior and environment foundation — implemented
 
