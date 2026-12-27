@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Below the waterline · U 570</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1340px;padding:3vw 4vw;background:#0e222b;color:#f5f1e5;font:16px/1.52 system-ui}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,small,b{font:bold 12px/1.4 system-ui;letter-spacing:.13em;text-transform:uppercase;color:#a5cbca}
+header{border-bottom:1px solid #40606a;padding:14px 0}
+h1{font:normal clamp(32px,5vw,62px)/1.1 Georgia;margin:26px 0 10px}
+p{margin:.4em 0;color:#ccdade}
+a,b{color:#ffcb82;text-underline-offset:4px}
+select,button{color:inherit;background:#193844;border:1px solid #587580;border-radius:5px;font:inherit;padding:9px;max-width:100%}
+select{flex:1;min-width:140px}
+button{cursor:pointer}
+nav{margin:20px auto 10px}
+#stage{position:relative;margin:15px auto;background:#c8d2d5;max-width:100%;overflow:hidden}
+#stage img,#stage input{position:absolute;inset:0;height:100%;width:100%}
+#stage input{opacity:0;cursor:ew-resize;margin:0}
+#stage span{position:absolute;top:8px;font:13px system-ui;letter-spacing:.08em;padding:4px 8px;border-radius:3px;background:#0f232be5}
+#rule{position:absolute;width:2px;height:100%;background:white;box-shadow:0 0 4px #0007}
+#share{width:100%}
+input{accent-color:#efc17a}
+article{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin:12px auto 20px}
+details img{width:100%;margin-top:16px}
+summary{cursor:pointer;color:#ffcb82}
+details{border-top:1px solid #40606a;padding:16px 0}
+@media(max-width:600px){article{grid-template-columns:1fr;gap:10px}nav{gap:5px}select{width:55%}button{font-size:13px}}
+</style>
+<header><span>Type VIIC &nbsp; / &nbsp; U 570</span><span>August 1941 &nbsp; · &nbsp; Phase 3.10</span></header>
+<h1>Below the waterline</h1>
+<p>Choose a camera and drag the divider. The left side shows Phase 3.9 and the right side shows Phase 3.10. Source links open online. <a href="../underwater.md">Read the evidence notes</a>.</p>
+<nav><button id="prev" aria-label="Previous view">←</button><select id="camera" aria-label="Camera"></select><button id="next" aria-label="Next view">→</button><button id="new">Revised</button><button id="both">Split</button></nav>
+<label id="legend"><input id="check" type="checkbox" checked> Drawing guide · deck in teal, lower profile or outer breadth in orange</label>
+<div id="stage">
+<img id="right" alt="Revised model"><img id="left" alt="Previous model"><img id="overlay" alt="Drawing guide" hidden>
+<div id="rule"></div><span style="left:8px">3.9</span><span style="right:8px">3.10</span>
+<input id="drag" type="range" aria-label="Divider" tabindex="-1">
+</div>
+<input id="share" type="range" aria-label="Previous model share">
+<article aria-live="polite"><div><b>Phase 3.9</b><p id="old"></p></div><div><b>Phase 3.10</b> &nbsp; <a id="ref" rel="noopener" target="_blank"></a><p id="change"></p></div></article>
+<details><summary>Compare six transverse sections</summary>
+<p>Both outlines come from cuts through the mesh. The dots locate approximate drawing landmarks on a one-metre grid. The body underneath the outer tank remains visible in these cuts.</p>
+<img src="sections.svg" alt="Body, saddle and keel at six frames"></details>
+<footer><small>67.10 m length · 6.20 m beam · 4.74 m draught</small><a href="views.json">Camera settings</a></footer>
+<script>
+const sources = {
+  "G": [
+    "German general arrangement",
+    "https://www.uboatarchive.net/U-570/U-570GeneralPlanEnclosureA.htm"
+  ],
+  "D": [
+    "Taylor redraw",
+    "https://www.uboatarchive.net/U-570/U-570GeneralPlanDavidTaylorHR.htm"
+  ],
+  "R": [
+    "US Navy inspection",
+    "https://www.uboatarchive.net/U-570/U-570ONIReport.htm"
+  ],
+  "B": [
+    "Admiralty report",
+    "https://www.uboatarchive.net/U-570/U-570BritishReport.htm"
+  ],
+  "K": [
+    "German sketchbook",
+    "https://www.uboatarchive.net/Manual/VIICSkizzenbuch.htm"
+  ],
+  "M": [
+    "German manual in translation",
+    "https://www.uboatarchive.net/Manual/Manual.htm"
+  ],
+  "M3": [
+    "Manual, drawing 3",
+    "https://www.uboatarchive.net/Manual/ManualVIICDrawing3.htm"
+  ],
+  "W1": [
+    "The Wolf Pack I",
+    "https://www.uboatarchive.net/Modeling/the_wolf_pack_compr.pdf"
+  ],
+  "B10": [
+    "Stern photo, p. 63",
+    "https://www.uboatarchive.net/Modeling/the_wolf_pack_compr.pdf#page=63"
+  ],
+  "H21": [
+    "Comparative plate layout, p. 216",
+    "https://www.uboatarchive.net/Modeling/the_wolf_pack_2.pdf#page=216"
+  ],
+  "C": [
+    "Capture photographs",
+    "https://www.uboatarchive.net/U-570/U-570CapturePhotos.htm"
+  ]
+}
+const views = [
+ [
+  "port",
+  "Port elevation",
+  "G",
+  "The shoulder ends in a separate blunt tip.",
+  "A longer return carries the shoulder down to the body."
+ ],
+ [
+  "starboard",
+  "Starboard elevation",
+  "D",
+  "The lower forebody lacks shutter seams.",
+  "Check the two cheek levels, low stock and stern heel against the trace."
+ ],
+ [
+  "overhead",
+  "Overhead",
+  "G",
+  "The full beam hides the weak tank landings.",
+  "The half-breadth guide remains independent of deck width. Inspect both ends."
+ ],
+ [
+  "underside",
+  "Underside",
+  "D",
+  "Flat blade outlines and thin rods frame the keel.",
+  "Check the distinct spans, central skeg and twin supports. The overlay shows plan breadth only."
+ ],
+ [
+  "bow",
+  "Bow",
+  "G",
+  "Outside bearings run along blade edges.",
+  "The roots recede under the lower body. Width and stance still depend on section estimates."
+ ],
+ [
+  "stern",
+  "Stern",
+  "G",
+  "Rectangular rudder ends and a narrow transverse rod.",
+  "Rounded rudder returns flank the free centreline. Check the new bearing arms."
+ ],
+ [
+  "fore-profile",
+  "Forward profile",
+  "M3",
+  "Two uninterrupted cheeks above a small plane.",
+  "The high and low shutter seams sit above the permanent plane. The listening faces are static."
+ ],
+ [
+  "aft-profile",
+  "After profile",
+  "G",
+  "An angular plate connects the stock to the keel.",
+  "A faired heel rises to the twin pins. The local counter now turns down around the shutter."
+ ],
+ [
+  "fore-plan",
+  "Forward plan from below",
+  "D",
+  "Short slab with its stock on the edge.",
+  "The swept tip carries a separate outer bearing and a stay aft."
+ ],
+ [
+  "aft-plan",
+  "After plan from below",
+  "D",
+  "The aft blade and guard resemble the forward pair.",
+  "A short thick span sits behind each screw. Compare the inner cutback with the counter."
+ ],
+ [
+  "shoulder",
+  "Crown",
+  "K",
+  "Five covers dispersed over a rolled tank.",
+  "The grouped plates follow the shoulder close to the casing."
+ ],
+ [
+  "waist",
+  "Lower landing",
+  "K",
+  "A second curved shell dives back into the body.",
+  "A single exposed return meets the body near its widest frame."
+ ],
+ [
+  "tank-fore",
+  "Forward end",
+  "G",
+  "A projecting cap interrupts the lower bow.",
+  "Both weld margins converge into the forebody."
+ ],
+ [
+  "tank-aft",
+  "After end",
+  "G",
+  "A rounded end stands clear of the flank.",
+  "The shoulder tapers down to the bare body."
+ ],
+ [
+  "keel",
+  "Keel",
+  "B",
+  "Broad box and narrow returns.",
+  "The central keel remains. Check the lower tank margin and heel separately."
+ ],
+ [
+  "bow-port",
+  "Port bow",
+  "M3",
+  "Bare plating.",
+  "Look along the upper and cut-back lower shutter edges."
+ ],
+ [
+  "bow-starboard",
+  "Starboard bow",
+  "G",
+  "The anchor recess is the only prominent detail on the cheek.",
+  "The two flush panels sit below the preserved recess."
+ ],
+ [
+  "shutters",
+  "Upper shutter",
+  "W1",
+  "No closure line on the shell.",
+  "A narrow joint turns with the skin. The lower corner is clearer in the full cheek views."
+ ],
+ [
+  "stern-door",
+  "Stern quarter",
+  "B",
+  "Counter runs straight past the rudder supports.",
+  "A shallow change of contour carries the underside panel."
+ ],
+ [
+  "stern-face",
+  "Looking forward under the stern",
+  "B10",
+  "No trace of the stern shutter.",
+  "One continuous closure spans the centreline between two short groups of recesses."
+ ],
+ [
+  "forward",
+  "Bow planes",
+  "M",
+  "The thin outline makes the roots hard to read.",
+  "A shaped nose, separate journals and a fixed guard surround each blade."
+ ],
+ [
+  "fore-stock",
+  "Forward bearing",
+  "W1",
+  "A tube runs along the slab edge.",
+  "The outer bearing and thin stay meet outside the blade sweep."
+ ],
+ [
+  "forward-down",
+  "Forward dive cue",
+  "R",
+  "Fixed foreplane.",
+  "Trailing edge rises relative to the stationary stay."
+ ],
+ [
+  "forward-up",
+  "Forward rise cue",
+  "R",
+  "Same static blade.",
+  "Reverse deflection about the same transverse stock."
+ ],
+ [
+  "after",
+  "Aft planes",
+  "R",
+  "Angular plate behind the screws.",
+  "The thicker section narrows at the inboard end and clears the upper arm."
+ ],
+ [
+  "after-down",
+  "Aft dive cue",
+  "M",
+  "Fixed plane.",
+  "Opposite cue to the bow. The guard and screw axes stay in place."
+ ],
+ [
+  "after-up",
+  "Aft rise cue",
+  "M",
+  "No change relative to the previous view.",
+  "Compare the trailing edge against the lower edge of the hull."
+ ],
+ [
+  "rudders",
+  "Twin rudders",
+  "G",
+  "Slab edges and simple posts.",
+  "Rounded, tapered blades sit between head and heel bearings."
+ ],
+ [
+  "turn",
+  "Turn demonstration",
+  "B",
+  "Fixed twin slabs.",
+  "An isolated review pose rotates both about their own stocks. Normal running stays straight."
+ ],
+ [
+  "skeg",
+  "Lower frame",
+  "M3",
+  "Hard angular dogleg.",
+  "Rounded heel and swept arms return to the two pins."
+ ],
+ [
+  "brackets",
+  "Shaft brackets",
+  "R",
+  "Thin cylindrical braces.",
+  "Shaped landing arms and a stepped bearing meet the existing shaft line."
+ ],
+ [
+  "screws",
+  "Propeller detail",
+  "G",
+  "Three blades on a turned boss.",
+  "The existing propeller remains. Inspect its clearance from the new support."
+ ],
+ [
+  "cheek-port",
+  "Port cheek",
+  "W1",
+  "Unbroken outer shell.",
+  "Two levels and the canted lower nose follow the local curvature."
+ ],
+ [
+  "cheek-starboard",
+  "Starboard cheek",
+  "G",
+  "Plain plating below the anchor.",
+  "Second pair at the same heights. Exact joint widths are unknown."
+ ],
+ [
+  "counter",
+  "Counter from below",
+  "B10",
+  "No single centreline closure.",
+  "The short shutter wraps across both halves. The dark ports are relief only."
+ ],
+ [
+  "plate-run",
+  "Cover pattern",
+  "H21",
+  "Evenly distributed plate estimates.",
+  "Three transverse ovals and two rounds per side. The plan used here is comparative."
+ ],
+ [
+  "trim-fore",
+  "Half dive cue",
+  "D",
+  "No local rotation.",
+  "The forward blade has reached half the inspection cue."
+ ],
+ [
+  "trim-aft",
+  "Half rise cue",
+  "D",
+  "No local rotation.",
+  "The short aft blade is midway back through its range."
+ ],
+ [
+  "surface",
+  "Surface",
+  "C",
+  "Phase 3.9 running waterline.",
+  "Compare the wet shoulder and the contact line under identical swell."
+ ],
+ [
+  "transition",
+  "Submerging",
+  "M",
+  "The hull pitches around static planes.",
+  "Check plane motion, forward shoulder and subdued seams under water."
+ ],
+ [
+  "water-a",
+  "Attack window",
+  "M",
+  "Long scope viewing state.",
+  "The same optical head remains above the moving surface."
+ ],
+ [
+  "water-s",
+  "Search window",
+  "M",
+  "Short scope viewing state.",
+  "The normal exchange still brings the other window above the water."
+ ],
+ [
+  "submerged",
+  "Submerged",
+  "D",
+  "Underwater bow and tank outline.",
+  "Compare the ends and the settled blades under attenuation."
+ ],
+ [
+  "deep",
+  "Deep",
+  "G",
+  "Stern silhouette in low light.",
+  "The heel, screws and twin rudders remain visible in the water column."
+ ],
+ [
+  "surfacing",
+  "Surfacing",
+  "M",
+  "Body rotation alone.",
+  "Look for the aft cue as the boat approaches the surface."
+ ]
+]
+const el=id=>document.getElementById(id)
+const camera=el('camera')
+views.forEach(([,title],i)=>camera.add(new Option(String(i+1).padStart(2,'0')+' / '+title,i)))
+function move(value){
+  el('rule').style.left=value+'%'
+  el('left').style.clipPath='inset(0 '+(100-value)+'% 0 0)'
+  el('share').value=el('drag').value=value
+}
+function show(index){
+  const i=(index+views.length)%views.length
+  const [key,,ref,old,change]=views[i]
+  camera.selectedIndex=i
+  el('old').textContent=old
+  el('change').textContent=change
+  el('ref').textContent=sources[ref][0]+' ↗'
+  el('ref').href=sources[ref][1]
+  el('stage').style.aspectRatio=i<4?'1920/456':i<10?'1104/936':'16/9'
+  el('stage').style.width=i>=4&&i<10?'min(80vh,100%)':'100%'
+  el('right').src='after-'+key+'.jpg'
+  el('left').src='before-'+key+'.jpg'
+  el('legend').hidden=i>=4
+  if(i<4)el('overlay').src=key+'.svg'
+  el('overlay').hidden=i>=4||!el('check').checked
+  move(50)
+}
+el('check').onchange=()=>el('overlay').hidden=!el('check').checked
+el('share').oninput=el('drag').oninput=e=>move(e.target.value)
+el('prev').onclick=()=>show(camera.selectedIndex-1)
+el('next').onclick=()=>show(camera.selectedIndex+1)
+el('new').onclick=()=>move(0)
+el('both').onclick=()=>move(50)
+camera.onchange=()=>show(camera.selectedIndex)
+show(32)
+</script>
+</html>

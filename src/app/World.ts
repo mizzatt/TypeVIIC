@@ -16,6 +16,7 @@ export class World {
   update(sim: DiveController, dt: number, eyeY: number) {
     this.model.position.set(sim.x, sim.y, 0)
     this.model.rotation.set(sim.roll, 0, sim.pitch, 'ZXY')
+    this.model.surfaces.pose(sim.planeCue)
     for (const rotor of this.model.propellers) rotor.update(sim.distance)
     for (const instrument of Object.values(this.model.periscopes))
       instrument.setExtension(sim.extension(instrument.scope.id))

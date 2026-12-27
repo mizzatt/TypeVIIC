@@ -2,6 +2,22 @@
 
 The target is a representative early wartime standard Type VIIC. U-570, captured in August 1941, is the principal comparison. No claim is made that every detail matches that boat on a particular date. Later VIIC/41 features and wartime tower conversions are outside this baseline.
 
+## Permanent evidence order
+
+Original German engineering records govern design across the entire project. Use this order for every phase, past and future, including hull, fittings, equipment, machinery and interiors.
+
+1. Original German construction drawings, lines, transverse sections, installation drawings and engineering specifications.
+2. Kriegsmarine technical manuals, construction requirements and technical personnel records.
+3. Contemporary German yard records, production specifications and documented design revisions.
+4. German period photographs of construction and operational appearance.
+5. Contemporary Allied inspections and measurements, particularly of U 570.
+6. Documentation and photographs of compatible early Type VIIC boats.
+7. Other Type VII variants only where the same construction can be demonstrated.
+8. Survivors, restorations, specialist research and detailed models.
+9. Dedicated simulations such as UBOAT and Wolfpack for visual comparison only.
+
+Use drawings to establish intent and dated photographs and boat records to establish the actual August 1941 fit of U 570. Preserve reliable boat-specific evidence when a general design disagrees. Investigate series or yard variation, revision, refit, measurement datum and interpretation before resolving the discrepancy. Record remaining conflicts. Use compatible early boats beyond U 570 and explain their applicability. Reopen previous decisions whenever stronger evidence emerges. Track these in the [retrospective register](docs/evidence-review.md).
+
 ## Dimensions in metres
 
 | Quantity | Adopted | Basis |
@@ -115,6 +131,19 @@ Use the [operational evidence by fitting](docs/underway.md#evidence-by-fitting),
 | Lookout and protective casing | [US II.B.11b](https://www.uboatarchive.net/U-570/U-570ONIReport.htm), [photo 4](https://www.uboatarchive.net/U-570/U-570Photo4.htm), [British watchkeeping No. 2523 and damage account](https://www.uboatarchive.net/U-570/U-570BritishReport.htm) | Hoist inoperative. Flush stop, shoulder and cover details inferred. |
 | Attack tube and stand | [Sketch 34a](https://www.uboatarchive.net/U-570/U-570ONIReportPgg34a.jpg), [photo 6](https://www.uboatarchive.net/U-570/U-570Photo6.htm), British Fixed Eyepiece §§1–7 and plates II–III | Use local circumferences and five wires. The 4.5 m sketch note conflicts with the US text and manual. British travel is approximate. |
 | UZO and deployment | [Photo 5](https://www.uboatarchive.net/U-570/U-570Photo5.htm), British Night Sight, [IWM A 9862](https://www.iwm.org.uk/collections/item/object/205143645), [capture series](https://www.uboatarchive.net/U-570/U-570CapturePhotos.htm) | Keep the seat and omit binoculars. October examination shows both raised. No ordinary running order inferred from it. |
+
+## Phase 3.10 · Underwater exterior
+
+Use the [component and revision register](docs/underwater.md#source-register), [component decisions](docs/underwater.md#component-decisions) and [shutter review](docs/underwater.md#closed-exterior-shutters) in place of earlier provisional underwater shapes. The [retrospective register](docs/evidence-review.md) applies to the entire boat.
+
+| Region | Design and boat evidence | Unresolved |
+|---|---|---|
+| Shoulder, keel, cover and drainage pattern | G A 01015, K plates 5, 8a and 27, M pp. 34–35, B Hull §4, H21 comparative only | Obtain lines, outer shell, yard cover and weld drawings. |
+| Fore and aft planes, rudders, skeg, screws | G and M3, M pp. 47 and 67–69, R II.B.6, B §§6 and 10, W1 B8 and C29 | Exposed aft area differs from manual. Check root, span and bearing sections. |
+| Closed shutters | G, M3, M p. 48, R II.B.5, B §§1, 11–12, W1 B10, pp. 58–59 and 151 | Four bow and one stern established. Exact external seam contours are visual estimates. |
+| Listening faces and paint | B G.H. Gear, R, W1 p. 40 | Face scale, individual positions and finish. |
+
+The linked DDB binary returned 404. Its title, date, revision and applicability remain unverified. Do not cite it for construction details without recovering and checking the document.
 
 ## Research queue
 

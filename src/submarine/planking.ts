@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { section, stations } from '../config/dimensions.ts'
+import { section, deckStations } from '../config/dimensions.ts'
 import { Parts, paint as p, type Point } from './parts.ts'
 import { strip } from './loft.ts'
 
@@ -30,9 +30,9 @@ export function planking(m: Parts) {
   const { shoulder, tongue } = timber
   const bed = [
     section(aft),
-    ...stations.filter(([x]) => x > aft && x < shoulder),
+    ...deckStations.filter(([x]) => x > aft && x < shoulder),
     section(shoulder),
-    ...stations.filter(([x]) => x > shoulder && x < fore),
+    ...deckStations.filter(([x]) => x > shoulder && x < fore),
     section(fore),
   ]
   for (const sign of [-1, 1])
@@ -128,8 +128,8 @@ export function planking(m: Parts) {
       p.rail,
     )
   for (const end of [
-    [...stations.filter(([x]) => x < aft), section(aft)],
-    [section(fore), ...stations.filter(([x]) => x > fore)],
+    [...deckStations.filter(([x]) => x < aft), section(aft)],
+    [section(fore), ...deckStations.filter(([x]) => x > fore)],
   ]) {
     strip(
       m,

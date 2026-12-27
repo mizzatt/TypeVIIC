@@ -13,6 +13,20 @@ Prioritise historical accuracy, realistic rendering and immersive exploration. A
 
 ### Historical evidence
 
+Original German engineering records govern design across the entire project. Use this order for every phase, past and future, including hull, fittings, equipment, machinery and interiors.
+
+1. Original German construction drawings, lines, transverse sections, installation drawings and engineering specifications.
+2. Kriegsmarine technical manuals, construction requirements and technical personnel records.
+3. Contemporary German yard records, production specifications and documented design revisions.
+4. German period photographs of construction and operational appearance.
+5. Contemporary Allied inspections and measurements, particularly of U 570.
+6. Documentation and photographs of compatible early Type VIIC boats.
+7. Other Type VII variants only where the same construction can be demonstrated.
+8. Survivors, restorations, specialist research and detailed models.
+9. Dedicated simulations such as UBOAT and Wolfpack for visual comparison only.
+
+Use drawings to establish intent and dated photographs and boat records to establish the actual August 1941 fit of U 570. Preserve reliable boat-specific evidence when a general design disagrees. Investigate series or yard variation, revision, refit, measurement datum and interpretation before resolving the discrepancy. Record remaining conflicts. Use compatible early boats beyond U 570 and explain their applicability. Reopen previous decisions whenever stronger evidence emerges. Track these in the [retrospective register](docs/evidence-review.md).
+
 - Use the early wartime Type VIIC with U-570 in its 1941 configuration as the principal reference. Consult original drawings, contemporary photographs and inspection records wherever available. Identify the boat, date and configuration shown. Document the evidence and justification before adopting any feature from a later variant or refit.
 - Maintain [HISTORICAL_REFERENCES.md](HISTORICAL_REFERENCES.md) as the reference register. For each major component, cite the relevant sheet, photograph or passage and distinguish supported details, reconstruction choices and unresolved approximations. Record conflicting evidence. Never invent missing details.
 - Check proportions, position, materials, construction and how crew could reach and use each fitting. Inspect access routes and clearances from the crew's point of view.
@@ -42,3 +56,7 @@ Keep the gun displays static. Preserve the independent local shaft axes, accumul
 2. **After editing**, repeat the same views. Compare the pair with appropriate historical references. Inspect close up from multiple angles for intersections, gaps, clipping, flicker and other visual artefacts.
 3. Compare performance on Low, Medium and High using the same scene and device. Record frame times or frame rates, test conditions and any regressions.
 4. Share or link the paired views and report observations, sources, remaining inaccuracies, visual limitations and untested areas. Passing automated tests alone cannot establish historical accuracy or visual quality. Never claim historical accuracy or photorealism without sufficient evidence.
+
+### Underwater exterior
+
+Use the [Phase 3.10 audit](docs/underwater.md) and [inspection views](docs/phase-310/views.json) when revisiting the hull, moving surfaces or water contact. Preserve the distinction between fixed supports, local moving batches and the common body transform. Check intermediate poses, the wet shoulder and both window states. Keep the four forward and one aft shutter contours closed and all listening faces inert. Run tests/underwater.test.mjs with the full suite. Recheck the unresolved aft area against a dimensioned installation sheet before treating the blade outline as settled.

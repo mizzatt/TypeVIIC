@@ -1,3 +1,4 @@
+import { shutterRelief } from './shutters.ts'
 import * as T from 'three'
 import { boat } from '../config/dimensions.ts'
 export const paint = {
@@ -18,6 +19,7 @@ export const paint = {
   silver: 0xbcc5c4,
   casing: 0x7b878a,
   hull: 0x7a878a,
+  appendage: 0x39454b,
 }
 
 // Evaluate in the geometry's own frame so the grain stays attached even
@@ -90,7 +92,7 @@ const decking = `
   diffuseColor.rgb*=.48+.52*smoothstep(-.02,.24,contact);
 `
 
-const plating = `
+const steelFinish = `
   vec2 uv=local.xy+local.z*vec2(.37,.76);
   float fade=1.-smoothstep(.008,.05,length(fwidth(uv)));
   float fine=field(uv*96.);
@@ -100,6 +102,11 @@ const plating = `
   float patina=.84+.22*mottling+.12*runoff+.19*fade*(fine-.5);
   diffuseColor.rgb*=patina*mix(vec3(1.),vec3(.91,.66,.51),wear);
   roughnessFactor+=.15*(mottling-.5)+.1*wear+.13*(fine-.5)*fade;
+  relief=fade*fine*.00055;
+`
+const plating =
+  steelFinish +
+  `
   float plate=abs(fract(local.x/1.84+.5)-.5)*1.84;
   float pixel=fwidth(local.x);
   float weld=lineAt(plate,.008,pixel)-.58*lineAt(plate,.019,pixel);
@@ -173,10 +180,12 @@ export function exteriorMaterial(color: number) {
         : color === paint.casing
           ? plating + boot + rivets
           : color === paint.hull
-            ? plating + boot
-            : [paint.bridge, paint.steel].includes(color)
-              ? plating
-              : ''
+            ? steelFinish + boot + shutterRelief
+            : color === paint.appendage
+              ? steelFinish
+              : [paint.bridge, paint.steel].includes(color)
+                ? plating
+                : ''
   const finish = reflections + (color === paint.glass ? windowReflection : '')
   material.customProgramCacheKey = () => surface + finish
   material.onBeforeCompile = (shader) => {
