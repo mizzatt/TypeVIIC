@@ -221,3 +221,20 @@ export function section(x: number) {
     b = stations[i]
   return a.map((v, j) => v + ((b[j] - v) * (x - a[0])) / (b[0] - a[0]))
 }
+
+// Pressure frames and estimated local X of each opening. See docs/interior.md.
+// Positive Z is starboard. Door centres in the dished plates favour port.
+export const divisions = [
+  { frame: 16.5, x: -15.05, z: 0, dish: 0 },
+  { frame: 29, x: -7.48, z: 0, dish: 0 },
+  { frame: 39, x: -1.46, z: -0.32, dish: -0.32 },
+  { frame: 50.5, x: 5.43, z: -0.32, dish: 0.32 },
+  { frame: 63, x: 13.08, z: 0, dish: 0 },
+]
+export const passage = {
+  round: 31.75 * 0.0254,
+  width: 21.625 * 0.0254,
+  height: 57 * 0.0254,
+  towerFloor: 0.62,
+  skirt: 1.65,
+}

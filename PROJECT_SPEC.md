@@ -56,14 +56,14 @@ For every significant modelling or rendering change, capture matching overview a
 
 Follow the [verification steps](AGENTS.md#every-significant-modelling-or-rendering-change). Report the comparison views, reference findings, measured performance across Low, Medium and High, remaining inaccuracies, visual limitations and checks that could not be completed. Automated tests establish only the properties they check. Claims of historical accuracy or photorealism require sufficient historical and visual evidence.
 
-## Implemented through Phase 3.10
+## Implemented through Phase 4
 
 - One procedural exterior in an animated ocean, with sunlight, sky, fog, wave motion, underwater colour and lighting. Maintain a full-viewport scene and compact controls for modes, state, depth, help, reset, fullscreen and three quality levels.
 - A damped external camera with bounded zoom, resize handling and a shared vessel model. Four selectable destinations share a controller. Submerging and Surfacing are temporary states with conflicting requests locked out.
 - The owner-approved baseline is 67.10 m overall, 6.20 m beam and 4.74 m calm-water draught. The pressure envelope is 50.50 m long with 4.70 m maximum diameter. Keep one world unit per metre and the existing axes.
-- Use the 1941 U-570 evidence as a comparison for the early configuration. The exterior remains an approximation. The six longitudinal zones and tapered pressure envelope are planning data only. See [historical evidence](HISTORICAL_REFERENCES.md) for derivation and open questions.
+- Use the 1941 U-570 evidence as a comparison for the early configuration. The exterior remains an approximation. The walkable rooms use estimated opening stations and a tapered pressure envelope. See [historical evidence](HISTORICAL_REFERENCES.md) for derivation and open questions.
 
-The [bridge access study](docs/bridge-access.md) preserves separate side rungs, a shared open bridge and rear platform, and a closed hatch above the enclosed tower. Phase 4 will add climbing and validate the interior connection. Preserve historical restrictions on movement and avoid adding unsupported gates, floor openings or modern safety fittings.
+The [bridge access study](docs/bridge-access.md) preserves separate side rungs, a shared open bridge and rear platform, and a closed hatch above the enclosed tower. Phase 4 connects the two internal hatches and both banks of rungs. Preserve historical restrictions on movement and avoid adding unsupported gates, floor openings or modern safety fittings.
 
 ### Operating modes and water interaction · Phase 3
 
@@ -101,6 +101,10 @@ Use German section and arrangement evidence for the external tank shoulders, sto
 
 The four forward and single aft exterior shutters stay closed and follow the skin. The listening faces and all military display equipment are static. No control procedures, functional equipment, interiors or new scenarios are part of this phase.
 
+### Historical interior and first person · Phase 4
+
+Keep the [connected foundation](docs/interior.md) in the vessel frame. Preserve six rooms, dished control-room divisions, lighter flat bulkheads elsewhere, and the constrained paths between major fittings. Keep both periscope stations distinct. Support the surface deck, bridge, ladder transfers, return-before-dive choice and interior exploration at every depth. Scope views use the raised optical windows and preserve position. Movement is a visitor aid. Equipment remains inert.
+
 ## Confirmed future requirements
 
 ### Optional harbour and submarine bunker environments
@@ -113,7 +117,7 @@ Plan these as optional future settings. Their schedule, environment selection an
 
 ### Free exploration · Phases 4 and 5
 
-Build connected, walkable compartments with first-person movement, collision detection and a switch between interior and exterior cameras. Maintain a coherent location relative to the moving submarine. Plan for a functional periscope camera aligned with the modelled optics. Provide interactive hatches, ladders, lighting and equipment. Refine room layouts and fittings against documented evidence.
+Preserve the connected walk, collisions and camera switch. Maintain a coherent location relative to the moving submarine. Keep the observation cameras aligned with the modelled optics. Provide interactive hatches, ladders, lighting and equipment. Refine room layouts and fittings against documented evidence.
 
 ### Audio and atmosphere · Phase 6
 

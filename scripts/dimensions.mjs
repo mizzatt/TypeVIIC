@@ -6,7 +6,7 @@ import { pressureSection, compartments } from '../src/interior/layout.ts'
 const svg = [
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 700" width="1480" height="700" role="img" aria-labelledby="title description">
   <title id="title">Type VIIC dimensional study</title>
-  <desc id="description">Side profile of the outer casing and tapered pressure body with six provisional zones. Plan view compares the deck width and overall beam. Metres from midships.</desc>
+  <desc id="description">Side profile of the outer casing and tapered pressure body with six rooms with estimated division stations. Plan view compares the deck width and overall beam. Metres from midships.</desc>
   <rect width="1480" height="700" fill="#f5f7f6"/>
   <g font-family="Arial, sans-serif" fill="#193945">`,
 ]
@@ -28,7 +28,7 @@ function band(rows, top, bottom, y, color, stroke) {
   )
 }
 text(69, 52, 'Type VIIC   /   Dimensional study', 32)
-text(1411, 49, 'PHASE 2     •     PROVISIONAL     /     METRES', 16, 'end')
+text(1411, 49, 'PHASE 4     •     PROVISIONAL     /     METRES', 16, 'end')
 line(69, 78, 1411, 78)
 text(69, 112, 'SIDE     /     Stern to bow')
 text(

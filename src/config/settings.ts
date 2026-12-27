@@ -42,3 +42,14 @@ export const presets = {
   High: { density: 1.6, shadows: 2048, mesh: 300, layers: 4, spray: 1280, motes: 2560 },
 }
 export type Quality = keyof typeof presets
+
+export const firstPerson = {
+  verticalFov: 68,
+  opticalFov: 23,
+  near: 0.023,
+  sensitivity: 0.00235,
+  walkSpeed: 1.64,
+  crouchSpeed: 0.91,
+  standingEye: 1.562,
+  crouchedEye: 1.078,
+}

@@ -2,9 +2,13 @@
 
 Original German engineering records govern the design in all phases. Check actual construction against dated U 570 evidence. Apply the [permanent evidence order](HISTORICAL_REFERENCES.md#permanent-evidence-order) and [revisit earlier decisions](docs/evidence-review.md) as stronger sources emerge.
 
-Follow a moving early wartime Type VIIC from the surface into deep water. Choose any of four operating modes, watch the boat change trim and orbit it throughout the passage. The 67.10 m exterior draws on 1941 U-570 evidence. The [historical record](HISTORICAL_REFERENCES.md) explains the reconstruction and its limits. Interior exploration, a view through the periscope, audio and scenarios are future work.
+Follow a moving early wartime Type VIIC from the surface into deep water. Choose any of four operating modes, watch the boat change trim and orbit it throughout the passage. The 67.10 m exterior draws on 1941 U-570 evidence. The [historical record](HISTORICAL_REFERENCES.md) explains the reconstruction and its limits. Choose **Explore** to walk through the submarine or climb to the bridge. Audio, scenarios and detailed equipment remain future work.
 
-![Side and plan views with provisional pressure envelope and compartment zones](docs/dimensions.svg)
+[See the Phase 4 interior study and walkthrough](docs/interior.md) · [Open the screenshot gallery](docs/phase-4/review.html)
+
+![View forward from the control room](docs/phase-4/start.jpg)
+
+![Side and plan views with estimated pressure envelope and compartment divisions](docs/dimensions.svg)
 
 [Explore the Phase 3.10 underwater audit](docs/underwater.md). Open the [45-view comparison](docs/phase-310/review.html) locally with its image folder. The divider compares the old and revised model. Views 33–35 show the four closed bow panels and the single aft panel. Try the first four views for silhouette overlays, then expand the six transverse sections. The [historical review queue](docs/evidence-review.md) covers the whole boat.
 
@@ -37,14 +41,24 @@ Open the local URL printed by Vite, usually <http://localhost:5173>. Leave the t
 
 | Action | Control |
 | --- | --- |
+| Enter or leave first person | Explore / Orbit button or V. Your position is saved during the session. |
+| Walk and look | WASD, then click the scene for mouse look. Escape releases the mouse. Drag to look if capture is unavailable. |
+| Crouch or stand | Tap Ctrl or C. Release Ctrl before pressing W to avoid the browser shortcut. |
+| Use a door, climb or use a raised scope | E at the prompt |
 | Orbit | Drag with the left mouse button |
 | Zoom | Scroll the wheel |
-| Restore the initial view | Curved arrow button or R |
+| Reset orbit or face the bow on foot | Curved arrow button or R |
 | Change depth | Select any of the four modes at the bottom |
 | Choose periscope | Periscope icon in the top bar, then Aft · Attack or Forward · Search |
 | Graphics quality | Sliders button, then Low, Medium or High |
 | Show controls | Question mark button |
 | Toggle fullscreen | Corner brackets or F |
+
+**First walk.** Start in the control room facing the bow. Walk forward along the port passage to the ladder between the periscopes. Press E to enter the enclosed tower. At Surface, press E again to reach the bridge. Walk aft past the periscope support to the side rungs. E takes you down to the main deck. To go below, retrace the route. In the enclosed tower look down at the ladder before pressing E. If you request a dive outside, choose whether to stay or move back to the control room and dive.
+
+**Through the boat.** Approach a door, face it and press E. Tap Ctrl at a round hatch, walk through and tap again once clear. The visitor ducks automatically at the taller rectangular doors. Shift sideways around equipment. The location label includes the direction you face. V leaves the boat in motion and keeps your place.
+
+**View through the optics.** Select Periscope depth and wait for the transition to finish. For Forward · Search, approach the forward column in the control room. For Aft · Attack, go aft of the ladder in the enclosed tower. Press E to look and again to leave. These are forward observation views only. Changing depth or scope also ends observation.
 
 ### Choose a depth
 
@@ -70,11 +84,14 @@ npm run build
 npm run preview
 ```
 
-Tests use Node's built-in runner on Node 24. They include propeller rotation, aerial clearance and routes past the gun mounts. They cover all 12 directed changes, travel, camera tracking and clearance, water contact, wake decay, assembled model dimensions, the planning zones and sampled clearance between the pressure envelope and outer mesh. The build checks TypeScript again and writes a static site to `dist/`. Serve the entire directory over HTTP. For local production testing open the preview URL, usually <http://localhost:4173>. Opening index.html directly from disk can block ES modules.
+Tests use Node's built-in runner on Node 24. They include propeller rotation, aerial clearance and routes past the gun mounts. They cover all 12 directed changes, travel, camera tracking and clearance, water contact, wake decay, assembled model dimensions, the five divisions, walks to both ends, ladder transfers, optical positions and sampled clearance between the pressure envelope and outer mesh. The build checks TypeScript again and writes a static site to `dist/`. Serve the entire directory over HTTP. For local production testing open the preview URL, usually <http://localhost:4173>. Opening index.html directly from disk can block ES modules.
 
 For a single offline file, run `npm run portable` and open `dist/TypeVIIC.html` in the browser. This version includes the compiled script, styles and licence notices inline.
 
 ### Browser checklist
+
+- Try both routes above, each round door standing and crouched, the ladder in both directions, both sides of the deck, and switching cameras midway. Verify the visitor stays aboard at depth, the scene stays dry and either response to the return prompt works.
+- Try E at each station with the matching scope raised and with it lowered. Verify the view returns to the same location.
 
 - Open developer tools. Check the console for errors and the Network tab for unexpected third-party requests.
 - Confirm the whole boat fits at startup. Watch the waves and boat motion. Orbit toward both ends, scroll in and out, then reset.

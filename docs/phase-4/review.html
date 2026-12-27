@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Type VIIC · A walk through the boat</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #0b1821;
+      color: #eef0e9;
+      font:
+        16px/1.5 system-ui,
+        sans-serif;
+    }
+    main {
+      width: min(1100px, 94%);
+      margin: 3vh auto;
+    }
+    header,
+    nav,
+    section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    header {
+      margin-bottom: 16px;
+    }
+    small {
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #e7c389;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    h1 {
+      font:
+        normal clamp(24px, 4vw, 42px) Georgia,
+        serif;
+      margin: 5px 0;
+    }
+    button,
+    select {
+      color: inherit;
+      border: 1px solid #4e606b;
+      border-radius: 6px;
+      padding: 0.62em 0.89em;
+      background: #132935;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    select {
+      max-width: 54%;
+    }
+    button:hover,
+    button[aria-pressed='true'] {
+      background: #e7c389;
+      color: #132935;
+    }
+    figure {
+      position: relative;
+      margin: 0;
+      background: #122431;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: min(56vw, 61vh);
+      object-fit: contain;
+    }
+    section {
+      margin-top: 18px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: 0.01em;
+    }
+    p {
+      color: #bacad0;
+      margin: 6px 0 18px;
+    }
+    #count {
+      font-variant-numeric: tabular-nums;
+    }
+    #context {
+      font-size: 13px;
+      color: #9ab0ba;
+      border-top: 1px solid #334753;
+      padding-top: 14px;
+      margin-top: 18px;
+    }
+    @media (max-width: 700px) {
+      header {
+        display: block;
+      }
+      select {
+        max-width: 100%;
+        width: 100%;
+      }
+      h2 {
+        font-size: 17px;
+      }
+      img {
+        height: 54vw;
+      }
+      button {
+        font-size: 13px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div>
+        <small>Type VIIC &nbsp; / &nbsp; Phase 4</small>
+        <h1>A walk through the boat</h1>
+      </div>
+      <select aria-label="Choose a view" id="choice"></select>
+    </header>
+    <figure><img id="frame" alt="" /></figure>
+    <section>
+      <h2 id="name"></h2>
+      <button id="compare" hidden>Show before</button>
+    </section>
+    <p id="note"></p>
+    <nav>
+      <button id="prev">← Previous</button><small id="count"></small
+      ><button id="next">Next →</button>
+    </nav>
+    <p id="context">
+      Reconstruction · August 1941 reference configuration. Openings use inspection dimensions. Room
+      surfaces, equipment, lighting and crew clearances are provisional. The last six views compare
+      Phase 3.10 and Phase 4 from the same cameras. Use ← and → to step through.
+    </p>
+  </main>
+  <script>
+    const views = [
+      [
+        'layout',
+        'Longitudinal cut',
+        'Stern at left, bow at right. A centreline cut reveals the six rooms and enclosed tower. The tanks and batteries below the flats are outside this phase.',
+      ],
+      [
+        'forward',
+        'Forward compartment',
+        'Looking towards four closed housings beyond the bunks. The beams above the central aisle follow the arrangement visible in inspection photograph 10.',
+      ],
+      [
+        'wardroom',
+        'Forward accommodation',
+        'Port side, looking aft across the wardroom table. The joinery and exact furniture clearances are estimates.',
+      ],
+      [
+        'radio',
+        'Listening and radio recesses',
+        'Two starboard workspaces opposite the captain’s berth. The cabinets stand in for equipment reserved for Phase 5.',
+      ],
+      [
+        'door',
+        'Round control-room hatch',
+        'The pressure door is open. Tap Ctrl to pass through the raised opening.',
+      ],
+      [
+        'start',
+        'Control room',
+        'Port chart surface, central periscope trunk and starboard panel faces. The deck and shell retain their local heights during a dive.',
+      ],
+      [
+        'ladder',
+        'Lower ladder and skirt',
+        'Look up from the control room towards the lower hatch. The manual gives the skirt edge at about 1.65 m above the flat.',
+      ],
+      [
+        'tower-aft',
+        'Enclosed tower · looking aft',
+        'The attack station is above the control room. Its fixed viewing position is separate from the forward search station.',
+      ],
+      [
+        'tower-up',
+        'Upper ladder and bridge hatch',
+        'The route continues up to the shared bridge and rear platform. Look down beside the ladder to return to control.',
+      ],
+      [
+        'bridge',
+        'On the open bridge',
+        'At crew eye height the curved screen obscures much of the foredeck. Walk aft to the rungs beside the rear platform.',
+      ],
+      [
+        'deck',
+        'Port deck',
+        'View forward beside the casing. The walk stays inside the deck edge and clears the grab rail.',
+      ],
+      [
+        'bunks',
+        'Petty officers’ quarters',
+        'Looking aft between the bunks towards the galley and the light watertight door.',
+      ],
+      [
+        'galley',
+        'Galley',
+        'Port working surface at the aft end of the accommodation. The fittings are static outlines.',
+      ],
+      [
+        'engines',
+        'Diesel engine room',
+        'Two banks leave a narrow centre passage. Casing covers establish scale without working internals.',
+      ],
+      [
+        'motors',
+        'Electric motor room',
+        'The motor and switchboard masses flank the passage into the stern. There is no pressure division at the compressors.',
+      ],
+      [
+        'aft',
+        'Aft compartment',
+        'One closed housing terminates the walk. Steering equipment and services remain incomplete.',
+      ],
+      [
+        'welcome',
+        'Starting position',
+        'Explore places the visitor in control, looking towards the bow.',
+      ],
+      [
+        'submerged',
+        'Submerged · 35 m',
+        'Same starting position below the sea. Cabin lighting is isolated from water, sunlight and fog.',
+      ],
+      [
+        'search',
+        'Forward · Search',
+        'Observation from the selected optical window, reached from control.',
+      ],
+      [
+        'attack',
+        'Aft · Attack',
+        'Observation from the other head, reached from the enclosed tower.',
+      ],
+      [
+        'context',
+        'Tower and approaches',
+        'The exterior silhouette and visible deck access remain in place.',
+      ],
+      [
+        'hatch',
+        'Upper hatch',
+        'The previously static lid now pivots. Both views show the resting position.',
+      ],
+      [
+        'control',
+        'Control-room comparison',
+        'The former view through the exterior shell now shows the control-room trunk and panels.',
+      ],
+      [
+        'bow',
+        'Bow comparison',
+        'The new timber flat, bunks and overhead beams enclose the forward passage.',
+      ],
+      [
+        'diesel',
+        'Machinery comparison',
+        'This camera now sits between two engine banks, facing aft.',
+      ],
+      [
+        'tower',
+        'Tower comparison',
+        'The same position now lies beside the ladder. Its rail partly obscures the view. See the wider tower views above.',
+      ],
+    ]
+    const el = (id) => document.getElementById(id)
+    let i = 0,
+      before = false
+    const paired = () => i >= views.length - 6
+    function show(n) {
+      i = (n + views.length) % views.length
+      const [key, title, note] = views[i]
+      el('choice').value = i
+      el('frame').src = (paired() ? (before ? 'before-' : 'after-') : '') + key + '.jpg'
+      el('frame').alt = title
+      el('name').textContent = title + (paired() ? (before ? ' · Before' : ' · After') : '')
+      el('note').textContent = note
+      el('count').textContent = i + 1 + ' / ' + views.length
+      el('compare').hidden = !paired()
+      el('compare').textContent = before ? 'Show after' : 'Show before'
+      el('compare').setAttribute('aria-pressed', before)
+    }
+    views.forEach((v, j) => el('choice').add(new Option(j + 1 + '   ' + v[1], j)))
+    el('choice').onchange = (e) => show(Number(e.target.value))
+    el('prev').onclick = () => show(i - 1)
+    el('next').onclick = () => show(i + 1)
+    el('compare').onclick = () => {
+      before = !before
+      show(i)
+    }
+    addEventListener('keydown', (e) => {
+      if (e.target === el('choice')) return
+      if (e.key === 'ArrowLeft') show(i - 1)
+      if (e.key === 'ArrowRight') show(i + 1)
+    })
+    show(0)
+  </script>
+</html>

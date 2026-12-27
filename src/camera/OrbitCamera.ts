@@ -34,6 +34,9 @@ export class OrbitCamera implements CameraRig {
     this.controls.addEventListener('start', () => (this.atDefault = false))
     this.reset()
   }
+  enable(on: boolean) {
+    this.controls.enabled = on
+  }
   resize(width: number, height: number) {
     this.view.aspect = width / height
     this.view.fov = Math.max(

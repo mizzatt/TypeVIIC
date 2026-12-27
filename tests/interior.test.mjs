@@ -1,0 +1,183 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { Group, Vector3 } from 'three'
+import { Movement } from '../src/player/Movement.ts'
+import { FirstPerson } from '../src/camera/FirstPerson.ts'
+import { createInterior } from '../src/interior/model.ts'
+import { openings, pressureSection, floor } from '../src/interior/layout.ts'
+import { DiveController } from '../src/simulation/DiveController.ts'
+import { instruments, pressureAft, pressureForward } from '../src/config/dimensions.ts'
+
+const interior = createInterior()
+const visit = () => new Movement(interior.blocks)
+const walk = (w, dx, dz = 0) => {
+  const n = Math.ceil(Math.hypot(dx, dz) * 40)
+  for (let i = 0; i < n; i++)
+    w.update(Math.sign(dx), Math.sign(dz), 1 / (40 * (w.crouched ? 0.91 : 1.64)))
+}
+function use(w, label) {
+  const a = w.action(true)
+  assert.ok(a?.label.includes(label), a?.label + ' at ' + JSON.stringify(w.pose))
+  a.use()
+  for (let i = 0; i < 51; i++) w.update(0, 0, 0.05)
+  assert.ok(w.collision.clear(w.pose, w.crouched))
+}
+test('five divisions, two circular throats with ONI clear dimensions', () => {
+  assert.deepEqual(
+    openings.map((d) => d.frame),
+    [16.5, 29, 39, 50.5, 63],
+  )
+  for (const d of openings) {
+    assert.equal(d.w, d.round ? 0.80645 : 0.549275)
+    assert.ok(Math.abs(d.h - (d.round ? 0.80645 : 1.4478)) < 1e-6)
+  }
+})
+test('closed leaves, mid-swing and round coamings block passage until crouched', () => {
+  const w = visit()
+  walk(w, 8)
+  assert.ok(w.pose.x < 5.43)
+  w.action(true).use()
+  w.update(1, 0, 0.14)
+  assert.ok(w.collision.angles[3] < 0 && w.collision.angles[3] > -1.56)
+  w.update(0, 0, 0.5)
+  walk(w, 1)
+  assert.ok(w.pose.x < 5.43)
+  w.toggleCrouch()
+  walk(w, 0.27)
+  w.toggleCrouch()
+  assert.ok(w.crouched)
+  assert.equal(w.action(true), undefined)
+  walk(w, 1.42)
+  w.toggleCrouch()
+  w.yaw = Math.PI
+  w.toggleCrouch()
+  use(w, 'Close')
+  walk(w, 3)
+  assert.ok(w.pose.x > 5.43)
+})
+test('walk from the control room to each end and return through all five doors', () => {
+  for (const dir of [-1, 1]) {
+    const w = visit()
+    w.toggleCrouch()
+    w.yaw = dir < 0 ? Math.PI : 0
+    for (const label of dir < 0 ? ['round hatch', 'door', 'door'] : ['round hatch', 'door']) {
+      walk(w, 14)
+      use(w, 'Open ' + label)
+    }
+    walk(w, 12)
+    assert.ok(dir < 0 ? w.pose.x < -21.6 : w.pose.x > 20.6)
+    walk(w, -26)
+    assert.equal(w.room, 'Control room')
+  }
+})
+test('bounded movement, equipment and pressure headroom survive long steps', () => {
+  const w = visit(),
+    p = w.pose
+  w.collision.move(p, 0, -6, false)
+  assert.ok(p.z > -1.4)
+  assert.ok(!w.collision.clear({ x: -11, z: 1, level: 'hull' }, true))
+  assert.ok(!w.collision.clear({ x: 2.51, z: 0, level: 'tower' }, false))
+  assert.ok(!w.collision.clear({ x: 7.7, z: 0, level: 'deck' }, false))
+  for (const level of ['tower', 'deck', 'hull', 'bridge'])
+    assert.ok(!w.collision.clear({ x: 0, z: 3, level }, true))
+})
+for (const s of [-1, 1])
+  test('deck, rear platform and both hatch transfers on side ' + s, () => {
+    const w = visit()
+    if (s > 0) walk(w, 0, 1.32)
+    walk(w, 2.575)
+    use(w, 'Climb to conning')
+    assert.equal(w.pose.level, 'tower')
+    assert.ok(w.action(false).label.includes('Descend'))
+    use(w, 'Climb to bridge')
+    assert.equal(w.action(false), undefined)
+    walk(w, -3.48)
+    assert.equal(w.room, 'Rear platform')
+    walk(w, 1.42)
+    use(w, 'Descend to deck')
+    const landing = w.pose.x
+    walk(w, 9)
+    assert.ok(w.pose.x > 9)
+    walk(w, landing - w.pose.x)
+    assert.equal(w.pose.level, 'deck')
+    w.action(true).use()
+    for (let i = 0; i < 51; i++) {
+      w.update(0, 0, 0.05)
+      if (Math.abs(w.eye.z) > 0.65 && Math.abs(w.eye.z) < 1.06) assert.ok(w.eye.y < 4.11)
+    }
+    assert.equal(w.pose.level, 'bridge')
+    walk(w, 0, 0.193 * s)
+    walk(w, 2)
+    if (w.pose.x < 2.13) {
+      walk(w, 0, 0.19 * s)
+      walk(w, 0.42)
+    }
+    use(w, 'Descend to conning')
+    w.pitch = -0.73
+    use(w, 'Descend to control')
+    assert.equal(w.room, 'Control room')
+    assert.ok(Math.abs(w.eye.y - floor(2.51) - 1.562) < 0.001)
+  })
+test('local eye, optics and return pose track a single moving boat across depth changes', () => {
+  const sim = new DiveController(),
+    boat = new Group(),
+    cam = new FirstPerson(),
+    w = visit()
+  const follow = () => {
+    boat.position.set(sim.x, sim.y, 0)
+    boat.rotation.set(sim.roll, 0, sim.pitch, 'ZXY')
+    cam.follow(w, boat, sim)
+    return boat.worldToLocal(cam.view.position.clone())
+  }
+  for (const id of ['search', 'attack']) {
+    if (id === 'search') walk(w, 3.9)
+    else {
+      walk(w, -1.35)
+      use(w, 'Climb to conning')
+      walk(w, -0.63)
+    }
+    const saved = w.eye.clone()
+    sim.selectScope(id)
+    sim.request('Periscope')
+    sim.update(36)
+    w.action(false, id).use()
+    const scope = instruments[id]
+    assert.ok(
+      follow().distanceTo(new Vector3(scope.x + scope.glassX, scope.top - scope.windowDrop, 0)) <
+        1e-7,
+    )
+    w.action(false, id).use()
+    for (const mode of ['Deep', 'Submerged', 'Surface']) {
+      sim.request(mode)
+      for (let i = 0; i < 32; i++) {
+        sim.update(1)
+        assert.ok(follow().distanceTo(saved) < 1e-6)
+        assert.equal(cam.view.layers.mask, 2)
+      }
+    }
+  }
+})
+test('interior batches use the cabin layer and fit the pressure envelope below the crown', () => {
+  interior.group.updateMatrixWorld()
+  const point = new Vector3()
+  interior.group.traverse((o) => {
+    if (!o.isMesh) return
+    assert.equal(o.layers.mask, 2)
+    assert.equal(o.material.fog, false)
+    const ps = o.geometry.attributes.position
+    for (let i = 0; i < ps.count; i++) {
+      const { x, y, z } = point.fromBufferAttribute(ps, i).applyMatrix4(o.matrixWorld)
+      assert.ok(Number.isFinite(x + y + z))
+      if (y > 0.42 && x > 0.7 && x < 3.75) {
+        assert.ok(y < 3.2 && Math.abs(z) < 1)
+        continue
+      }
+      assert.ok(x > pressureAft - 0.001 && x < pressureForward + 0.001)
+      const ref = pressureSection(Math.min(pressureForward, Math.max(pressureAft, x)))
+      assert.ok(
+        Math.hypot(y - ref.centerY, z) <= ref.radius + 0.002,
+        'outside at ' + point.toArray(),
+      )
+    }
+  })
+})

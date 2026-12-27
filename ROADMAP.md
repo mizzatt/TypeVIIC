@@ -2,7 +2,7 @@
 
 Original German engineering records govern the design in all phases. Check actual construction against dated U 570 evidence. Apply the [permanent evidence order](HISTORICAL_REFERENCES.md#permanent-evidence-order) and [revisit earlier decisions](docs/evidence-review.md) as stronger sources emerge.
 
-Phases 1 through 3.10 are implemented. The remaining milestones are confirmed future scope. Apply the [historical and visual standards](PROJECT_SPEC.md#standards-for-every-phase) throughout all eight phases. Capture baseline views before each significant modelling or rendering change and follow the [visual verification steps](AGENTS.md#every-significant-modelling-or-rendering-change).
+Phases 1 through 4 are implemented. The remaining milestones are confirmed future scope. Apply the [historical and visual standards](PROJECT_SPEC.md#standards-for-every-phase) throughout all eight phases. Capture baseline views before each significant modelling or rendering change and follow the [visual verification steps](AGENTS.md#every-significant-modelling-or-rendering-change).
 
 ## Phase 1 · Exterior and environment foundation — implemented
 
@@ -72,14 +72,16 @@ See [Phase 3 evidence and limitations](docs/phase-3.md). Check frame times on de
 - [x] Closed cheek and counter panels, static listening faces, shaped blades, supports, keel return and independent visual poses.
 - [ ] Locate the missing specification, early yard offsets, dated dry views and detailed installation sheets. Reconcile the aft blade area and confirm cover pattern, guard landings, shutter returns and panel seams. Keep these questions open across later phases.
 
-## Phase 4 · Interior structure, first-person movement, collision and cameras — next
+## Phase 4 · Interior structure, first-person movement, collision and cameras — foundation implemented
 
-- [ ] Validate the pressure envelope and passage dimensions before creating connected, walkable rooms.
-- [ ] Support free first-person movement, collisions, safe hatch and ladder traversal and switching between interior and exterior cameras on a moving boat.
-- [ ] Implement climbing and descent on both sides, including a crouched transfer under the top rail. Validate reach, camera, lid swing and clearances through the enclosed tower and lower hatch.
-- [ ] Add a functional periscope camera tied to the scope head and preserve the visitor's position when returning to the interior.
+- [x] Build the [Phase 4 interior](docs/interior.md) from six rooms, five divisions, a separate enclosed tower and provisional flats. Compare the pressure boundary, deck levels and inspection measurements.
+- [x] Support free first-person movement, collisions, safe hatch and ladder traversal and switching between interior and exterior cameras on a moving boat.
+- [x] Implement climbing and descent on both sides, including a crouched transfer under the top rail. Check camera paths on both sides. Keep actual reach, hinges and clearances provisional.
+- [x] Add a basic observation camera tied to the scope head and preserve the visitor's position when returning to the interior.
 
-## Phase 5 · Detailed interior modelling and equipment interaction
+## Phase 5 · Detailed interior modelling and equipment interaction — next
+
+- [ ] Verify floor breaks, frame spacing, coamings, hinge directions, accommodation lining and cabin boundaries before refining each room. Preserve both ladder transfers and the five clear passages.
 
 - [ ] Refine individual compartments, furnishings, equipment and lighting from documented references.
 - [ ] Provide interactive hatches, ladders, lights and equipment throughout the connected interior.
@@ -99,6 +101,7 @@ See [Phase 3 evidence and limitations](docs/phase-3.md). Check frame times on de
 
 ## Phase 8 · Historical review, visual refinement, optimisation and deployment
 
+- [ ] Revisit the aft exterior shutter outline, casing return and seam against a dated stern installation drawing. Keep all five shutters closed and static.
 - [ ] Reconcile outstanding evidence and document unresolved approximations. Review visuals, accessibility and usability.
 - [ ] Profile integrated and discrete GPUs, optimise quality levels and resource use, and test desktop browsers.
 - [ ] Validate static deployment, offline packaging, release documentation and regression coverage.

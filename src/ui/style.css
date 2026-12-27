@@ -365,3 +365,131 @@ dd {
     padding: 7px 10px;
   }
 }
+
+#explore {
+  width: auto;
+  padding: 0 14px;
+  font-size: 13px;
+  background: #132c3be0;
+  color: var(--accent);
+  border-color: #f2d1999c;
+}
+#explore:hover {
+  background: #345062;
+}
+.aboard .hints {
+  display: none;
+}
+.aboard canvas {
+  cursor: crosshair;
+}
+#walk {
+  pointer-events: none;
+}
+#room,
+#prompt {
+  position: fixed;
+  z-index: 2;
+  padding: 10px 15px;
+  background: var(--glass);
+  border: 1px solid #ffffff30;
+  border-radius: 9px;
+  font-size: 13px;
+  letter-spacing: 0.4px;
+}
+#room {
+  max-width: 94%;
+  top: calc(4% + 62px);
+  left: 3%;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1.65px;
+}
+#prompt {
+  bottom: calc(4.5% + 80px);
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  width: max-content;
+  max-width: 94%;
+}
+#prompt.ready {
+  color: var(--accent);
+  font-weight: bold;
+}
+.observing:after {
+  content: '';
+  position: fixed;
+  pointer-events: none;
+  inset: 0;
+  background: radial-gradient(circle closest-side, #0000 81%, #02101baa 97%, #030a0ffd 100%);
+}
+#return {
+  background: #102636;
+  color: white;
+  border-radius: 15px;
+  padding: 24px;
+  border: 1px solid #ffffff36;
+  max-width: min(92vw, 380px);
+  line-height: 1.45;
+}
+#return::backdrop {
+  background: #03111b99;
+}
+#return form {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+#return button {
+  padding: 11px 14px;
+  background: #304958;
+}
+#return button[value='dive'] {
+  background: var(--accent);
+  color: #132534;
+}
+#controls {
+  max-height: calc(94vh - 58px);
+  overflow: auto;
+}
+@media (max-width: 800px) {
+  #prompt {
+    bottom: calc(4.5% + 108px);
+  }
+  #explore {
+    padding: 0 9px;
+  }
+  #explore svg {
+    display: none;
+  }
+  #room {
+    top: calc(4% + 43px);
+  }
+}
+@media (max-width: 645px) {
+  #selected,
+  .brand span {
+    display: none;
+  }
+  #instrument {
+    width: 35px;
+    padding: 0;
+  }
+}
+@media (max-width: 440px) {
+  .brand {
+    display: none;
+  }
+  nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+@media (max-height: 475px) {
+  #prompt {
+    bottom: calc(4.5% + 94px);
+    padding: 6px 10px;
+  }
+}
