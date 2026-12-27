@@ -14,11 +14,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
       - run: npm ci
@@ -31,10 +31,29 @@ jobs:
           pip install playwright pillow
           python -m playwright install chromium
           python scripts/review310.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: Phase310
           path: |
             dist/TypeVIIC.html
             review310/
           retention-days: 10
+
+  save-views:
+    if: github.ref == 'refs/heads/codex/phase-3-10'
+    needs: exterior
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v6
+        with:
+          name: Phase310
+          path: review
+      - name: Save only inspection images and measurements on the review branch
+        run: |
+          cp review/review310/{*.jpg,*.svg,measurements.json} docs/phase-310/
+          git add docs/phase-310/
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Record matched browser images and measured section cuts"
+          git push origin HEAD:refs/heads/codex/phase-3-10
