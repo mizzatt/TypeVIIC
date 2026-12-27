@@ -1,0 +1,40 @@
+name: Phase 3.10 branch checks
+on:
+  push:
+    branches: [codex/phase-3-10]
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'scripts/review310.py'
+      - '.github/workflows/phase310-review.yml'
+permissions:
+  contents: read
+jobs:
+  exterior:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: node scripts/portable.mjs
+      - if: hashFiles('scripts/review310.py') != ''
+        run: |
+          pip install playwright pillow
+          python -m playwright install chromium
+          python scripts/review310.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Phase310
+          path: |
+            dist/TypeVIIC.html
+            review310/
+          retention-days: 10
