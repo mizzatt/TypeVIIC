@@ -1,5 +1,5 @@
 import { modes, type DiveController } from '../simulation/DiveController'
-import { dive, type Quality } from '../config/settings'
+import type { Quality } from '../config/settings'
 
 const byId = (id: string) => document.getElementById(id)!
 export class Interface {
@@ -37,12 +37,24 @@ export class Interface {
         mode +
         (mode === 'Periscope' ? ' depth' : ' running') +
         ' · ' +
-        dive.depths[mode].toFixed(1) +
+        sim.depthFor(mode).toFixed(1) +
         ' m'
       click(button, () => {
         if (sim.request(mode)) this.update(sim)
       })
     })
+    for (const id of ['attack', 'search'] as const) {
+      const choice = byId(id)
+      click(choice, () => {
+        byId('optics').hidePopover()
+        if (!sim.selectScope(id)) return
+        byId('selected').textContent = choice.textContent
+        choice.setAttribute('aria-pressed', 'true')
+        byId(id === 'attack' ? 'search' : 'attack').setAttribute('aria-pressed', 'false')
+        byId('periscope').title = 'Periscope depth · ' + sim.depthFor('Periscope').toFixed(1) + ' m'
+        this.update(sim)
+      })
+    }
     click(byId('reset'), reset)
     click(byId('fullscreen'), fullscreen)
     const levels = document.querySelectorAll<HTMLButtonElement>('#quality button')
@@ -78,6 +90,8 @@ export class Interface {
     if (this.progress.textContent !== percent) this.progress.textContent = percent
     if (this.state.textContent === label) return
     this.state.textContent = label
+    byId('instrument').toggleAttribute('disabled', sim.busy)
+    if (sim.busy) byId('optics').hidePopover()
     this.state.closest('.status')!.classList.toggle('busy', sim.busy)
     this.modes.forEach((button, i) => {
       button.disabled = sim.busy

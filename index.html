@@ -25,6 +25,19 @@
         </div>
       </div>
       <nav aria-label="Viewer tools">
+        <button
+          id="instrument"
+          aria-label="Choose periscope"
+          title="Choose periscope"
+          popovertarget="optics"
+        >
+          <svg>
+            <path
+              d="M2 14q2.5-3 5 0t5 0 5 0 5 0M2 19q2.5-3 5 0t5 0 5 0 5 0M9 11V5q0-2 2-2h6v4h-4v4"
+            />
+          </svg>
+          <span id="selected">Aft · Attack</span>
+        </button>
         <button id="reset" title="Reset camera (R)" aria-label="Reset camera">
           <svg><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7" /></svg>
         </button>
@@ -52,6 +65,12 @@
         </button>
       </nav>
     </header>
+    <section id="optics" popover>
+      <h2>Periscope</h2>
+      <button id="attack" aria-pressed="true">Aft · Attack</button>
+      <button id="search" aria-pressed="false">Forward · Search</button>
+      <p>Only the selected instrument rises in Periscope mode. Both stay down otherwise.</p>
+    </section>
     <section id="quality" popover>
       <h2>Graphics quality</h2>
       <div>
@@ -63,6 +82,8 @@
       <dl>
         <dt>Orbit</dt>
         <dd>Drag</dd>
+        <dt>Choose periscope</dt>
+        <dd>Top bar</dd>
         <dt>Zoom</dt>
         <dd>Scroll</dd>
         <dt>Reset camera</dt>

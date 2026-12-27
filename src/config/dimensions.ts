@@ -1,8 +1,38 @@
 // Metres relative to calm water. See HISTORICAL_REFERENCES.md for the scan datum.
+const draught = 4.74
+// Manual A.I §2a, p. 2 gives tops above keel, not strokes. Stops, bearings and window
+// offsets are exterior reconstructions. See docs/periscopes.md.
+export const instruments = {
+  search: {
+    id: 'search',
+    station: 'control',
+    x: 3.85,
+    top: 11.999 - draught,
+    bearing: 4.59,
+    lowered: 4.59,
+    windowDrop: 0.054,
+    glassX: 0.0572,
+  },
+  attack: {
+    id: 'attack',
+    station: 'conningTower',
+    x: 1.5,
+    top: 14.663 - draught,
+    bearing: 4.65,
+    lowered: 14.663 - draught - 17 * 0.3048,
+    windowDrop: 0.022,
+    glassX: 0.0262,
+  },
+} as const
+export type ScopeId = keyof typeof instruments
+export type Scope = (typeof instruments)[ScopeId]
+export const scopeTop = (scope: Scope, extension: number) =>
+  scope.lowered + (scope.top - scope.lowered) * extension
+
 export const boat = {
   length: 67.1,
   beam: 6.2,
-  draught: 4.74,
+  draught,
   pressureHull: { length: 50.5, beam: 4.7, centerX: -0.65, capLength: 0.75 },
   bridge: { aft: -2.5, front: 4.55, beam: 2.25, top: 4.65, platform: 3.08, basketX: -1 },
   // Phase 3.6 visually reconstructed profiles. See docs/exterior-audit.md.
@@ -42,10 +72,7 @@ export const boat = {
     hatch: { x: 2.51, z: 0, radius: 0.31, lip: 0.065, plate: 0.03 },
     sightX: 3.19,
   },
-  scopes: [
-    { x: 3.85, top: 7.35 },
-    { x: 1.5, top: 9.35 },
-  ],
+  scopes: [instruments.search, instruments.attack],
   deckRail: {
     aftFoot: -5.15,
     aftPeak: -4.04,

@@ -82,8 +82,8 @@ export function platformRail(m: Parts) {
   }
 }
 
-// The upper hatch is the sole aperture here. Form a real bore under a
-// separately built, closed lid so Phase 4 need not cut through a solid floor.
+// The hatch is the only crew opening. The two guide bores are
+// concealed inside their stands and separate from the removable hatch lid.
 export function bridgeFloor(m: Parts, plan: number[][]) {
   const edge = plan.filter(([x]) => x >= 0)
   const { x, z, radius, plate } = hatch
@@ -96,6 +96,11 @@ export function bridgeFloor(m: Parts, plan: number[][]) {
   const opening = new T.Path()
   opening.absarc(x, -z, radius, 0, Math.PI * 2, true)
   outline.holes.push(opening)
+  for (const scope of boat.scopes) {
+    const bore = new T.Path()
+    bore.absarc(scope.x, 0, 0.104, 0, Math.PI * 2, true)
+    outline.holes.push(bore)
+  }
   const floor = new T.ExtrudeGeometry(outline, {
     depth: plate,
     bevelEnabled: false,

@@ -55,7 +55,7 @@ The [bridge access study](docs/bridge-access.md) preserves separate side rungs, 
 
 Surface running, Periscope depth, Submerged running and Deep running connect directly in every direction. Preserve continuous forward travel, variable speed, smooth pitch and stabilisation, visible water disturbance at the hull, bridge and scope, and depth-dependent lighting and visibility. The orbit camera stays available throughout.
 
-The [motion study](docs/phase-3.md) records the current settings. Periscope depth depends on the taller scope's modelled height. All four values are visual displacements below the calm surface. They imply no verified operating or safety limits.
+The [motion study](docs/phase-3.md) records the original settings. Phase 3.9 supersedes the old single periscope depth. All four values are visual displacements below the calm surface. They imply no verified operating or safety limits.
 
 ### Exterior detail and animation · Phase 3.5
 
@@ -74,6 +74,12 @@ Use the [hull and deck study](docs/hull-deck-audit.md) and its [closure inventor
 ### U 570 underway · Phase 3.8
 
 The [operational review](docs/underway.md) governs the sea scene and supersedes earlier assumptions about deck machinery and fittings. Preserve the clear planked surface over the windlass, low capstan seat, six housed bollard pairs, closed panels, seated starboard anchor and early aerial arrangement. Retain the 67.10 m baseline, pressure envelope, fixed display poses and four-mode motion. The [surface inventory](docs/phase-38/covers.csv) records reconstructed lids. It cannot establish the openings or equipment underneath.
+
+### Historical periscopes · Phase 3.9
+
+Preserve the [two instruments and their source record](docs/periscopes.md). The forward search scope belongs to the control room. The tapered aft attack scope has a fixed-height viewing station in the enclosed tower. Preserve the two stationary stands and separate UZO pedestal without binoculars. Keep raised inspection poses separate from ordinary running.
+
+Both scopes stow at Surface, Submerged and Deep. At Periscope only the chosen tube rises. Allow selection while settled, with smooth vertical travel and continuous displacement during a switch. Derive the depth from the actual window centre and a configurable cinematic clearance above calm water. Check the resulting surface contact and the cap heights. Preserve this exterior behaviour when adding interior viewpoints later.
 
 ## Confirmed future requirements
 

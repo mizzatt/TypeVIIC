@@ -1,4 +1,5 @@
-import { dive, ocean } from '../config/settings.ts'
+import { instruments, type ScopeId } from '../config/dimensions.ts'
+import { dive, ocean, viewingDepth, immersionDepth } from '../config/settings.ts'
 
 export type Mode = keyof typeof dive.depths
 export const modes = Object.keys(dive.depths) as Mode[]
@@ -10,6 +11,33 @@ const level = (d: number) => Math.sqrt(d + 4)
 export class DiveController {
   #mode: Mode = 'Surface'
   #target: Mode = 'Surface'
+  #scope: ScopeId = 'attack'
+  #selected: ScopeId = 'attack'
+  get selected() {
+    return this.#selected
+  }
+  depthFor(mode: Mode, scope = this.selected) {
+    return mode === 'Periscope' ? viewingDepth(instruments[scope]) : dive.depths[mode]
+  }
+  private get startDepth() {
+    return this.depthFor(this.mode, this.#scope)
+  }
+  // During an in-place exchange, stow the old scope before raising the new one.
+  extension(id: ScopeId) {
+    const swap = this.#scope !== this.selected
+    if (this.busy && this.mode === 'Periscope' && this.#scope === id)
+      return 1 - smooth(Math.min(1, this.progress * (swap ? 2 : 1)))
+    if (this.target === 'Periscope' && this.selected === id)
+      return smooth(swap ? Math.max(0, 2 * this.progress - 1) : this.progress)
+    return 0
+  }
+  selectScope(id: ScopeId) {
+    if (this.busy || this.selected === id || !Object.hasOwn(instruments, id)) return false
+    this.#selected = id
+    if (this.mode === 'Periscope') this.begin()
+    else this.#scope = id
+    return true
+  }
   #elapsed = 0
   #duration = 0
   #time = 0
@@ -21,7 +49,7 @@ export class DiveController {
     return this.#target
   }
   get busy() {
-    return this.mode !== this.target
+    return this.mode !== this.target || this.#scope !== this.selected
   }
   get time() {
     return this.#time
@@ -44,20 +72,20 @@ export class DiveController {
     return this.change > 0 ? 'Submerging' : 'Surfacing'
   }
   private get change() {
-    return dive.depths[this.target] - dive.depths[this.mode]
+    return this.depthFor(this.target) - this.startDepth
   }
   get depth() {
-    if (!this.busy || !this.#elapsed) return dive.depths[this.mode]
+    if (!this.busy || !this.#elapsed) return this.startDepth
     // Interpolate in a shallower gradient near the surface for longer crossings.
-    const from = level(dive.depths[this.mode]),
-      to = level(dive.depths[this.target])
+    const from = level(this.startDepth),
+      to = level(this.depthFor(this.target))
     return mix(from, to, smooth(this.progress)) ** 2 - 4
   }
   get speed() {
     return mix(dive.speeds[this.mode], dive.speeds[this.target], smooth(this.progress))
   }
   private get swell() {
-    return 1 - smooth(Math.min(1, this.depth / dive.depths.Periscope))
+    return 1 - smooth(Math.min(1, this.depth / immersionDepth))
   }
   get y() {
     return -this.depth + this.swell * ocean.heave * Math.sin(this.time * 0.84)
@@ -73,10 +101,13 @@ export class DiveController {
   request(mode: Mode) {
     if (this.busy || this.mode === mode || !modes.includes(mode)) return false
     this.#target = mode
-    this.#elapsed = 0
-    const range = Math.abs(level(dive.depths[mode]) - level(dive.depths[this.mode]))
-    this.#duration = dive.minimumSeconds + dive.secondsPerRootMetre * range
+    this.begin()
     return true
+  }
+  private begin() {
+    this.#elapsed = 0
+    const range = Math.abs(level(this.depthFor(this.target)) - level(this.startDepth))
+    this.#duration = dive.minimumSeconds + dive.secondsPerRootMetre * range
   }
   update(seconds: number) {
     if (!(seconds > 0) || !Number.isFinite(seconds)) return
@@ -90,7 +121,10 @@ export class DiveController {
       const delta = dive.speeds[this.target] - dive.speeds[this.mode]
       this.#distance +=
         dt * dive.speeds[this.mode] + delta * this.duration * (integral(this.progress) - start)
-      if (this.#elapsed >= this.duration - 1e-9) this.#mode = this.target
+      if (this.#elapsed >= this.duration - 1e-9) {
+        this.#mode = this.target
+        this.#scope = this.selected
+      }
       seconds -= dt
     }
     this.#distance += seconds * dive.speeds[this.mode]

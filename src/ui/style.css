@@ -319,3 +319,49 @@ dd {
     font-size: 11px;
   }
 }
+#instrument {
+  width: auto;
+  padding: 0 13px;
+  font-size: 13px;
+}
+#optics {
+  width: 262px;
+}
+#optics button {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 10px 12px;
+}
+#optics p {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: #c2d0da;
+  line-height: 1.4;
+}
+@media (max-width: 580px) {
+  #instrument {
+    width: 35px;
+    padding: 0;
+  }
+  #selected {
+    display: none;
+  }
+}
+@media (max-width: 345px) {
+  .brand span {
+    display: none;
+  }
+}
+@media (max-height: 320px) {
+  [popover] {
+    padding: 10px 14px;
+    max-height: calc(96vh - 58px);
+    overflow-y: auto;
+  }
+  [popover] h2 {
+    margin-bottom: 6px;
+  }
+  #optics button {
+    padding: 7px 10px;
+  }
+}

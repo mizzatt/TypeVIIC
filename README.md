@@ -4,6 +4,8 @@ Follow a moving early wartime Type VIIC from the surface into deep water. Choose
 
 ![Side and plan views with provisional pressure envelope and compartment zones](docs/dimensions.svg)
 
+[Inspect the two periscopes in Phase 3.9](docs/periscopes.md). Open the [30-view comparison](docs/phase-39/review.html) locally. Try **Height overlay** to compare both raised profiles with the general plan, then **At sea** for each instrument.
+
 [Review U 570 underway in Phase 3.8](docs/underway.md). Open the [comparison viewer](docs/phase-38/review.html) locally and drag across the windlass view. The wheel lies under the deck. Inspect the low port capstan seat, housed bollards, closed storage lids, anchor well and relocated after aerial supports. The [current lid inventory](docs/phase-38/covers.csv) supersedes the earlier schedule.
 
 [Explore Phase 3.7 hull and deck changes](docs/hull-deck-audit.md). The [interactive comparison](docs/phase-37/review.html) works locally from the checkout. Drag the divider across the boat or switch off the drawing guides. The tabulated [deck inventory](docs/phase-37/closures.csv) distinguishes the modelled access and equipment covers.
@@ -33,6 +35,7 @@ Open the local URL printed by Vite, usually <http://localhost:5173>. Leave the t
 | Zoom | Scroll the wheel |
 | Restore the initial view | Curved arrow button or R |
 | Change depth | Select any of the four modes at the bottom |
+| Choose periscope | Periscope icon in the top bar, then Aft · Attack or Forward · Search |
 | Graphics quality | Sliders button, then Low, Medium or High |
 | Show controls | Question mark button |
 | Toggle fullscreen | Corner brackets or F |
@@ -42,13 +45,15 @@ Open the local URL printed by Vite, usually <http://localhost:5173>. Leave the t
 | Control | Simulation depth | What to look for |
 | --- | ---: | --- |
 | Surface | 0 m | Bow spray, broken foam along the casing, a trailing wake and gentle rolling |
-| Periscope | 8.4 m | The bridge slips under. Raise the orbit above the sea and zoom towards the taller scope to see its narrow wake. |
+| Periscope | 9.3 m aft or 6.6 m forward | Raise the orbit above the sea and zoom towards the bridge. Look for one small head and its narrow wake. |
 | Submerged | 35 m | Muted light, drifting particles and less distant detail |
 | Deep | 105 m | Darker water and shorter visibility. Zoom in to inspect the hull. |
 
+Both instruments rest in their stands until you enter Periscope mode. The aft instrument is selected initially. Switch at either settled viewing depth to watch the old tube lower and the new one rise. The boat adjusts depth to leave the centre of the selected window 0.65 m above calm water. This is an exterior view. The selection and depth buttons lock together during transitions.
+
 Select a destination directly from any settled mode. The filled button shows the starting mode during a change. The outlined button, direction and status text show the destination. Depth updates in metres below the calm surface datum, excluding wave motion. The percentage shows elapsed transition time. The four buttons unlock together on arrival. You can still orbit, zoom, reset and change graphics quality en route.
 
-A change takes about 8–24 seconds of simulation time depending on the two depths. Slow hardware can extend that time. Try Low for a lighter workload. Depths, speeds and timing are cinematic settings, not operating instructions. See [motion and water](docs/phase-3.md) for configuration, visual checks and limits.
+A change takes about 5–24 seconds of simulation time depending on the two depths. Slow hardware can extend that time. Try Low for a lighter workload. Depths, speeds and timing are cinematic settings, not operating instructions. See [motion and water](docs/phase-3.md) for configuration, visual checks and limits.
 
 ## Build and test
 
@@ -68,6 +73,7 @@ For a single offline file, run `npm run portable` and open `dist/TypeVIIC.html` 
 - Open developer tools. Check the console for errors and the Network tab for unexpected third-party requests.
 - Confirm the whole boat fits at startup. Watch the waves and boat motion. Orbit toward both ends, scroll in and out, then reset.
 - Try Surface → Periscope → Submerged → Deep → Periscope → Surface. Repeat in the opposite direction. Check status, progress, input locking, final depths and smooth levelling. Inspect the underside underwater.
+- Exchange scopes in both directions at Periscope. Check the top bar, depth and wake position, verify the tubes move vertically one at a time and look for a clear window above the waves. In other modes verify both are down.
 - During a dive and ascent look for the changing line of foam, spray at the bridge, the wake left behind and a continuous change of lighting. Check the scope from above and below. Verify the camera follows forward motion without jumping at reset.
 - From above, check the local widening beside the gun, the two different buoy positions, the steel ends and the six housed mooring pairs. Check the rising line of forward vents on each side. Follow the foam as the tank shoulders submerge.
 

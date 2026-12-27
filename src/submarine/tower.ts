@@ -1,3 +1,4 @@
+import { bridgeInstruments } from './bridgeInstruments.ts'
 import { fairwater, floorPlan } from './fairwater.ts'
 import { compassFairing, sideFittings, forwardInlet } from './towerFittings.ts'
 import { platformGun } from './guns.ts'
@@ -26,23 +27,8 @@ export function tower(m: Parts) {
 }
 
 export function scopes(m: Parts) {
-  const { platform, top } = boat.bridge
-  for (const { x, top: tip } of boat.scopes) {
-    m.post(p.steel, x, platform, 0, top - platform + 0.26, 0.34, 0.24)
-    m.post(p.rail, x, top + 0.26, 0, 0.86, 0.21, 0.135)
-    m.post(p.silver, x, top + 1.12, 0, tip - top - 1.12, 0.094, 0.058)
-    m.post(p.black, x, tip - 0.19, 0, 0.23, 0.081)
-    m.box(p.rail, [x + 0.05, tip - 0.055, 0], [0.135, 0.136, 0.111])
-    for (const y of [top + 0.16, top + 0.3, top + 1.11])
-      m.ring(p.trim, [x, y, 0], y > top + 1 ? 0.14 : 0.24, 0.028)
-  }
+  const { platform } = boat.bridge
+  bridgeInstruments(m)
   m.post(p.trim, 3.24, platform, 0.71, 2.15, 0.064)
   m.add(p.rail, new T.TorusGeometry(0.41, 0.034, 8, 32), [3.24, platform + 2.55, 0.71])
-  // The sight column is ahead of the hatch. Its aft grip faces the climber.
-  const x = boat.access.sightX
-  m.post(p.steel, x, platform, 0, 1.18, 0.13)
-  m.box(p.trim, [x, platform + 1.26, 0], [0.27, 0.17, 0.42])
-  m.post(p.rail, x - 0.23, platform + 0.45, 0, 0.53, 0.014)
-  for (const h of [0.45, 0.98])
-    m.rod(p.rail, [x - 0.23, platform + h, 0], [x - 0.12, platform + h, 0], 0.014)
 }
