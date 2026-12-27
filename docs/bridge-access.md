@@ -23,7 +23,7 @@ The [manual](https://www.uboatarchive.net/Manual/Manual.htm) gives 2,630 mm for 
 
 The route runs from the bridge through the **upper hatch**, into the enclosed conning tower and through a **separate lower hatch** to the control room. The model places the upper coaming and closed cover between the periscopes. The sight column has moved forward of the lid, with its grip facing the hatch. An aperture exists under the lid. The plate thickness across the wider platform is a rendering simplification.
 
-The future lower connection is a reference point on the pressure envelope. Both points use X +2.51 m and Z 0. The bridge floor at Y +3.08 m and pressure crown at Y +0.45 m give the manual's 2.63 m separation. This does not establish exact transverse alignment or a straight ladder through both hatches. The main deck and hull below remain intact. Phase 4 must model the enclosed space, ladder runs, lower opening, coaming and lid travel before anyone can descend.
+The [Phase 4 connection](interior.md) uses the original reference point on the pressure envelope. Both points use X +2.51 m and Z 0. The bridge floor at Y +3.08 m and pressure crown at Y +0.45 m give the manual's 2.63 m separation. This does not establish exact transverse alignment or a straight ladder through both hatches. The interior layer now includes the enclosed space, ladder runs, lower opening, coaming and lid travel. The exterior shell remains a separate visual surface.
 
 ## What the geometry checks establish
 
@@ -34,7 +34,7 @@ All dimensions below describe the model. Positive X points forward and positive 
 - **Landing.** Tests locate both handholds and the top rail. A 0.48 m wide by 1.055 m high box fits across the side under the rail. Further boxes check 0.44 m wide by 1.80 m high passages alongside the periscope and aft gun. Downward rays check footing along both routes.
 - **Hatch.** The nominal 0.62 m bore, lip, hinge, wheel and sight offsets are estimates. Tests compare the closed assembly with the tower built without its lid, checking a clear central volume and rays at 0.29 m radius. The lower point lies within the control-room planning zone.
 
-These static checks can catch a misplaced rail, missing step or projecting platform. They cannot show that a person can turn, reach, lift a lid or pass in both directions. Phase 4 should test the complete body and camera through each movement, including the crouch, against the moving boat. Keep the documented rail geometry unless better evidence emerges.
+These static checks can catch a misplaced rail, missing step or projecting platform. They cannot show that a person can turn, reach, lift a lid or pass in both directions. Phase 4 tests a simplified visitor and camera. Full-body reach remains unresolved. Keep the documented rail geometry unless better evidence emerges.
 
 ## Outstanding research
 

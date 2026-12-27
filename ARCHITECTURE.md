@@ -23,7 +23,7 @@ Positive simulation depth moves the model toward negative world Y. Heave, roll a
 | environment/swell.ts | Open-water wave coefficients for shader displacement and analytic sampling |
 | submarine/access.ts | Exterior steps, handholds, rail, shared upper floor with aperture and separate hatch cover builder |
 | submarine/loft.ts | Join matching section rows into indexed strips |
-| interior/layout.ts | Pressure section function and longitudinal planning zones, independent of rendering |
+| interior/layout.ts | Pressure sections, divisions, flat heights, coamings and room labels |
 | submarine/parts.ts, materials.ts | Geometry batching, finish palette, object-space colour, relief and roughness |
 | submarine/guns.ts, rigging.ts | Two inert displays and three aerial runs with individual insulators |
 | submarine/propellers.ts | Shared shaft datums and an independently merged rotor per side |
@@ -42,13 +42,13 @@ The root HTML owns the canvas and controls. Desktop WebGL 2 and native popovers 
 
 The controller retains the last settled mode and a requested destination. Their depth difference sets the transition state. Identical, invalid or conflicting requests return false. Each frame advances by up to 0.5 seconds. Invalid steps leave the simulation unchanged. The duration depends on the two targets. A smoothstep between square roots of offset depths eases the waterline crossing. Speed follows a separate smoothstep whose exact integral advances distance, including any time left over after arrival. Pitch uses a signed squared sine envelope. The controller suppresses wave motion progressively down to periscope depth.
 
-The renderer rebases X every 2,048 m. Apply the same local shift to the model, camera, sky, ocean grid, lights and effects. Keep accumulated distance for passing waves and wake samples. Parent future interior geometry to the vessel root so it inherits travel, heave, roll and pitch. Local hull coordinates and the pressure envelope are unchanged.
+The renderer rebases X every 2,048 m. Apply the same local shift to the model, camera, sky, ocean grid, lights and effects. Keep accumulated distance for passing waves and wake samples. Parent interior geometry to the vessel root so it inherits travel, heave, roll and pitch. Local hull coordinates and the pressure envelope are unchanged.
 
 The camera computes a separate rendered pose from damped orbit input. The normal sight line lowers near periscope depth. At Submerged and Deep an elevation limit keeps distant orbits below water. Check clearance along the ray in the pitched frame. The eye's height blends air and water, while vessel depth changes illumination and fog. A future rig can implement CameraRig without changing the controller.
 
 ## Rendering and lifecycle
 
-The bare body connects longitudinal stations by indexed strips. A separate perforated sheet follows its upper edge. Small fittings use local mesh coordinates. Builders batch static geometry by finish once at startup. Give each moving assembly its own local batch and transform. The pressure envelope is mathematical. No internal surfaces are drawn.
+The bare body connects longitudinal stations by indexed strips. A separate perforated sheet follows its upper edge. Small fittings use local mesh coordinates. Builders batch static geometry by finish once at startup. Give each moving assembly its own local batch and transform. The interior shell samples the mathematical pressure envelope on its own layer.
 
 Water and sky use custom display-colour shaders. The waterline builder packs width, contact, vertical disturbance and tower contact into 160 samples across the length. A second strip stores bow, stern, bridge and scope intensity for the last 192 metres. Distance advects the strip, while shader falloff broadens and fades the wake. Spray launches from the sampled line and follows short ballistic paths. Entrained bubbles rise. Suspended particles wrap in a fading volume. Buffer sizes are fixed and preset changes adjust active counts.
 
@@ -109,21 +109,19 @@ See [Phase 3.5 checks](docs/phase-35.md) for the capture settings. Test componen
 
 The ordered station columns in `config/dimensions.ts` are longitudinal X, half-beam including saddle tanks, half-deck width, deck height, lowest reference height, bare body radius and body axis Y. Interpolate with `section(x)` inside the endpoints. The underlying hull joins the casing to the rounded body with a tangent and a sampled arc. The keel occupies the gap below the central body. Separate saddle lobes use the extra half-beam outside that body. The intersecting surfaces are intended for exterior rendering. They are not a watertight solid for hydrostatic calculations.
 
-Use `pressureSection(x)` in `interior/layout.ts` to obtain a local centre height and radius. The return value is undefined outside the body. Inside it, the reference circle satisfies (Y − centerY)² + Z² ≤ radius². The function reserves a radial modelling margin and approximates the caps. It gives neither collision clearance nor walkable space. Use the six ordered intervals in `compartments` as planning limits. Confirm real bulkhead locations before placing partitions. See [historical notes](HISTORICAL_REFERENCES.md) for their basis.
+Use `pressureSection(x)` in `interior/layout.ts` to obtain a local centre height and radius. The return value is undefined outside the body. Inside it, the reference circle satisfies (Y − centerY)² + Z² ≤ radius². The function reserves a radial modelling margin and approximates the caps. It gives neither collision clearance nor walkable space. The six intervals in `compartments` end at the reconstructed passage axes. Dished plates meet the hull at a different X. See [historical notes](HISTORICAL_REFERENCES.md) for their basis.
 
 `tests/geometry.test.mjs` assembles the actual Three.js model under Node to check finite attributes and design extents. It also casts rays from 101 pressure sections in 32 directions against the bare body, deck and keel. Sampling guards against local regressions without asserting exhaustive containment or historical verification.
 
-The tower and access builders share the lower casing profile. The bridge floor joins the rear circle at X = 0 and uses the casing outline forward. The closed hatch cover is built separately and batched with the static model. Give it a movable group before animating it. `bridgeLink` in `interior/layout.ts` pairs the upper opening with a provisional control-room connection on the pressure crown. No lower cut or collision path exists. [Access tests](tests/access.test.mjs) probe both side routes and the upper hatch. See the [review](docs/bridge-access.md) for their limits.
+## Phase 4 exploration
 
-Regenerate [the dimensional study](docs/dimensions.svg) from the project root with `node scripts/dimensions.mjs` when editing stations or planning zones. Both projections use the same horizontal and vertical scale.
+The [interior study](docs/interior.md) records plan readings, evidence limits and traversal checks. Regenerate [the dimension drawing](docs/dimensions.svg) with `node scripts/dimensions.mjs` after station or division changes.
 
-## Extension points
+- `interior/structure.ts` samples the shell, flanged frames and deck flats. It cuts the crown, builds the hatch skirt and tower, and returns hinged batches for the five leaves and two lids. The existing exterior cover meshes pivot around the aft hinge. The upper internal face follows the same angle on the cabin layer.
+- `interior/quarters.ts`, `control.ts` and `machinery.ts` build static silhouettes. Place a major fitting and register its footprint together. `Compartment` reuses the exterior Parts batcher with a cabin material factory and bakes the contact shading from those footprints. `interior/model.ts` assembles a single group under the moving model, including local lamps. The nearest five sources share a fixed pool. No external assets or runtime downloads.
+- `player/Input.ts` owns keyboard state, pointer lock and the drag fallback. `Movement.ts` owns the persistent local visitor, proximity prompts, commanded door swings and controlled ladder routes. `Collision.ts` resolves movement in steps of at most 35 mm, sliding along obstructions. Local X and Z plus a level determine footing. No triangle physics or vertical free flight. Lids open during a transfer and close after it. A blocked door sweep or occupied threshold disallows closing.
+- `Application` advances the simulation, resolves input and sets the vessel pose. `World.access` applies swings and local lighting. `FirstPerson.follow` transforms the local eye and look once using that pose. The camera is outside the hierarchy. Then `World.updateScene` uses the actual eye height to update the environment. `World.update` retains the original combined entry point for orbit inspection tools.
+- Layer 0 contains sea, sunlight, exterior and moving attachments. Layer 1 contains the cabin, fog-free finishes and its lights. The eye changes layers at the upper hatch. The visitor sees one side at a time. Orbit remains independent of the saved walking state. The observation camera uses the glass offset and modelled head elevation of the selected, fully raised scope. Neither observation nor orbit translates the visitor.
+- `Interface` mediates all requests to leave Surface with a visitor outside, even in orbit. Cancel preserves position. Confirmation returns the visitor to the control room before requesting the depth. The simulation remains the single owner of depth, extension, pitch and travel.
 
-The following modules contain TypeScript contracts only. They have no runtime cost in the current application.
-
-- interior/Compartment.ts defines a local group, walkable bounds and equipment.
-- player/Movement.ts delegates displacement to player/Collision.ts. This is separate from external camera clearance.
-- interaction/InteractionManager.ts defines equipment registration, ray focus and activation.
-- audio/Ambience.ts reserves gesture-enabled audio driven by state and depth.
-
-Start future additions with one documented compartment, a separate first-person rig and explicit ownership of resources. Leave the external orbit available for comparison.
+`tests/interior.test.mjs` covers both walking directions, round and rectangular openings, clearance, both rung banks, depth changes, observation positions, vertex containment and rendering layers. Future equipment may extend `interaction/InteractionManager.ts`. Audio remains reserved in `audio/Ambience.ts`.

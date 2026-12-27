@@ -48,20 +48,20 @@ On the 6238 × 2750 redraw scan, the upper elevation spans approximately pixel c
 
 The pressure envelope uses a provisional centre at X = −0.65 m, spanning −25.90 to +24.60 m. It follows the rising body axis, with a cylindrical maximum over control and a taper toward both ends. A 0.05 m radial modelling allowance and two 0.75 m end closures are geometric choices. They do not specify plating thickness, usable clearance or actual end-cap curvature.
 
-| Planning zone, aft to forward | Approximate X range (m) |
+| Room, aft to forward | Approximate X range (m) |
 | --- | ---: |
-| Aft torpedo space and electric motors | −25.90 to −15.10 |
-| Diesel machinery | −15.10 to −7.70 |
-| Galley and aft quarters, battery below | −7.70 to −1.90 |
-| Control room | −1.90 to +5.70 |
-| Forward quarters, radio and listening spaces, battery below | +5.70 to +13.20 |
-| Forward torpedo space | +13.20 to +24.60 |
+| Aft torpedo space and electric motors | −25.90 to −15.05 |
+| Diesel machinery | −15.05 to −7.48 |
+| Galley and aft quarters, battery below | −7.48 to −1.46 |
+| Control room | −1.46 to +5.43 |
+| Forward quarters, radio and listening spaces, battery below | +5.43 to +13.08 |
+| Forward torpedo space | +13.08 to +24.60 |
 
-These are contiguous planning zones. The table does not imply six pressure-resistant divisions. The U.S. report singles out the two control room bulkheads. The tapered ends include unusable volume. Deck levels, passage widths and door clearances remain undetermined.
+The [Phase 4 readings](docs/interior.md) locate each opening. Only the two bulkheads enclosing control resist external pressure. The tapered ends include unusable volume. Floor breaks and coaming positions are estimates.
 
 ## Bridge access
 
-The [ladder and hatch review](docs/bridge-access.md) compares U-570 with the 1940 manual drawings, other boats and secondary research. The model places individual rungs on the port and starboard sides just ahead of the rear platform. The top rail continues to the screen. The count, offsets, symmetry and crouched transfer are provisional. U-570 inspection photo 9 documents the internal ladder only. The upper hatch and the proposed lower connection have separate roles. Confirm their exact alignment and the exterior fittings against dated close-ups and yard sections before implementing traversal.
+The [ladder and hatch review](docs/bridge-access.md) compares U-570 with the 1940 manual drawings, other boats and secondary research. The model places individual rungs on the port and starboard sides just ahead of the rear platform. The top rail continues to the screen. The count, offsets, symmetry and crouched transfer are provisional. U-570 inspection photo 9 documents the internal ladder only. The upper hatch and the lower connection have separate roles. Confirm their exact alignment and the exterior fittings against dated close-ups and yard sections before relying on the reconstructed route for detailed modelling.
 
 ## Phase 3 movement and water
 
@@ -149,5 +149,15 @@ The linked DDB binary returned 404. Its title, date, revision and applicability 
 
 1. Obtain a dimensioned early yard lines plan and frame schedule. Check the datum, deck sheer, body offsets, tank intersections, keel, shafts, guards, rudders and propeller profiles. Record sheet identifiers, revision dates and reproduction rights.
 2. Correlate dated port and starboard views. Cut casing openings have estimated sizes, spacing and dark backing. Confirm intermediate and aft bank counts. Exhaust outlets, the starboard anchor placement, marker buoys, hatch shapes, bridge fittings, rails, periscope extension, colours and weathering are illustrative. Confirm which details differ by yard or refit.
-3. Check pressure end caps, frames, bulkheads, lining, battery wells, access trunks and escape paths before Phase 4. A passing geometry test establishes internal consistency only.
+3. Check pressure end caps, frames, bulkheads, lining, battery wells, access trunks and escape paths against individual installation sheets. A passing geometry test establishes internal consistency only.
 4. Retain explicit labels for artistic choices. Seek dated film or a timed photographic sequence with known trim and sea state before revising the motion estimates.
+
+## Phase 4 · Interior
+
+[Room-by-room register, image comparisons and unresolved dimensions](docs/interior.md). Principal sources below are keyed to that register.
+
+| Component | Evidence | Interpretation |
+| --- | --- | --- |
+| Pressure body, frames, rooms and flats | [German yard drawing A 01015](https://www.uboatarchive.net/U-570/U-570GeneralPlanEnclosureA.htm), [manual A.II §§2–4](https://www.uboatarchive.net/Manual/Manual.htm), [Skizzenbuch](https://uboatarchive.net/Manual/VIICSkizzenbuch.htm) plates 5, 8a and 27, [captured plate 5](https://www.uboatarchive.net/U-570/U-570Plate5.htm) | Three pressure compartments, six rooms. Use frame 63 for the bow division pending resolution of the manual’s 60/63 discrepancy. The [redraw](https://www.uboatarchive.net/U-570/U-570GeneralPlanDavidTaylorHR.htm) helps read local stations. |
+| Openings and finishes | [US report](https://www.uboatarchive.net/U-570/U-570ONIReport.htm) II.B.2, B.3 and Painting, [British inspection](https://www.uboatarchive.net/U-570/U-570BritishReport.htm) hull, lighting and subdivision | Two dished divisions with round openings, three lighter flat ones. Clear sizes use US inspection data. Swing direction, light positions and hues are provisional. |
+| Room fittings, access and optics | [US photographs](https://www.uboatarchive.net/U-570/U-570Photographs.htm) 7–10, 14–17, 19, 22–25, 27, 29, 30, 33 and manual A.VIII p. 83 | Seated aft viewing position above control, forward viewing position below, internal ladder and skirt. Equipment masses convey access constraints. No later British fit, modern restoration or game asset is a source for a construction dimension. |

@@ -4,7 +4,7 @@
 
 Phase 3.9 reconstructs two independent optical tubes and their fixed bridge fittings. The **forward lookout** belongs to the control room. The **aft attack instrument** has a fixed-height eyepiece in the enclosed tower. Between them, the **UZO** is a binocular pedestal on the open bridge. The offset loop belongs to the direction finder.
 
-In the sea scene both tubes start down. Use the periscope icon on the top bar to choose the instrument, then choose **Periscope** below. Changing the selection there stows the first tube and lifts the other as the boat levels at its new depth. In the other three modes selection only prepares the next view. There is no view through the optics or working sight.
+In the sea scene both tubes start down. Use the periscope icon on the top bar to choose the instrument, then choose **Periscope** below. Changing the selection there stows the first tube and lifts the other as the boat levels at its new depth. In the other three modes selection only prepares the next view. Phase 4 adds [observation from the raised window](interior.md) without a working sight.
 
 ![Guide castings seen from aft, with the short head just visible behind the guard](phase-39/after-aft-stand.jpg)
 

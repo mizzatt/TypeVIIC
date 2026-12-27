@@ -32,11 +32,11 @@ export class Parts {
   ring(c: number, p: Point, r: number, tube: number) {
     this.add(c, new T.TorusGeometry(r, tube, 6, 32).rotateX(Math.PI / 2), p)
   }
-  finish() {
+  finish(finishMaterial = exteriorMaterial) {
     const group = new T.Group()
     for (const [color, geometries] of this.groups) {
       const geometry = mergeGeometries(geometries)
-      const material = exteriorMaterial(color)
+      const material = finishMaterial(color)
       const mesh = new T.Mesh(geometry, material)
       mesh.castShadow = mesh.receiveShadow = true
       group.add(mesh)
