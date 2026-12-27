@@ -93,9 +93,13 @@ export class DiveController {
   get roll() {
     return this.swell * ocean.roll * Math.sin(this.time * 0.77)
   }
+  // Exclude wave motion so the blades settle even while the boat heaves.
+  get planeCue() {
+    return this.busy ? Math.sign(this.change) * Math.sin(Math.PI * this.progress) ** 2 : 0
+  }
   get pitch() {
     const amplitude = Math.min(dive.maxPitch, 0.12 + Math.abs(this.change) * 0.0028)
-    const trim = -Math.sign(this.change) * amplitude * Math.sin(Math.PI * this.progress) ** 2
+    const trim = -amplitude * this.planeCue
     return trim + this.swell * ocean.pitch * Math.sin(this.time * 0.56)
   }
   request(mode: Mode) {

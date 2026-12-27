@@ -9,7 +9,8 @@ import { moorings } from '../src/submarine/deck.ts'
 import { planking } from '../src/submarine/planking.ts'
 import { Waterline } from '../src/environment/Waterline.ts'
 import { DiveController } from '../src/simulation/DiveController.ts'
-import { tankSection } from '../src/submarine/saddles.ts'
+import { hull } from '../src/submarine/hull.ts'
+import { saddles } from '../src/submarine/saddles.ts'
 import { stern } from '../src/submarine/stern.ts'
 import { shaft } from '../src/submarine/propellers.ts'
 import { readFileSync } from 'node:fs'
@@ -95,10 +96,11 @@ test('bow banks and interrupted channels have distinct returns and open centres 
 test('surface contact samples the saddle at water height, inside the maximum breadth', () => {
   const w = new Waterline()
   w.update(new DiveController(), 0.05)
-  const p = w.points[80],
-    q = tankSection(section(p.x))
-  const width = q.z + q.rz * Math.sqrt(1 - (q.cy / q.ry) ** 2)
-  assert.ok(Math.abs(p.y - width) < 0.006 && p.y < 3.1)
+  const model = build(m => { hull(m); saddles(m) })
+  for (const p of w.points.filter(v => Math.abs(v.x) < 17)) {
+    const width = ray(model, [p.x, 0, 4], [0, 0, -1]).point.z
+    assert.ok(Math.abs(p.y - width) < .012 && p.y < 3.1, 'water contact at ' + p.x)
+  }
   w.dispose()
 })
 test('stern foils, skeg and guards clear the swept blade discs', () => {
