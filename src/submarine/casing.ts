@@ -1,7 +1,7 @@
 import * as T from 'three'
 import { strip } from './loft.ts'
 import { casingDepth, casingStart, casingEnd, profile } from './hull.ts'
-import { boat, section, stations } from '../config/dimensions.ts'
+import { boat, section, deckStations } from '../config/dimensions.ts'
 import { Parts, paint as p, type Point } from './parts.ts'
 
 type Aperture = { x: number; down: number; w: number; h: number; group: string }
@@ -107,7 +107,7 @@ function sheet(m: Parts, s: number, from: number, to: number, holes: Aperture[])
   const pos = geo.attributes.position,
     ids = geo.index!.array
   const vertices: number[] = []
-  const cuts = stations.map((row) => row[0]).filter((x) => x > from && x < to)
+  const cuts = deckStations.map((row) => row[0]).filter((x) => x > from && x < to)
   for (let i = 0; i < ids.length; i += 3) {
     let poly = [0, 1, 2].map((j) => new T.Vector2(pos.getX(ids[i + j]), pos.getY(ids[i + j])))
     const emit = (pts: T.Vector2[]) => {

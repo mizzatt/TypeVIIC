@@ -99,7 +99,7 @@ export const boat = {
   // Reconstructed stock stations, see docs/underwater.md.
   forePlane: { x: 25.06, y: -2.76, root: 1.19, tip: 2.32 },
   aftPlane: { x: -28.69, y: -1.257, root: 0.755, tip: 2.09 },
-  rudder: { x: -30.15, z: 0.87, foot: -3.30, head: -1.16 },
+  rudder: { x: -30.15, z: 0.87, foot: -3.3, head: -1.16 },
   keelHalfWidth: 0.549,
 }
 const half = boat.length / 2
@@ -191,19 +191,28 @@ export const stations = designStations.flatMap((a, i) => {
   const belt = x >= -16.25 && x < 16.24
   if (!i || !b || (!belt && x >= pressureAft && x < pressureForward)) return [a]
   const span = b[0] - a[0]
-  const count = Math.max(2, Math.ceil(span / 0.32))
+  const spacing = x >= -12 && x < 11 ? 0.58 : 0.32
+  const count = Math.max(2, Math.ceil(span / spacing))
   return Array.from({ length: count }, (_, k) => {
     if (!k) return a
     const t = k / count,
       u = 1 - t
-    return a.map(
-      (v, j) =>
-        v +
-        (b[j] - v) * t * t * (3 - 2 * t) +
-        span * t * u * (u * tangent(i, j) - t * tangent(i + 1, j)),
+    return a.map((v, j) =>
+      // Leave the deck edge linear across extra underwater samples.
+      x < pressureForward && (j === 2 || j === 3)
+        ? v + (b[j] - v) * t
+        : v +
+          (b[j] - v) * t * t * (3 - 2 * t) +
+          span * t * u * (u * tangent(i, j) - t * tangent(i + 1, j)),
     )
   })
 })
+
+// Keep the same seam without cutting every deck board and every
+// triangulated vent web at the additional tank and counter sections.
+export const deckStations = stations.filter(
+  (st) => st[0] >= pressureForward || designStations.includes(st),
+)
 
 export function section(x: number) {
   const i = stations.findIndex((row) => row[0] >= x)

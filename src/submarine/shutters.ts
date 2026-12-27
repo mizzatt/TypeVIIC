@@ -3,9 +3,9 @@ import { boat } from '../config/dimensions.ts'
 // Exterior envelopes only. Two levels on each cheek (XY), one panel
 // across the centreline under the counter (XZ). See docs/underwater.md.
 export const shutters = {
-  upper: { x: 30.045, v: -.924, halfLength: 1.26, halfWidth: .294, corner: .037 },
-  lower: { x: 29.84, v: -1.84, halfLength: 1.055, halfWidth: .298, corner: .047 },
-  stern: { x: -30.799, v: 0, halfLength: .418, halfWidth: .328, corner: .199 },
+  upper: { x: 30.045, v: -0.924, halfLength: 1.26, halfWidth: 0.294, corner: 0.037 },
+  lower: { x: 29.84, v: -1.84, halfLength: 1.055, halfWidth: 0.298, corner: 0.047 },
+  stern: { x: -30.799, v: 0, halfLength: 0.418, halfWidth: 0.328, corner: 0.199 },
 }
 const panel = (q: typeof shutters.upper) =>
   `abs(sheet-vec2(${q.x},${q.v.toFixed(3)}))-vec2(${q.halfLength},${q.halfWidth})+${q.corner}`
@@ -33,7 +33,7 @@ export const shutterRelief = `
     slot=length(max(abs(port)-vec2(.042,.009),vec2(0.)))-.023;
   }else if(local.x>22. && local.x<28.){
     // Flush listening faces. Placement on the arc remains comparative.
-    vec2 radial=sheet-vec2(${boat.forePlane.x},${boat.forePlane.y+.44});
+    vec2 radial=sheet-vec2(${boat.forePlane.x},${boat.forePlane.y + 0.44});
     float pitch=PI/23.;
     float angle=clamp(floor(atan(radial.y,radial.x)/pitch+.5),0.,23.)*pitch;
     face=length(radial-1.67*vec2(cos(angle),sin(angle)))-.048;

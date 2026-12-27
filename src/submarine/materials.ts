@@ -104,7 +104,9 @@ const steelFinish = `
   roughnessFactor+=.15*(mottling-.5)+.1*wear+.13*(fine-.5)*fade;
   relief=fade*fine*.00055;
 `
-const plating = steelFinish + `
+const plating =
+  steelFinish +
+  `
   float plate=abs(fract(local.x/1.84+.5)-.5)*1.84;
   float pixel=fwidth(local.x);
   float weld=lineAt(plate,.008,pixel)-.58*lineAt(plate,.019,pixel);

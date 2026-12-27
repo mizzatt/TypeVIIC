@@ -1,4 +1,4 @@
-import { boat, stations, pressureAft, pressureForward } from '../config/dimensions.ts'
+import { boat, stations, deckStations, pressureAft, pressureForward } from '../config/dimensions.ts'
 import { Parts, paint as p, type Point } from './parts.ts'
 import { strip } from './loft.ts'
 
@@ -21,7 +21,11 @@ export function profile(st: number[], side: number): Point[] {
     const t = angle + ((Math.PI - angle) * i) / 40
     const v = Math.cos(t)
     // Only flatten the counter and stem beyond the pressure envelope.
-    row.push([x, cy + (v < 0 ? ry : outside ? Math.min(r, height) : r) * v, i === 40 ? 0 : side * r * Math.sin(t)])
+    row.push([
+      x,
+      cy + (v < 0 ? ry : outside ? Math.min(r, height) : r) * v,
+      i === 40 ? 0 : side * r * Math.sin(t),
+    ])
   }
   return row
 }
@@ -75,9 +79,9 @@ export function hull(parts: Parts) {
         ]),
         p.hull,
       )
-    for (let i = 2; i < stations.length - 1; i++) {
-      const [a, , b, c] = stations[i - 1],
-        [x, , d, y] = stations[i]
+    for (let i = 2; i < deckStations.length - 1; i++) {
+      const [a, , b, c] = deckStations[i - 1],
+        [x, , d, y] = deckStations[i]
       parts.rod(
         p.trim,
         [a, c, b * s],

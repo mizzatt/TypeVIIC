@@ -96,10 +96,13 @@ test('bow banks and interrupted channels have distinct returns and open centres 
 test('surface contact samples the saddle at water height, inside the maximum breadth', () => {
   const w = new Waterline()
   w.update(new DiveController(), 0.05)
-  const model = build(m => { hull(m); saddles(m) })
-  for (const p of w.points.filter(v => Math.abs(v.x) < 17)) {
+  const model = build((m) => {
+    hull(m)
+    saddles(m)
+  })
+  for (const p of w.points.filter((v) => Math.abs(v.x) < 17)) {
     const width = ray(model, [p.x, 0, 4], [0, 0, -1]).point.z
-    assert.ok(Math.abs(p.y - width) < .012 && p.y < 3.1, 'water contact at ' + p.x)
+    assert.ok(Math.abs(p.y - width) < 0.012 && p.y < 3.1, 'water contact at ' + p.x)
   }
   w.dispose()
 })

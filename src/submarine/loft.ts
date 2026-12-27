@@ -28,7 +28,8 @@ export function closedLoft(parts: Parts, rows: Point[][], color: number) {
   const indices: number[] = []
   for (let i = 0; i < rows.length - 1; i++) {
     for (let j = 0; j < n; j++) {
-      const a = i * n + j, b = i * n + (j + 1) % n
+      const a = i * n + j,
+        b = i * n + ((j + 1) % n)
       indices.push(a, b, a + n, a + n, b, b + n)
     }
   }
