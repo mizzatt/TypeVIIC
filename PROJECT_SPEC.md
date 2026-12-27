@@ -95,6 +95,12 @@ Preserve the [two instruments and their source record](docs/periscopes.md). The 
 
 Both scopes stow at Surface, Submerged and Deep. At Periscope only the chosen tube rises. Allow selection while settled, with smooth vertical travel and continuous displacement during a switch. Derive the depth from the actual window centre and a configurable cinematic clearance above calm water. Check the resulting surface contact and the cap heights. Preserve this exterior behaviour when adding interior viewpoints later.
 
+### Underwater exterior and movement · Phase 3.10
+
+Use German section and arrangement evidence for the external tank shoulders, stock locations and visible stern supports. Track unresolved discrepancies in the [underwater audit](docs/underwater.md). Preserve the existing pressure envelope, dimensional baseline and window-based depths. The forward planes remain permanently mounted below the tubes. Fore and aft pairs take opposing cinematic cues and settle at steady depth. Twin rudders accept an independent visual turn cue for future changes of course. No new course mode is present.
+
+The four forward and single aft exterior shutters stay closed and follow the skin. The listening faces and all military display equipment are static. No control procedures, functional equipment, interiors or new scenarios are part of this phase.
+
 ## Confirmed future requirements
 
 ### Optional harbour and submarine bunker environments

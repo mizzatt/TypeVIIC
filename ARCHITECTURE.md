@@ -1,5 +1,7 @@
 # Architecture
 
+Original German engineering records govern the design in all phases. Check actual construction against dated U 570 evidence. Apply the [permanent evidence order](HISTORICAL_REFERENCES.md#permanent-evidence-order) and [revisit earlier decisions](docs/evidence-review.md) as stronger sources emerge.
+
 ## Frames and units
 
 One Three.js unit is one metre. The coordinate system is right-handed. The model origin lies halfway between the design endpoints at the calm surface. Looking forward, +X is bow, −X stern, +Y up, −Y down, +Z starboard and −Z port. Surface world Y is zero. The centreline is Z = 0. Local X stations run from −33.55 m to +33.55 m. The deepest hull station is Y = −4.74 m.
@@ -53,6 +55,15 @@ Water and sky use custom display-colour shaders. The waterline builder packs wid
 A generated texture supplies waves and clouds. Analytical sky reflections and a short transparency blend at the camera crossing keep the surface inexpensive. There is no offscreen reflection or refraction pass. Quality changes replace the grid, change the wave layers and reset the directional shadow map. Pixel density is capped at 0.75, 1 and 1.6 respectively. Shadows are off, 1024² or 2048². Settings last for the current page session.
 
 Teardown cancels animation, removes listeners and disposes controls, meshes, materials, the noise and waterline textures, particle pools, shadows and renderer. Vite invokes teardown on hot replacement.
+
+## Phase 3.10 · Underwater assembly
+
+- The end regions and tank belt in `config/dimensions.ts` interpolate original stations using harmonic tangents. The deck and casing use the smaller deckStations set. Extra sections follow the existing upper edges linearly so the drainage webs and individual planks need no extra cuts. Section columns and model axes are unchanged. The counter gains a short local return. Both half sections terminate at exactly Z zero.
+- `submarine/saddles.ts` samples an open pair of cubic arcs per frame. Each weld margin is seated just inside the core profile. The outer tangent follows the plan offset. Plate samples interpolate on the actual strip diagonal. `environment/Waterline.ts` reuses the same section functions and ignores the small cover lips. Contact is sampled at the local mean plane, so waves and roll still give approximate intersections.
+- `submarine/shutters.ts` provides panel parameters and anti-aliased material relief for the hull. Cheeks use XY and the underside uses XZ with a height gate. The two triangular halves of the counter share a single visible closure. No decals, collision bodies or interactive states. The lower shell and appendages use the steel finish without the generic repeating transverse weld pattern.
+- `submarine/loft.ts` wraps indexed rings with separate end caps. `submarine/stern.ts` builds fixed gear only. `submarine/surfaces.ts` creates six local meshes in forward, aft and rudder pairs. Each plane turns about Z through its stock. Each rudder turns about Y at its own X and Z. The six meshes are direct children of the same shared submarine, with separate propeller and scope updates and the existing traversal for disposal.
+- `DiveController.planeCue` exposes the signed squared sine already used for pitch, excluding heave and swell. `World.update` passes it to `surfaces.pose(trim, turn = 0)`. The visual limits are −8° forward, +7° aft and 10° rudder per positive unit cue. Setting an absolute pose avoids drift across origin changes or redraws. No input from course changes currently exists. The viewer illustrates a separate test pose.
+- [Matched inspection](docs/underwater.md) is outside the runtime. The [capture script](scripts/review310.py) uses two local Vite servers, optional Python Playwright tooling and a read-only export of the baseline. It does not modify the visitor camera or add production dependencies.
 
 ## Phase 3.9 · Independent optical tubes
 

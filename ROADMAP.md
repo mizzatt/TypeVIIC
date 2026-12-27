@@ -1,6 +1,8 @@
 # Development roadmap
 
-Phases 1 through 3.9 are implemented. The remaining milestones are confirmed future scope. Apply the [historical and visual standards](PROJECT_SPEC.md#standards-for-every-phase) throughout all eight phases. Capture baseline views before each significant modelling or rendering change and follow the [visual verification steps](AGENTS.md#every-significant-modelling-or-rendering-change).
+Original German engineering records govern the design in all phases. Check actual construction against dated U 570 evidence. Apply the [permanent evidence order](HISTORICAL_REFERENCES.md#permanent-evidence-order) and [revisit earlier decisions](docs/evidence-review.md) as stronger sources emerge.
+
+Phases 1 through 3.10 are implemented. The remaining milestones are confirmed future scope. Apply the [historical and visual standards](PROJECT_SPEC.md#standards-for-every-phase) throughout all eight phases. Capture baseline views before each significant modelling or rendering change and follow the [visual verification steps](AGENTS.md#every-significant-modelling-or-rendering-change).
 
 ## Phase 1 · Exterior and environment foundation — implemented
 
@@ -62,6 +64,13 @@ See [Phase 3 evidence and limitations](docs/phase-3.md). Check frame times on de
 - [x] Stow both at Surface, Submerged and Deep. Allow independent selection, vertical movement and depth adjustment. Tie the surface effect to the raised instrument.
 - [x] Verify both windows, the swept clearances and reversible travel. [Compare 30 views](docs/phase-39/review.html) including a plan overlay and both water crossings.
 - [ ] Seek U 570 stop and guide dimensions, original optical drawings, better forward housing views and a dated ordinary sea fit. Check on a hardware GPU before tuning fine detail.
+
+## Phase 3.10 · Historical underwater exterior and moving surfaces — implemented
+
+- [x] Permanent German engineering priority and [whole-boat review queue](docs/evidence-review.md).
+- [x] Section-based shoulder skins, comparative covers, wet contact checks and [matched inspection](docs/underwater.md).
+- [x] Closed cheek and counter panels, static listening faces, shaped blades, supports, keel return and independent visual poses.
+- [ ] Locate the missing specification, early yard offsets, dated dry views and detailed installation sheets. Reconcile the aft blade area and confirm cover pattern, guard landings, shutter returns and panel seams. Keep these questions open across later phases.
 
 ## Phase 4 · Interior structure, first-person movement, collision and cameras — next
 

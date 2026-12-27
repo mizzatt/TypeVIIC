@@ -56,3 +56,7 @@ Keep the gun displays static. Preserve the independent local shaft axes, accumul
 2. **After editing**, repeat the same views. Compare the pair with appropriate historical references. Inspect close up from multiple angles for intersections, gaps, clipping, flicker and other visual artefacts.
 3. Compare performance on Low, Medium and High using the same scene and device. Record frame times or frame rates, test conditions and any regressions.
 4. Share or link the paired views and report observations, sources, remaining inaccuracies, visual limitations and untested areas. Passing automated tests alone cannot establish historical accuracy or visual quality. Never claim historical accuracy or photorealism without sufficient evidence.
+
+### Underwater exterior
+
+Use the [Phase 3.10 audit](docs/underwater.md) and [inspection views](docs/phase-310/views.json) when revisiting the hull, moving surfaces or water contact. Preserve the distinction between fixed supports, local moving batches and the common body transform. Check intermediate poses, the wet shoulder and both window states. Keep the four forward and one aft shutter contours closed and all listening faces inert. Run tests/underwater.test.mjs with the full suite. Recheck the unresolved aft area against a dimensioned installation sheet before treating the blade outline as settled.

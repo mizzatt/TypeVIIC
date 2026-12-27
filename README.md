@@ -1,8 +1,14 @@
 # Type VIIC · U-boat Explorer
 
+Original German engineering records govern the design in all phases. Check actual construction against dated U 570 evidence. Apply the [permanent evidence order](HISTORICAL_REFERENCES.md#permanent-evidence-order) and [revisit earlier decisions](docs/evidence-review.md) as stronger sources emerge.
+
 Follow a moving early wartime Type VIIC from the surface into deep water. Choose any of four operating modes, watch the boat change trim and orbit it throughout the passage. The 67.10 m exterior draws on 1941 U-570 evidence. The [historical record](HISTORICAL_REFERENCES.md) explains the reconstruction and its limits. Interior exploration, a view through the periscope, audio and scenarios are future work.
 
 ![Side and plan views with provisional pressure envelope and compartment zones](docs/dimensions.svg)
+
+[Explore the Phase 3.10 underwater audit](docs/underwater.md). Open the [45-view comparison](docs/phase-310/review.html) locally with its image folder. The divider compares the old and revised model. Views 33–35 show the four closed bow panels and the single aft panel. Try the first four views for silhouette overlays, then expand the six transverse sections. The [historical review queue](docs/evidence-review.md) covers the whole boat.
+
+In the application, orbit below the boat during a depth change to watch the planes turn and settle. The rudders stay straight on the current course. Their separate turn demonstration is available in the inspection viewer only.
 
 [Inspect the two periscopes in Phase 3.9](docs/periscopes.md). Open the [30-view comparison](docs/phase-39/review.html) locally. Try **Height overlay** to compare both raised profiles with the general plan, then **At sea** for each instrument.
 

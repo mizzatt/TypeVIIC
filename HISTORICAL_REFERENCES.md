@@ -132,6 +132,19 @@ Use the [operational evidence by fitting](docs/underway.md#evidence-by-fitting),
 | Attack tube and stand | [Sketch 34a](https://www.uboatarchive.net/U-570/U-570ONIReportPgg34a.jpg), [photo 6](https://www.uboatarchive.net/U-570/U-570Photo6.htm), British Fixed Eyepiece §§1–7 and plates II–III | Use local circumferences and five wires. The 4.5 m sketch note conflicts with the US text and manual. British travel is approximate. |
 | UZO and deployment | [Photo 5](https://www.uboatarchive.net/U-570/U-570Photo5.htm), British Night Sight, [IWM A 9862](https://www.iwm.org.uk/collections/item/object/205143645), [capture series](https://www.uboatarchive.net/U-570/U-570CapturePhotos.htm) | Keep the seat and omit binoculars. October examination shows both raised. No ordinary running order inferred from it. |
 
+## Phase 3.10 · Underwater exterior
+
+Use the [component and revision register](docs/underwater.md#source-register), [component decisions](docs/underwater.md#component-decisions) and [shutter review](docs/underwater.md#closed-exterior-shutters) in place of earlier provisional underwater shapes. The [retrospective register](docs/evidence-review.md) applies to the entire boat.
+
+| Region | Design and boat evidence | Unresolved |
+|---|---|---|
+| Shoulder, keel, cover and drainage pattern | G A 01015, K plates 5, 8a and 27, M pp. 34–35, B Hull §4, H21 comparative only | Obtain lines, outer shell, yard cover and weld drawings. |
+| Fore and aft planes, rudders, skeg, screws | G and M3, M pp. 47 and 67–69, R II.B.6, B §§6 and 10, W1 B8 and C29 | Exposed aft area differs from manual. Check root, span and bearing sections. |
+| Closed shutters | G, M3, M p. 48, R II.B.5, B §§1, 11–12, W1 B10, pp. 58–59 and 151 | Four bow and one stern established. Exact external seam contours are visual estimates. |
+| Listening faces and paint | B G.H. Gear, R, W1 p. 40 | Face scale, individual positions and finish. |
+
+The linked DDB binary returned 404. Its title, date, revision and applicability remain unverified. Do not cite it for construction details without recovering and checking the document.
+
 ## Research queue
 
 1. Obtain a dimensioned early yard lines plan and frame schedule. Check the datum, deck sheer, body offsets, tank intersections, keel, shafts, guards, rudders and propeller profiles. Record sheet identifiers, revision dates and reproduction rights.

@@ -1,4 +1,4 @@
-"""Run from the repository root with npm ci, Python Playwright and Chromium installed.
+"""Run from the repository root with npm ci, Python Pillow, Playwright and Chromium installed.
 Generates matched JPEGs and frame cuts in review310/. Requires the Phase 3.9 commit.
 """
 import base64
@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 from urllib.request import urlopen
 
+from PIL import Image, ImageDraw
 from playwright.sync_api import sync_playwright
 
 BASE = 'b75a7f5500b7014e70ae67db2245a4f65e0a940d'
@@ -230,3 +231,20 @@ for key in ['port','starboard','overhead','underside']:
             pts.append(f'{x:.2f},{y:.2f}')
         svg.append(f'<polyline points="{" ".join(pts)}" fill="none" stroke="{color}" stroke-width="2.4"/>')
     (out / (key+'.svg')).write_text('\n'.join(svg+['</svg>'])+'\n')
+
+# Retain the link to the audit when the local viewer is outside docs/.
+source = Path('docs/phase-310')
+shutil.copyfile(source / 'views.json', out / 'views.json')
+viewer = (source / 'review.html').read_text()
+(out / 'review.html').write_text(viewer.replace('../underwater.md', '../docs/underwater.md'))
+
+for side in ['before', 'after']:
+    for group in range(3):
+        panel = Image.new('RGB', (1320, 1375), '#15252e')
+        for i, key in enumerate(list(views)[group * 15:group * 15 + 15]):
+            with Image.open(out / f'{side}-{key}.jpg') as img:
+                img.thumbnail((438, 245))
+                x, y = i % 3 * 440, i // 3 * 275
+                panel.paste(img, (x, y))
+                ImageDraw.Draw(panel).text((x + 5, y + 249), key)
+        panel.save(out / f'{side}-sheet{group}.jpg', quality=87)

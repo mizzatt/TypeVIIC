@@ -31,7 +31,7 @@ details{border-top:1px solid #40606a;padding:16px 0}
 </style>
 <header><span>Type VIIC &nbsp; / &nbsp; U 570</span><span>August 1941 &nbsp; · &nbsp; Phase 3.10</span></header>
 <h1>Below the waterline</h1>
-<p>Choose a camera and drag the divider. The left side shows Phase 3.9 and the right side shows Phase 3.10. <a href="../underwater.md">Read the evidence notes</a>.</p>
+<p>Choose a camera and drag the divider. The left side shows Phase 3.9 and the right side shows Phase 3.10. Source links open online. <a href="../underwater.md">Read the evidence notes</a>.</p>
 <nav><button id="prev" aria-label="Previous view">←</button><select id="camera" aria-label="Camera"></select><button id="next" aria-label="Next view">→</button><button id="new">Revised</button><button id="both">Split</button></nav>
 <label id="legend"><input id="check" type="checkbox" checked> Drawing guide · deck in teal, lower profile or outer breadth in orange</label>
 <div id="stage">
@@ -40,12 +40,58 @@ details{border-top:1px solid #40606a;padding:16px 0}
 <input id="drag" type="range" aria-label="Divider" tabindex="-1">
 </div>
 <input id="share" type="range" aria-label="Previous model share">
-<article aria-live="polite"><div><b>Phase 3.9</b><p id="old"></p></div><div><b id="ref"></b><p id="change"></p></div></article>
+<article aria-live="polite"><div><b>Phase 3.9</b><p id="old"></p></div><div><b>Phase 3.10</b> &nbsp; <a id="ref" rel="noopener" target="_blank"></a><p id="change"></p></div></article>
 <details><summary>Compare six transverse sections</summary>
 <p>Both outlines come from cuts through the mesh. The dots locate approximate drawing landmarks on a one-metre grid. The body underneath the outer tank remains visible in these cuts.</p>
 <img src="sections.svg" alt="Body, saddle and keel at six frames"></details>
 <footer><small>67.10 m length · 6.20 m beam · 4.74 m draught</small><a href="views.json">Camera settings</a></footer>
 <script>
+const sources = {
+  "G": [
+    "German general arrangement",
+    "https://www.uboatarchive.net/U-570/U-570GeneralPlanEnclosureA.htm"
+  ],
+  "D": [
+    "Taylor redraw",
+    "https://www.uboatarchive.net/U-570/U-570GeneralPlanDavidTaylorHR.htm"
+  ],
+  "R": [
+    "US Navy inspection",
+    "https://www.uboatarchive.net/U-570/U-570ONIReport.htm"
+  ],
+  "B": [
+    "Admiralty report",
+    "https://www.uboatarchive.net/U-570/U-570BritishReport.htm"
+  ],
+  "K": [
+    "German sketchbook",
+    "https://www.uboatarchive.net/Manual/VIICSkizzenbuch.htm"
+  ],
+  "M": [
+    "German manual in translation",
+    "https://www.uboatarchive.net/Manual/Manual.htm"
+  ],
+  "M3": [
+    "Manual, drawing 3",
+    "https://www.uboatarchive.net/Manual/ManualVIICDrawing3.htm"
+  ],
+  "W1": [
+    "The Wolf Pack I",
+    "https://www.uboatarchive.net/Modeling/the_wolf_pack_compr.pdf"
+  ],
+  "B10": [
+    "Stern photo, p. 63",
+    "https://www.uboatarchive.net/Modeling/the_wolf_pack_compr.pdf#page=63"
+  ],
+  "H21": [
+    "Comparative plate layout, p. 216",
+    "https://www.uboatarchive.net/Modeling/the_wolf_pack_2.pdf#page=216"
+  ],
+  "C": [
+    "Capture photographs",
+    "https://www.uboatarchive.net/U-570/U-570CapturePhotos.htm"
+  ]
+}
 const views = [
  [
   "port",
@@ -373,11 +419,12 @@ function move(value){
 }
 function show(index){
   const i=(index+views.length)%views.length
-  const [key,title,ref,old,change]=views[i]
+  const [key,,ref,old,change]=views[i]
   camera.selectedIndex=i
   el('old').textContent=old
   el('change').textContent=change
-  el('ref').textContent='Phase 3.10 · '+ref
+  el('ref').textContent=sources[ref][0]+' ↗'
+  el('ref').href=sources[ref][1]
   el('stage').style.aspectRatio=i<4?'1920/456':i<10?'1104/936':'16/9'
   el('stage').style.width=i>=4&&i<10?'min(80vh,100%)':'100%'
   el('right').src='after-'+key+'.jpg'
