@@ -2,6 +2,22 @@
 
 The target is a representative early wartime standard Type VIIC. U-570, captured in August 1941, is the principal comparison. No claim is made that every detail matches that boat on a particular date. Later VIIC/41 features and wartime tower conversions are outside this baseline.
 
+## Permanent evidence order
+
+Original German engineering records govern design across the entire project. Use this order for every phase, past and future, including hull, fittings, equipment, machinery and interiors.
+
+1. Original German construction drawings, lines, transverse sections, installation drawings and engineering specifications.
+2. Kriegsmarine technical manuals, construction requirements and technical personnel records.
+3. Contemporary German yard records, production specifications and documented design revisions.
+4. German period photographs of construction and operational appearance.
+5. Contemporary Allied inspections and measurements, particularly of U 570.
+6. Documentation and photographs of compatible early Type VIIC boats.
+7. Other Type VII variants only where the same construction can be demonstrated.
+8. Survivors, restorations, specialist research and detailed models.
+9. Dedicated simulations such as UBOAT and Wolfpack for visual comparison only.
+
+Use drawings to establish intent and dated photographs and boat records to establish the actual August 1941 fit of U 570. Preserve reliable boat-specific evidence when a general design disagrees. Investigate series or yard variation, revision, refit, measurement datum and interpretation before resolving the discrepancy. Record remaining conflicts. Use compatible early boats beyond U 570 and explain their applicability. Reopen previous decisions whenever stronger evidence emerges. Track these in the [retrospective register](docs/evidence-review.md).
+
 ## Dimensions in metres
 
 | Quantity | Adopted | Basis |

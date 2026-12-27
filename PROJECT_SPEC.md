@@ -12,6 +12,20 @@ Historical accuracy, realistic rendering and immersive exploration are permanent
 
 ### Historical configuration and evidence
 
+Original German engineering records govern design across the entire project. Use this order for every phase, past and future, including hull, fittings, equipment, machinery and interiors.
+
+1. Original German construction drawings, lines, transverse sections, installation drawings and engineering specifications.
+2. Kriegsmarine technical manuals, construction requirements and technical personnel records.
+3. Contemporary German yard records, production specifications and documented design revisions.
+4. German period photographs of construction and operational appearance.
+5. Contemporary Allied inspections and measurements, particularly of U 570.
+6. Documentation and photographs of compatible early Type VIIC boats.
+7. Other Type VII variants only where the same construction can be demonstrated.
+8. Survivors, restorations, specialist research and detailed models.
+9. Dedicated simulations such as UBOAT and Wolfpack for visual comparison only.
+
+Use drawings to establish intent and dated photographs and boat records to establish the actual August 1941 fit of U 570. Preserve reliable boat-specific evidence when a general design disagrees. Investigate series or yard variation, revision, refit, measurement datum and interpretation before resolving the discrepancy. Record remaining conflicts. Use compatible early boats beyond U 570 and explain their applicability. Reopen previous decisions whenever stronger evidence emerges. Track these in the [retrospective register](docs/evidence-review.md).
+
 Use the early wartime Type VIIC with **U-570 in its 1941 configuration** as the principal historical reference. Consult original drawings, contemporary photographs and inspection documentation wherever available. Distinguish the wartime fit from changes made after capture. Keep one consistent configuration. Any feature drawn from a later variant or refit needs a documented justification.
 
 Maintain the [historical reference register](HISTORICAL_REFERENCES.md) by major component. Record the boat, date, configuration and source location, including drawing numbers, photograph identifiers or report pages where available. Check proportions, placement, materials, construction and crew access to equipment and fittings.
@@ -42,7 +56,7 @@ For every significant modelling or rendering change, capture matching overview a
 
 Follow the [verification steps](AGENTS.md#every-significant-modelling-or-rendering-change). Report the comparison views, reference findings, measured performance across Low, Medium and High, remaining inaccuracies, visual limitations and checks that could not be completed. Automated tests establish only the properties they check. Claims of historical accuracy or photorealism require sufficient historical and visual evidence.
 
-## Implemented through Phase 3.8
+## Implemented through Phase 3.10
 
 - One procedural exterior in an animated ocean, with sunlight, sky, fog, wave motion, underwater colour and lighting. Maintain a full-viewport scene and compact controls for modes, state, depth, help, reset, fullscreen and three quality levels.
 - A damped external camera with bounded zoom, resize handling and a shared vessel model. Four selectable destinations share a controller. Submerging and Surfacing are temporary states with conflicting requests locked out.
