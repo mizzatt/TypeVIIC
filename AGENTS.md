@@ -17,6 +17,12 @@ Prioritise historical accuracy, realistic rendering and immersive exploration. A
 - Maintain [HISTORICAL_REFERENCES.md](HISTORICAL_REFERENCES.md) as the reference register. For each major component, cite the relevant sheet, photograph or passage and distinguish supported details, reconstruction choices and unresolved approximations. Record conflicting evidence. Never invent missing details.
 - Check proportions, position, materials, construction and how crew could reach and use each fitting. Inspect access routes and clearances from the crew's point of view.
 
+### Operational configuration · permanent
+
+For every exterior and interior component, establish separately whether it existed, what could be seen from the relevant viewpoint, and its normal state in the scene. Record the evidence for geometry, placement, protection and access. Identify retractable, removable, covered and concealed parts. Distinguish sections through machinery from surface plans. Inspection, maintenance, construction, loading, capture and harbour photographs document those conditions. Require independent support before treating their fittings as deployed during normal running. Label inferences and omit unsupported projections.
+
+Use [the August 1941 underway review](docs/underway.md) for the default sea scene. Keep variable fittings independently authored where practical. Check both ends and compare the [inspection cameras](docs/phase-38/views.json) and tests/underway.test.mjs when altering the deck, casing or aerials.
+
 ### Rendering and assets
 
 - Aim for the realism and immersion of dedicated submarine simulations. Avoid a cartoon, plastic or simplistic procedural appearance. Prefer procedural geometry where it holds up at inspection distance.

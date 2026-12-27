@@ -6,6 +6,8 @@ import { strip } from './loft.ts'
 export const timber = {
   aft: -26.94,
   fore: 26.08,
+  shoulder: -24.94,
+  tongue: 0.4375,
   plank: 0.075,
   slot: 0.025,
   tie: 0.075,
@@ -24,14 +26,35 @@ export function planking(m: Parts) {
     vertices.push(...a, ...b, ...c, ...d)
     indices.push(n, n + 1, n + 2, n + 2, n + 1, n + 3)
   }
-  const bed = [section(aft), ...stations.filter(([x]) => x > aft && x < fore), section(fore)]
+  // The aftermost striped run in the horizontal plan is narrower.
+  const { shoulder, tongue } = timber
+  const bed = [
+    section(aft),
+    ...stations.filter(([x]) => x > aft && x < shoulder),
+    section(shoulder),
+    ...stations.filter(([x]) => x > shoulder && x < fore),
+    section(fore),
+  ]
+  for (const sign of [-1, 1])
+    strip(
+      m,
+      bed
+        .filter(([x]) => x <= shoulder)
+        .map(([x, , w, y]) => [
+          [x, y, sign * tongue],
+          [x, y, sign * (w - 0.043)],
+        ]),
+      p.tread,
+    )
   function board(lo: number, hi: number, z: number, width: number, spacer: boolean) {
+    if (Math.abs(z) > tongue) lo = Math.max(lo, shoulder)
     const l = z - width / 2,
       r = z + width / 2
     for (let i = 1; i < bed.length; i++) {
       const [a, , wa, ya] = bed[i - 1],
         [b, , wb, yb] = bed[i]
-      if (a >= hi || b <= lo || Math.max(wa, wb) - 0.043 < Math.abs(z) - width / 2) continue
+      if (lo >= hi || a >= hi || b <= lo || Math.max(wa, wb) - 0.043 < Math.abs(z) - width / 2)
+        continue
       const cuts = [Math.max(a, lo), Math.min(b, hi)]
       if (wa !== wb)
         for (const edge of [l, r]) {
@@ -77,6 +100,15 @@ export function planking(m: Parts) {
     for (let j = 0; j < n; j++) {
       const x = a + (j * (b - a)) / n
       for (let i = -19; i < 19; i++) board(x, x + tie, (i + 0.5) * pitch, slot, true)
+    }
+  }
+  // Return the steel edge down into the slots at each joint.
+  for (const x of [aft, shoulder, fore]) {
+    const [, , w, y] = section(x)
+    for (const s of [-1, 1]) {
+      const u = s * (x === shoulder ? tongue : 0),
+        v = s * (x === aft ? tongue : w - 0.043)
+      m.box(p.trim, [x, y - 0.023, (u + v) / 2], [0.024, 0.05, Math.abs(v - u)])
     }
   }
   const g = new T.BufferGeometry()

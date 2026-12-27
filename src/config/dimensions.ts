@@ -82,7 +82,7 @@ const midRadius = ph.beam / 2 + 0.05
 // Fairing from the two plan views and six frames in docs/hull-deck-audit.md.
 // X, overall half-beam, half deck, sheer, underside including keel,
 // core half-breadth and centre height. The counter and forefoot are flattened.
-export const stations = [
+export const designStations = [
   [-half, 0, 0, 0.31, -0.13, 0, 0.04],
   [-33.46, 0.055, 0.046, 0.414, -0.59, 0.055, -0.094],
   [-33.22, 0.14, 0.107, 0.46, -0.795, 0.14, -0.12],
@@ -140,6 +140,37 @@ export const stations = [
   [33.5, 0.026, 0.015, 1.43, 1.117, 0.026, 1.264],
   [half, 0, 0, 1.3, 1.223, 0, 1.26],
 ]
+
+// Fair only the free-flooding bow beyond the pressure body. Harmonic
+// tangents keep each ordinate between its original station values.
+function tangent(i: number, j: number) {
+  const a = designStations[i - 1],
+    b = designStations[i],
+    c = designStations[i + 1]
+  const left = (b[j] - a[j]) / (b[0] - a[0])
+  if (!c || b[0] === pressureForward) return left
+  const right = (c[j] - b[j]) / (c[0] - b[0])
+  return left * right > 0 ? (2 * left * right) / (left + right) : 0
+}
+
+export const stations = designStations.flatMap((a, i) => {
+  const b = designStations[i + 1]
+  if (a[0] < pressureForward || !b) return [a]
+  const span = b[0] - a[0]
+  const count = Math.max(2, Math.ceil(span / 0.32))
+  return Array.from({ length: count }, (_, k) => {
+    if (!k) return a
+    const t = k / count,
+      u = 1 - t
+    return a.map(
+      (v, j) =>
+        v +
+        (b[j] - v) * t * t * (3 - 2 * t) +
+        span * t * u * (u * tangent(i, j) - t * tangent(i + 1, j)),
+    )
+  })
+})
+
 export function section(x: number) {
   const i = stations.findIndex((row) => row[0] >= x)
   if (i < 1) return stations[i === 0 ? 0 : stations.length - 1]

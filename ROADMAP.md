@@ -1,6 +1,6 @@
 # Development roadmap
 
-Phases 1 through 3.7 are implemented. The remaining milestones are confirmed future scope. Apply the [historical and visual standards](PROJECT_SPEC.md#standards-for-every-phase) throughout all eight phases. Capture baseline views before each significant modelling or rendering change and follow the [visual verification steps](AGENTS.md#every-significant-modelling-or-rendering-change).
+Phases 1 through 3.8 are implemented. The remaining milestones are confirmed future scope. Apply the [historical and visual standards](PROJECT_SPEC.md#standards-for-every-phase) throughout all eight phases. Capture baseline views before each significant modelling or rendering change and follow the [visual verification steps](AGENTS.md#every-significant-modelling-or-rendering-change).
 
 ## Phase 1 · Exterior and environment foundation — implemented
 
@@ -49,6 +49,13 @@ See [Phase 3 evidence and limitations](docs/phase-3.md). Check frame times on de
 - [ ] Check the measured 20–31% software draw-time increase on hardware. Profile the planking and casing on all presets before changing distant detail.
 - [ ] Seek yard offsets, sharp end views, documented cover functions, shoulder fittings, markings and hardware performance profiles. Use the revised deck margins in Phase 4.
 
+## Phase 3.8 · Operational exterior and foredeck — implemented
+
+- [x] Separate existence, visibility and normal use in the [August 1941 fitting review](docs/underway.md). Check the drawings against inspection, capture and comparative photographs.
+- [x] Clear the planking above the windlass, house the capstan and bollards, revise the leads, covers, anchor seat, timber joints and aerial supports at both ends.
+- [x] Fair the forward shell between existing control points. Record 33 matched pairs and test the revised fit, hull and running scene.
+- [ ] Seek dated underway close-ups, a deck plating schedule and yard sections through the capstan, anchor and stopper. Check the inferred terminal heights, crew clearances and frame times on hardware.
+
 ## Phase 4 · Interior structure, first-person movement, collision and cameras — next
 
 - [ ] Validate the pressure envelope and passage dimensions before creating connected, walkable rooms.
@@ -79,3 +86,10 @@ See [Phase 3 evidence and limitations](docs/phase-3.md). Check frame times on de
 - [ ] Reconcile outstanding evidence and document unresolved approximations. Review visuals, accessibility and usability.
 - [ ] Profile integrated and discrete GPUs, optimise quality levels and resource use, and test desktop browsers.
 - [ ] Validate static deployment, offline packaging, release documentation and regression coverage.
+
+## Optional environments · future milestone, timing open
+
+- [ ] Keep underway at sea as the primary experience across all four running depths.
+- [ ] Research an in-port configuration for a stationary boat with boarding access, deployed moorings and appropriate exterior changes.
+- [ ] Separately establish the location, date and historical configuration of a submarine pen or bunker. Support exploration of the stationary boat and the surrounding structure.
+- [ ] Reuse the shared vessel and separately authored fittings where practical. No harbour, bunker, docking or configuration switching is part of Phase 3.8.

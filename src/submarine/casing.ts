@@ -52,7 +52,7 @@ export function apertures(side: number) {
   }
   for (let i = 0; i < (port ? 3 : 2); i++) add('stem', 32.45 - i * 0.233, 0.199, 0.146, 0.083)
   for (let i = 0; i < 3; i++) add('counter', -31.76 + i * 0.42, 0.262, 0.213, 0.115)
-  if (!port) add('hawse', boat.anchorX, 0.39, 0.882, 0.557)
+  if (!port) add('hawse', boat.anchorX, 0.39, 0.857, 0.55)
   return openings
 }
 
@@ -94,6 +94,7 @@ function sheet(m: Parts, s: number, from: number, to: number, holes: Aperture[])
       loop.map(({ x: u, y: v }) => [edge(u, v, s, -0.001), edge(u, v, s, 0.068)]),
       p.trim,
     )
+    if (group === 'hawse') anchor(m, loop)
     // Preserve a discrete dark face for each small curved vent.
     if (group === 'curve')
       strip(
@@ -141,11 +142,21 @@ function sheet(m: Parts, s: number, from: number, to: number, holes: Aperture[])
     'uv',
     new T.Float32BufferAttribute(new Float32Array((vertices.length / 3) * 2), 2),
   )
+  // The triangulated cells don't share vertices. Use the same tangent
+  // on both sides of every forward station, including the webs.
   skin.computeVertexNormals()
+  const normals = skin.attributes.normal
+  for (let i = 0; i < normals.count; i++) {
+    const x = vertices[3 * i]
+    if (x < 19) continue
+    const slope = (section(x + 0.2)[2] - section(x - 0.2)[2]) / 0.4
+    const scale = 1 / Math.hypot(1, slope)
+    normals.setXYZ(i, s * slope * scale, 0, -scale)
+  }
   m.add(p.casing, skin)
 }
 
-function anchor(m: Parts) {
+function anchor(m: Parts, rim: T.Vector2[]) {
   const x = boat.anchorX
   // Shallow bent steel cheek, a hawse lip and the visible stockless head.
   const project = (u: number, d: number, h: number): Point => {
@@ -163,45 +174,58 @@ function anchor(m: Parts) {
           )
     return [x + u, y, z + h]
   }
-  const ring = Array.from({ length: 41 }, (_, j) => {
-    const a = (j * Math.PI) / 20
-    return [0.417 * Math.cos(a), 0.268 * Math.sin(a)]
+  // Form the pocket directly from the cut edge. Close the cheek
+  // around the shank instead of putting an unrelated oval over the cut.
+  const cheek = rim.flatMap((a, i) => {
+    const b = rim[i + 1]
+    if (!b || Math.abs(b.x - a.x) < 0.1) return [a]
+    return Array.from({ length: 8 }, (_, j) => a.clone().lerp(b, j / 8))
   })
   strip(
     m,
-    ring.map(([u, v]) => [
-      project(u, 0.391 + v, -0.067),
-      project(u * 0.86, 0.391 + v * 0.86, -0.044),
-      project(u * 0.45, 0.391 + v * 0.67, 0.023),
-    ]),
-    p.steel,
+    cheek.map(({ x: a, y: b }) => {
+      const u = a - x,
+        v = b - 0.39
+      const angle = Math.atan2(v, u)
+      const mouth = (radius: number, inset: number) =>
+        project(radius * Math.cos(angle), 0.37 + radius * Math.sin(angle), inset)
+      return [
+        project(u, b, -0.014),
+        project(u, b, 0.002),
+        project(0.92 * u, 0.39 + 0.92 * v, -0.006),
+        project(0.63 * u, 0.39 + 0.71 * v, -0.041),
+        mouth(0.126, -0.043),
+        mouth(0.106, -0.028),
+        mouth(0.088, -0.029),
+        mouth(0.083, -0.068),
+      ]
+    }),
+    p.casing,
   )
-  strip(
-    m,
-    ring.map(([u, v]) => [
-      project(u * 0.45, 0.391 + v * 0.67, 0.024),
-      project(u * 0.43, 0.391 + v * 0.65, -0.059),
-    ]),
-    p.trim,
-  )
-  const base = project(-0.073, 1.01, 0.118)
-  m.rod(p.black, project(0, 0.39, -0.05), base, 0.055, 0.085, 12)
-  m.rod(p.trim, project(-0.328, 1.012, 0.115), project(0.18, 1.012, 0.115), 0.087, 0.087, 16)
+  // A close-housed stockless anchor. Blend the inclined shank into
+  // the crown over the break between the casing and lower shell.
+  const base = project(-0.045, 0.89, 0.074)
+  m.rod(p.black, project(0, 0.37, -0.06), base, 0.046, 0.065, 18)
+  m.rod(p.trim, project(-0.31, 0.89, 0.071), project(0.22, 0.89, 0.071), 0.075, 0.075, 24)
   for (const sign of [-1, 1]) {
-    const q = (u: number, d: number, h: number) => project(-0.073 + sign * u, d, h)
+    const q = (u: number, d: number, h: number) => project(-0.045 + sign * u, d, h)
     strip(
       m,
       [
-        [0.12, 1.05, 0.12, 0.087],
-        [0.28, 1.01, 0.12, 0.107],
-        [0.335, 0.909, 0.11, 0.134],
-        [0.33, 0.735, 0.072, 0.071],
-        [0.29, 0.62, 0.045, 0.012],
+        [0.13, 0.91, 0.07, 0.015],
+        [0.225, 0.894, 0.077, 0.078],
+        [0.284, 0.836, 0.076, 0.096],
+        [0.298, 0.772, 0.067, 0.11],
+        [0.295, 0.685, 0.049, 0.079],
+        [0.254, 0.554, 0.016, 0.024],
+        [0.25, 0.535, 0.009, 0],
       ].map(([u, d, h, w]) => [
         q(u - w, d, h),
-        q(u, d, h + w * 0.58),
+        q(u - 0.45 * w, d, h + w * 0.39),
+        q(u, d, h + w * 0.52),
+        q(u + 0.66 * w, d, h + w * 0.27),
         q(u + w, d, h),
-        q(u, d, h - w * 0.58),
+        q(u, d, h - w * 0.48),
         q(u - w, d, h),
       ]),
       p.trim,
@@ -226,5 +250,4 @@ export function casing(m: Parts) {
       )
     }
   }
-  anchor(m)
 }

@@ -51,6 +51,13 @@ A generated texture supplies waves and clouds. Analytical sky reflections and a 
 
 Teardown cancels animation, removes listeners and disposes controls, meshes, materials, the noise and waterline textures, particle pools, shadows and renderer. Vite invokes teardown on hot replacement.
 
+## Phase 3.8 · Underway exterior
+
+- The 56 original rows in `config/dimensions.ts` are now `designStations`. Only beyond the forward pressure cap, interpolate additional rows at startup. The existing `stations` and `section(x)` APIs still supply the hull, waterline samples and deck. The casing uses forward slope estimates for shading across triangle boundaries. Its anchor builder follows the actual starboard hole perimeter.
+- `config/deckLayout.ts` owns the closure schedule, bitts, capstan seat and fairlead bearings. `submarine/moorings.ts` builds housed heads, low capstan, fairleads and cleats. Its `bed` helper conforms geometry to deck height. The deck builder retains its public moorings entry point. There is no above-deck windlass object. The new [closure list](docs/phase-38/covers.csv) drops the old windlass lid and uses neutral end-panel names.
+- `planking.ts` narrows the after timber run between tread plates. Closed lids share the board pitch and centreline. Small pull recesses and the bottoms of slots on lids are opaque shading approximations. `rigging.ts` keeps the twin aft runs above the early basket with reduced sag.
+- The separate builders still feed static material batches. A future change of fit will need to select geometry before batching or split out moving parts. No new mode, state controller, interior, or runtime asset was added. See [underway review](docs/underway.md) and [regression tests](tests/underway.test.mjs).
+
 ## Phase 3.7 hull, apertures and deck
 
 - `submarine/hull.ts` joins the body to the lower sill of the casing. The central arc stays clear of the pressure envelope. `saddles.ts` uses the overall breadth beyond the bare body to define a separate shoulder on each side. Crown plates follow the local tank mesh. `environment/Waterline.ts` caches body and tank cross sections at 160 sample points, then intersects those polylines with the current mean surface. It keeps the existing wake history and contact texture format.
