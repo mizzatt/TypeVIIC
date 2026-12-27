@@ -78,7 +78,13 @@ export function hull(parts: Parts) {
     for (let i = 2; i < stations.length - 1; i++) {
       const [a, , b, c] = stations[i - 1],
         [x, , d, y] = stations[i]
-      parts.rod(p.trim, [a, c, b * s], [x, y, d * s], 0.021)
+      parts.rod(
+        p.trim,
+        [a, c, b * s],
+        [x, y, d * s],
+        Math.min(0.021, b * 0.55),
+        Math.min(0.021, d * 0.55),
+      )
     }
   }
   // Admiralty, Hull §4. A broad box at the middle, narrower returns

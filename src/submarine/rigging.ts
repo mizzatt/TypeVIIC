@@ -9,7 +9,8 @@ function aerial(m: Parts, a: Point, b: Point, first: number) {
   const point = (distance: number) => {
     const t = distance / length
     const v = start.clone().lerp(end, t)
-    v.y -= 0.38 * t * (1 - t)
+    // Give the shorter after runs less sag to clear the basket.
+    v.y -= (end.x < 0 ? 0.22 : 0.38) * t * (1 - t)
     return v
   }
   // Break the wire at each porcelain body. Orient both ends to the same
@@ -60,12 +61,12 @@ export function aerials(m: Parts) {
   const { top, front } = boat.bridge
   const { screenX, screenZ } = boat.access
   for (const s of [-1, 1]) {
-    const aft: Point = [-30.5, 1.68, s * 0.46]
-    const cleat: Point = [screenX, top + 0.045, s * screenZ * 1.025]
+    const aft: Point = [-25.05, section(-25.05)[3] + 0.86, s * 0.51]
+    const cleat: Point = [screenX, top + 0.112, s * screenZ * 1.025]
     for (const [x, z] of [
-      [-30.73, 0.404],
-      [-29.855, 0.49],
-      [-30.37, 0.606],
+      [-25.52, 0.51],
+      [-24.58, 0.51],
+      [-25.05, 0.857],
     ]) {
       const y = section(x)[3]
       m.post(p.trim, x, y - 0.012, s * z, 0.033, 0.048)
@@ -74,13 +75,14 @@ export function aerials(m: Parts) {
     m.rod(p.rail, [screenX, top - 0.09, s * screenZ], cleat, 0.038)
     aerial(m, cleat, aft, 4.02)
   }
-  const stem: Point = [32.02, 2.42, 0]
-  // Single clearing-line post with a shoe and an eye at the head.
-  const base = section(32.02)[3]
-  m.post(p.trim, 32.02, base - 0.018, 0, 0.093, 0.106, 0.083)
-  m.post(p.rail, 32.02, base + 0.06, 0, stem[1] - base - 0.1, 0.062, 0.032)
+  // Keep the lead low without the cutter frame shown on the design sheet.
+  const x = 32.14,
+    base = section(x)[3]
+  const stem: Point = [x, base + 0.16, 0]
+  m.post(p.trim, x, base - 0.016, 0, 0.044, 0.099, 0.08)
+  m.post(p.rail, x, base + 0.023, 0, 0.108, 0.067, 0.037)
   m.add(p.trim, new T.TorusGeometry(0.039, 0.014, 8, 24), stem)
-  m.rod(p.steel, [32.02, 2.42, -0.032], [32.02, 2.42, 0.032], 0.016)
+  m.rod(p.rail, [x, stem[1], -0.039], [x, stem[1], 0.039], 0.019)
   const lug: Point = [front + boat.screen.windReach, top + 0.046, 0]
   m.rod(p.rail, [front + 0.053, top - 0.1, 0], lug, 0.036)
   aerial(m, lug, stem, 1.12)

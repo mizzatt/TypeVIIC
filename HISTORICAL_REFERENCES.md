@@ -94,6 +94,17 @@ The [dedicated study](docs/hull-deck-audit.md) supersedes the Phase 2 station es
 | Mooring and anchor | British Berthing Facilities and Anchor and Cable, US Hull Fittings. One anchor and [six pairs of bitts](docs/phase-37/bitts.csv) take precedence over a seven-pair class account. Stowed heights, fairlead profiles, head shape and anchor well geometry are inferred. |
 | Ventilation, drainage and saddle details | [The Wolf Pack III](https://www.uboatarchive.net/Modeling/the_wolf_pack_3.pdf#page=164) pp. 164–167 lists U 570 with forward horizontal rows of 21/16 port and 25/14 starboard. [Volume I](https://www.uboatarchive.net/Modeling/the_wolf_pack_compr.pdf#page=52) pp. 52–66 covers the ten-hole curve, unequal channels and early outlet. Plate and access details from pp. 150–160 are comparative. Aft and medium rows need photographic confirmation. |
 
+## Phase 3.8 · German service underway, August 1941
+
+Use the [operational evidence by fitting](docs/underway.md#evidence-by-fitting), [current surface covers](docs/phase-38/covers.csv) and [housed pairs](docs/phase-38/bitts.csv) in preference to conflicting earlier interpretations. No historical images or external textures are redistributed.
+
+| Component | Evidence, decision and limits |
+| --- | --- |
+| Windlass, capstan, chain | [German arrangement](https://www.uboatarchive.net/U-570/U-570GeneralPlanEnclosureA.htm), [Taylor redraw](https://www.uboatarchive.net/U-570/U-570GeneralPlanDavidTaylorHR.htm), [manual drawing 3](https://www.uboatarchive.net/Manual/ManualVIICDrawing3.htm) and [manual pp. 70–71](https://www.uboatarchive.net/Manual/Manual.htm). Wheel below the deck line, distinct vertical capstan, removable manual head, stopper at upper deck. Housed top inferred. The stopper projection and any protective plate remain unknown. |
+| Mooring and anchor | [ONI II.B.3](https://www.uboatarchive.net/U-570/U-570ONIReport.htm), [British Berthing Facilities and Anchor and Cable](https://www.uboatarchive.net/U-570/U-570BritishReport.htm), [The Wolf Pack pp. 152,160](https://www.uboatarchive.net/Modeling/the_wolf_pack_compr.pdf#page=152). Six disappearing pairs. Forward port and aft centre positions inferred from paired marks in both projections. Closed throats, head outlines and starboard anchor exposure are tentative. |
+| Deck surface, lids and returns | [Inspection 1–3](https://www.uboatarchive.net/U-570/U-570Photographs.htm), manual p. 36 and [Volume II p. 133 E4](https://www.uboatarchive.net/Modeling/the_wolf_pack_2.pdf#page=133). Keep slots, longitudinal boards and closed exterior lids. Stepped after timber boundary, grip relief and colours are inferred. |
+| Wire ends and supports | ONI II.B.3, British Aerials, manual p. 89, [U 96 comparison C13](https://www.uboatarchive.net/Modeling/the_wolf_pack_compr.pdf#page=82), [early and late supports C42](https://www.uboatarchive.net/Modeling/the_wolf_pack_compr.pdf#page=101) and [capture sequence](https://www.uboatarchive.net/U-570/U-570CapturePhotos.htm). Keep the single forward and twin after leads rigged. The after station follows the elevation. No cutter. Forward eye height and the insulated span lengths remain uncertain. |
+
 ## Research queue
 
 1. Obtain a dimensioned early yard lines plan and frame schedule. Check the datum, deck sheer, body offsets, tank intersections, keel, shafts, guards, rudders and propeller profiles. Record sheet identifiers, revision dates and reproduction rights.

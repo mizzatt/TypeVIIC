@@ -24,6 +24,10 @@ Maintain the [historical reference register](HISTORICAL_REFERENCES.md) by major 
 
 Leave unsupported details open. Never invent a fitting, measurement or explanation to fill a gap in the record.
 
+### Operational configuration for all modelling
+
+For every interior and exterior component, document existence, external or room-side visibility and normal operational state separately. Identify what is fixed, retractable, removable, protected by a cover or concealed. Record the support for shape, placement, access and any change of state. Distinguish surface views from sections through equipment. Treat construction, loading, maintenance, inspection, salvage and harbour photographs as evidence of those conditions. Seek evidence of normal running before adopting the same arrangement at sea. Where evidence is weak, minimise projections, document the uncertainty and keep variable parts independently maintainable.
+
 ### Visual target and asset rights
 
 Aim for the realism and immersion of dedicated submarine simulation games while keeping the experience responsive in a browser. Avoid a cartoon, plastic or simplistic procedural appearance, especially at first-person distances.
@@ -38,7 +42,7 @@ For every significant modelling or rendering change, capture matching overview a
 
 Follow the [verification steps](AGENTS.md#every-significant-modelling-or-rendering-change). Report the comparison views, reference findings, measured performance across Low, Medium and High, remaining inaccuracies, visual limitations and checks that could not be completed. Automated tests establish only the properties they check. Claims of historical accuracy or photorealism require sufficient historical and visual evidence.
 
-## Implemented through Phase 3.7
+## Implemented through Phase 3.8
 
 - One procedural exterior in an animated ocean, with sunlight, sky, fog, wave motion, underwater colour and lighting. Maintain a full-viewport scene and compact controls for modes, state, depth, help, reset, fullscreen and three quality levels.
 - A damped external camera with bounded zoom, resize handling and a shared vessel model. Four selectable destinations share a controller. Submerging and Surfacing are temporary states with conflicting requests locked out.
@@ -67,7 +71,19 @@ The [exterior audit](docs/exterior-audit.md) links each correction to evidence a
 
 Use the [hull and deck study](docs/hull-deck-audit.md) and its [closure inventory](docs/phase-37/closures.csv) for future access work. The exterior now has a profiled casing, separate port and starboard drainage banks, slotted decking with metal ends, six pairs of housed bitts and a revised stern. Preserve the manual-based bridge separation, the common pressure envelope and the independent shaft axes. The main-deck covers are static representations. Verify the underlying openings, hinge travel and headroom before making any accessible.
 
+### U 570 underway · Phase 3.8
+
+The [operational review](docs/underway.md) governs the sea scene and supersedes earlier assumptions about deck machinery and fittings. Preserve the clear planked surface over the windlass, low capstan seat, six housed bollard pairs, closed panels, seated starboard anchor and early aerial arrangement. Retain the 67.10 m baseline, pressure envelope, fixed display poses and four-mode motion. The [surface inventory](docs/phase-38/covers.csv) records reconstructed lids. It cannot establish the openings or equipment underneath.
+
 ## Confirmed future requirements
+
+### Optional harbour and submarine bunker environments
+
+- **Underway at sea** remains the primary simulation, with Surface, Periscope, Submerged and Deep running.
+- **In port** will offer a stationary boat with researched mooring gear, appropriate deployed or removed fittings and boarding access.
+- **Submarine bunker** will let the visitor explore a stationary boat and its surroundings in a historically researched pen. Establish the site, date, structure and compatible vessel configuration through separate research before modelling. No claim is made here that U 570 visited a particular pen.
+
+Plan these as optional future settings. Their schedule, environment selection and any docking work are outside Phase 3.8.
 
 ### Free exploration · Phases 4 and 5
 

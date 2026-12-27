@@ -1,7 +1,7 @@
 import * as T from 'three'
 import { boat } from '../config/dimensions.ts'
 export const paint = {
-  tread: 0x525e62,
+  tread: 0x424c50,
   steel: 0x728086,
   bridge: 0x98a4a7,
   rail: 0x4c585d,
@@ -61,8 +61,18 @@ const decking = `
   float end=lineAt(abs(fract(along)-.5),.0016,fwidth(local.x)/3.6);
   float joint=max(seam,end);
   if(local.y<2.){
-    joint=end*.45;
-    diffuseColor.rgb*=vec3(.48,.55,.64);
+    // Dark preservative with longitudinal streaks, worn along each
+    // board. Keep the short wooden spacers distinct from plank faces.
+    float edge=abs(fract(across+.5)-.5);
+    float spacer=smoothstep(.36,.4,edge);
+    float wear=field(vec2(local.x*.76,plank*3.+.31));
+    float fibre=field(vec2(local.x*6.,grainU*3.7+coarse*1.6));
+    float detail=1.-smoothstep(.0009,.003,fwidth(local.z));
+    grain=mix(grain,.26*grain+.74*fibre,detail);
+    joint=max(end*.56, .37*lineAt(abs(edge-.375),.024,fwidth(across)));
+    diffuseColor.rgb*=mix(vec3(.245,.31,.39),vec3(.57,.64,.68),wear)
+       *mix(1.,.71,spacer*closeUp);
+
   }
   float tint=randomValue(vec2(plank,floor(along+.5)));
   diffuseColor.rgb *= mix(vec3(.76,.79,.83), vec3(1.1,1.04,.99),tint);
@@ -98,10 +108,12 @@ const plating = `
 const tread = `
   vec2 tile=local.xz/.058;
   tile.x+=.5*mod(floor(tile.y),2.);
-  float boss=lineAt(length(fract(tile)-.5),.127,length(fwidth(local.xz))/.058);
+  float radius=length(fract(tile)-.5);
+  float boss=lineAt(radius,.157,length(fwidth(local.xz))/.058);
   boss*=1.-smoothstep(.005,.03,length(fwidth(local.xz)));
-  relief+=.0017*boss;
-  diffuseColor.rgb*=1.+.12*boss;
+  relief+=.0024*boss;
+  roughnessFactor+=.17-.09*boss;
+  diffuseColor.rgb*=(.91+.23*boss)*(.79+.35*field(local.xz*4.));
 `
 // ONI II.B.2 distinguishes the riveted superstructure side sheets.
 // Follow the frame rhythm. Relief fades before the heads become subpixel.

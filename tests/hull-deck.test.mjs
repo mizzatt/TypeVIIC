@@ -63,7 +63,7 @@ test('closure identifiers, housed pairs and deck margins survive assembly', () =
   for (const { x, z } of bitts)
     for (const a of [-0.219, 0.219]) {
       const h = down(m, x + a, z).point.y - section(x + a)[3]
-      assert.ok(h > 0.045 && h < 0.062)
+      assert.ok(h > 0.015 && h < 0.025)
     }
 })
 test('bow banks and interrupted channels have distinct returns and open centres on the steel skin', () => {

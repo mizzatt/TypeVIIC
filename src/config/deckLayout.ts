@@ -34,7 +34,7 @@ function run(
     cover(id + '-' + (i + 1), kind, from + (i + 0.5) * pitch, z, pitch - 0.012, width)
 }
 // Read aft to forward from the horizontal view of the David Taylor sheet.
-cover('steering', 'machinery', -28.29, 0, 0.528, 0.35)
+cover('after-end', 'panel', -31.04, 0, 0.31, 0.29)
 cover('after-service', 'panel', -23.82, 0, 0.42, 0.48)
 run('after-store', 'storage', -22.58, -16.56, 0, 0.77, 6)
 cover('after-loading', 'loading', -14.47, 0, 2.44, 0.82)
@@ -51,8 +51,7 @@ cover('forward-buoy', 'marker', 11.06, -0.86, 0.87, 0.87)
 cover('forward-loading', 'loading', 12.72, 0.245, 2.91, 0.805)
 run('forward-store', 'storage', 14.8, 19.54, 0.266, 0.796, 4)
 run('boat-space', 'storage', 15.23, 19.09, -0.58, 0.572, 4)
-cover('windlass', 'machinery', 24.64, -0.39, 0.837, 0.312)
-cover('chain', 'panel', 28.03, -0.272, 0.486, 0.362)
+cover('fore-end', 'panel', 28.03, -0.272, 0.486, 0.362)
 for (const [index, [x, z, l, w]] of [
   [-30.1, -0.26, 0.29, 0.33],
   [-30.1, 0.31, 0.29, 0.3],
@@ -81,10 +80,20 @@ for (const [index, [x, z, l, w]] of [
 
 // One pair total at each end, then a pair on each side near each third.
 export const bitts = [
-  { id: 'stern', x: -29.04, z: 0 },
+  { id: 'stern', x: -28.58, z: 0 },
   { id: 'aft-port', x: -11.54, z: -0.913 },
   { id: 'aft-starboard', x: -11.54, z: 0.913 },
   { id: 'fore-port', x: 12.37, z: -0.922 },
   { id: 'fore-starboard', x: 12.37, z: 0.922 },
-  { id: 'bow', x: 30.54, z: 0 },
+  { id: 'bow', x: 24.64, z: -0.39 },
+]
+
+// Candidate exterior stations only. The crosswise drive in the elevation
+// is below the planking. See the Phase 3.8 review before adding equipment.
+export const capstanSeat = { x: 21.79, z: -0.364 }
+export const leads = [
+  { x: -31.52, z: 0, yaw: 0 },
+  { x: 31.54, z: 0, yaw: 0 },
+  { x: 29.16, z: -0.274, yaw: 0.32 },
+  { x: 29.16, z: 0.274, yaw: -0.32 },
 ]

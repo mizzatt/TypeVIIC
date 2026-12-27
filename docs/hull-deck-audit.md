@@ -1,6 +1,8 @@
 # Phase 3.7 · Hull and deck of U 570
 
-**Target** · August 1941, German service. The comparison starts at merged Phase 3.6 (`c03a1f5`). The drawings and inspection reports supports a fuller forefoot, a local widening of the gun deck, a wider keel, asymmetric flooding openings, two distinct buoy stations and six pairs of housed bitts. The reconstruction remains provisional, especially below water and at small closures. The tower, animation, visitor controls and interior scope are unchanged.
+**Phase 3.8 correction** · Read the [underway review](underway.md) before using the fitting positions below. The crosswise wheel belongs under the foredeck. The former windlass panel is the likely port bollard bed. The sea scene now has a low capstan seat, revised end pairs, covered fittings, narrower after timber run, lower forward eye and tripods farther forward. See the [54 current lids](phase-38/covers.csv), [six pairs](phase-38/bitts.csv) and [matched views](underway.md#matched-inspection-views). The 55-item register and images below document the previous build. Phase 3.8 adds interpolated bow rows while keeping all original control points.
+
+**Target** · August 1941, German service. The comparison starts at merged Phase 3.6 (`c03a1f5`). The drawings and inspection reports support a fuller forefoot, a local widening of the gun deck, a wider keel, asymmetric flooding openings, two distinct buoy stations and six pairs of housed bitts. The reconstruction remains provisional, especially below water and at small closures. The tower, animation, visitor controls and interior scope are unchanged.
 
 [Open the comparison viewer](phase-37/review.html) from a checkout or download the source archive and open the HTML alongside its images. Drag the divider on any of the 23 cameras. The first three include switchable guides. GitHub readers can use the [image pairs](#matched-camera-register) below.
 

@@ -1,0 +1,339 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Type VIIC · U 570 underway</title>
+<style>
+*{box-sizing:border-box}
+body{background:#10232b;color:#f6f2e7;margin:auto;max-width:1360px;padding:3vw 4vw;font:16px/1.45 system-ui}
+header,section,.row{display:flex;gap:15px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header,small,strong{font:600 12px/1.45 system-ui;letter-spacing:.125em;text-transform:uppercase;color:#aac7cc}
+header{border-bottom:1px solid #47626a;padding-bottom:14px}
+h1{font:normal clamp(32px,4.5vw,58px)/1.08 Georgia;margin:24px 0 8px}
+h2{font:normal 26px Georgia;margin:0}
+p{color:#cedadd;margin:6px 0}
+a,strong{color:#efc17a;text-underline-offset:4px}
+select{display:none;max-width:100%;margin:16px 0;padding:10px;border-radius:5px;color:#f6f2e7;background:#193642;border:1px solid #aac7cc;font:inherit}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:18px 0 26px}
+button{font:14px system-ui;cursor:pointer;color:#dce9e8;background:#193642;border:1px solid #40606b;padding:6px 9px;border-radius:5px}
+button:hover{border-color:#efc17a}button[aria-pressed=true]{background:#efc17a;color:#10232b}
+#stage{position:relative;overflow:hidden;margin:16px auto 4px;max-width:100%;background:#bdced1}
+#stage img,#stage input{position:absolute;inset:0;width:100%;height:100%}
+#stage input{opacity:0;cursor:ew-resize;margin:0}
+#stage span{position:absolute;top:8px;font:12px system-ui;letter-spacing:.08em;background:#11252cdd;border-radius:4px;padding:4px 9px}
+#bar{position:absolute;top:0;bottom:0;width:2px;box-shadow:0 0 3px #0007;background:white}
+#range{width:100%;margin:10px 0}
+input{accent-color:#efc17a}
+article{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:14px 0 22px}
+@media(max-width:650px){nav{display:none}select{display:block;width:100%}article{grid-template-columns:1fr;gap:8px}button{font-size:12px}#stage span{font-size:10px;top:3px}}
+</style>
+<header><span>Type VIIC &nbsp; / &nbsp; U 570</span><span>August 1941 &nbsp; • &nbsp; Phase 3.8</span></header>
+<h1>U 570 underway</h1>
+<p>Choose a view and drag the divider to compare the two models. The left side shows Phase 3.7. The right side shows the sea fit reconstructed for August 1941. References open online.</p>
+<nav aria-label="Inspection views"></nav>
+<select id="camera" aria-label="Inspection view"></select>
+<section><h2></h2><a id="ref" target="_blank" rel="noopener"></a></section>
+<div id="stage"><img id="right" alt="Phase 3.8"><img id="left" alt="Phase 3.7"><div id="bar"></div>
+<span style="left:9px">3.7</span><span style="right:9px">3.8</span><input id="drag" type="range" aria-label="Move divider" tabindex="-1"></div>
+<input id="range" type="range" aria-label="Previous model share">
+<article aria-live="polite"><div><strong>Phase 3.7</strong><p id="old"></p></div><div><strong>Phase 3.8</strong><p id="updated"></p></div></article>
+<small>Project dimensions &nbsp; / &nbsp; 67.10 m length &nbsp; · &nbsp; 6.20 m beam &nbsp; · &nbsp; 4.74 m draught</small>
+<script>
+const views=[
+ [
+  "starboard",
+  "Starboard",
+  "David Taylor plan",
+  "https://www.uboatarchive.net/U-570/U-570GeneralPlanDavidTaylorHR.htm",
+  "High forward gear breaks the line above the rising vents.",
+  "Follow the clear sheer and the single seated anchor. No change to the 67.10 m endpoints."
+ ],
+ [
+  "port",
+  "Port",
+  "German general arrangement",
+  "https://www.uboatarchive.net/U-570/U-570GeneralPlanEnclosureA.htm",
+  "A separate tall post rises over the stem.",
+  "The lead falls to a low eye. The forefoot retains the earlier design points."
+ ],
+ [
+  "overhead",
+  "Deck plan",
+  "David Taylor plan",
+  "https://www.uboatarchive.net/U-570/U-570GeneralPlanDavidTaylorHR.htm",
+  "The bow pair occupied the central steel tip.",
+  "Find the new offset pair aft of the timber joint and the narrower after timber run."
+ ],
+ [
+  "bow",
+  "Bow",
+  "German general arrangement",
+  "https://www.uboatarchive.net/U-570/U-570GeneralPlanEnclosureA.htm",
+  "A high wire attachment sits on the centreline.",
+  "The post is lower. The hull shoulders and forward planes remain in place."
+ ],
+ [
+  "stern",
+  "Stern",
+  "Inspection photo 3",
+  "https://www.uboatarchive.net/U-570/U-570Photo3.htm",
+  "The tripods stand close to the deck edges near the tip.",
+  "Their feet now land near the narrower run of timber. The two screws are unchanged."
+ ],
+ [
+  "foredeck",
+  "Forward deck",
+  "Inspection photo 2",
+  "https://www.uboatarchive.net/U-570/U-570Photo2.htm",
+  "A winch projects beyond the loading area.",
+  "The lids stay closed. Compare the port buoy and long slots with the inspection view."
+ ],
+ [
+  "aftdeck",
+  "Aft deck",
+  "Inspection photo 3",
+  "https://www.uboatarchive.net/U-570/U-570Photo3.htm",
+  "The engine cover and small plates catch the light.",
+  "Darkened plates and lower catches blend with the timber. The support apexes are closer."
+ ],
+ [
+  "storage",
+  "Storage",
+  "Inspection photo 1",
+  "https://www.uboatarchive.net/U-570/U-570Photo1.htm",
+  "Bright strips frame each raised lid.",
+  "Board lanes continue across the lids, interrupted by straps and recessed pulls."
+ ],
+ [
+  "grip",
+  "Bow at deck height",
+  "The Wolf Pack I",
+  "https://www.uboatarchive.net/Modeling/the_wolf_pack_compr.pdf",
+  "Two bright heads sit between the U-shaped leads.",
+  "Small closed throats and a much lower wire cross the steel end. Exact lead bearings remain open."
+ ],
+ [
+  "anchor",
+  "Anchor",
+  "VIIC manual pp. 70–71",
+  "https://www.uboatarchive.net/Manual/Manual.htm",
+  "A high dark gap between the casing and a proud oval surrounds the shank.",
+  "The dished cheek follows the cutout. The shorter visible shank ends in a stockless head."
+ ],
+ [
+  "mooring",
+  "Aft moorings",
+  "British report",
+  "https://www.uboatarchive.net/U-570/U-570BritishReport.htm",
+  "High tabs and flat round heads flank a bright plate.",
+  "Housed teardrop tops follow the local deck slope. The report confirms the disappearing design."
+ ],
+ [
+  "transom",
+  "After end",
+  "Inspection photo 3",
+  "https://www.uboatarchive.net/U-570/U-570Photo3.htm",
+  "Aerial supports crowd the stern plates.",
+  "A low centre pair remains. The supports have moved forward towards the end of the timber."
+ ],
+ [
+  "stem",
+  "Port stem",
+  "German general arrangement",
+  "https://www.uboatarchive.net/U-570/U-570GeneralPlanEnclosureA.htm",
+  "Straight runs show at the foot and lip.",
+  "More intermediate sections round the profile. A break still separates the casing from the lower shell."
+ ],
+ [
+  "starVents",
+  "Vent banks",
+  "David Taylor plan",
+  "https://www.uboatarchive.net/U-570/U-570GeneralPlanDavidTaylorHR.htm",
+  "The drum and capstan rise above the forward row.",
+  "The deck line is clear while the rising slots and plane remain in position."
+ ],
+ [
+  "elevated",
+  "Elevated bow",
+  "Capture sequence",
+  "https://www.uboatarchive.net/U-570/U-570CapturePhotos.htm",
+  "Prominent harbour gear dominates the approach to the stem.",
+  "The paired heads are to port and the lead lies low. Foam in the capture sequence hides small fittings."
+ ],
+ [
+  "windlass",
+  "Windlass",
+  "Manual drawing 3",
+  "https://www.uboatarchive.net/Manual/ManualVIICDrawing3.htm",
+  "An exposed transverse drum interrupts the slotted foredeck.",
+  "The wheel is below the deck line in the drawing. The planks now continue over it."
+ ],
+ [
+  "capstan",
+  "Capstan",
+  "VIIC manual pp. 70–71",
+  "https://www.uboatarchive.net/Manual/Manual.htm",
+  "A full head and prongs stand up at the port station.",
+  "A circular seat represents the housed fitting. The manual describes a removable hand head."
+ ],
+ [
+  "joint",
+  "Forward joint",
+  "The Wolf Pack II",
+  "https://www.uboatarchive.net/Modeling/the_wolf_pack_2.pdf#page=133",
+  "The drum conceals the board ends.",
+  "The slots terminate at an edged joint with dark, stippled steel beyond."
+ ],
+ [
+  "housed",
+  "Forward moorings",
+  "British report",
+  "https://www.uboatarchive.net/U-570/U-570BritishReport.htm",
+  "Projecting tabs flank mismatched lid slats.",
+  "Teardrop heads sit low against their beds and the board lanes align."
+ ],
+ [
+  "forward",
+  "Forward quarter",
+  "David Taylor plan",
+  "https://www.uboatarchive.net/U-570/U-570GeneralPlanDavidTaylorHR.htm",
+  "The capstan and drum stand above conspicuous panels.",
+  "The lower hardware sits within the original outline. The short plate breaks remain estimates."
+ ],
+ [
+  "after",
+  "Aft quarter",
+  "David Taylor plan",
+  "https://www.uboatarchive.net/U-570/U-570GeneralPlanDavidTaylorHR.htm",
+  "Tripods reach almost to the stern lead.",
+  "Compare the new gap behind the support feet with the upper elevation."
+ ],
+ [
+  "raking",
+  "Along the casing",
+  "The Wolf Pack I",
+  "https://www.uboatarchive.net/Modeling/the_wolf_pack_compr.pdf",
+  "A separate rim stands off from the side sheet.",
+  "A shallow pressed return follows the bow. The anchor still projects visibly."
+ ],
+ [
+  "sternlead",
+  "Stern lead",
+  "The Wolf Pack I",
+  "https://www.uboatarchive.net/Modeling/the_wolf_pack_compr.pdf",
+  "A tubular loop and tripod feet sit close together.",
+  "An oval throat and low plate meet the sloping end deck, clear of the rigging."
+ ],
+ [
+  "aerial",
+  "Aft supports",
+  "Inspection photo 3",
+  "https://www.uboatarchive.net/U-570/U-570Photo3.htm",
+  "Wires extend past this deck station.",
+  "The three legs meet over the inner pair at each side. No loading stays are shown."
+ ],
+ [
+  "cleat",
+  "Cleat",
+  "US inspection",
+  "https://www.uboatarchive.net/U-570/U-570ONIReport.htm",
+  "The T fitting stands beneath the gun rail.",
+  "A slightly lower welded form remains inboard of the rail. Its exact section is uncertain."
+ ],
+ [
+  "aftJoint",
+  "After joint",
+  "David Taylor plan",
+  "https://www.uboatarchive.net/U-570/U-570GeneralPlanDavidTaylorHR.htm",
+  "Timber ends across the whole width at once.",
+  "A narrower centre run reaches farther aft, between shoulders of steel."
+ ],
+ [
+  "cheek",
+  "Below the anchor",
+  "British report",
+  "https://www.uboatarchive.net/U-570/U-570BritishReport.htm",
+  "The dark aperture extends beyond the applied oval.",
+  "The dished edge closes around the shank. The flukes sit closer to the shell."
+ ],
+ [
+  "lead",
+  "Bow attachment",
+  "The Wolf Pack I",
+  "https://www.uboatarchive.net/Modeling/the_wolf_pack_compr.pdf",
+  "A tall taper rises above the lead.",
+  "A short eye takes the line without the cutter assembly. Its height is inferred."
+ ],
+ [
+  "sheer",
+  "Port deck edge",
+  "German general arrangement",
+  "https://www.uboatarchive.net/U-570/U-570GeneralPlanEnclosureA.htm",
+  "Flat shading separates adjacent casing panels.",
+  "The normals turn gradually along the bow. Weld lines and the lower knuckle remain."
+ ],
+ [
+  "surface",
+  "Surface running",
+  "Capture sequence",
+  "https://www.uboatarchive.net/U-570/U-570CapturePhotos.htm",
+  "The high bow post stands just above the spray.",
+  "The line is lower in the same sea. The capture photographs show much heavier water."
+ ],
+ [
+  "seaBow",
+  "Looking forward",
+  "Inspection photo 2",
+  "https://www.uboatarchive.net/U-570/U-570Photo2.htm",
+  "The exposed gear rises in the distance beyond the lids.",
+  "The port seat lies low beyond the stowage run. The inspection party and temporary gear are excluded."
+ ],
+ [
+  "seaStern",
+  "Looking aft",
+  "Inspection photo 3",
+  "https://www.uboatarchive.net/U-570/U-570Photo3.htm",
+  "Pale service covers interrupt the slotted lanes.",
+  "The lower plates reflect less light. The paired wires converge on supports ahead of the stern."
+ ],
+ [
+  "submerged",
+  "Submerged",
+  "David Taylor plan",
+  "https://www.uboatarchive.net/U-570/U-570GeneralPlanDavidTaylorHR.htm",
+  "The fitted head and drum interrupt the deck silhouette.",
+  "Inspect the cleaner foredeck and unchanged stern gear. This is a rendering check."
+ ]
+]
+const embedded={}
+const file=n=>embedded[n]||n
+const by=id=>document.getElementById(id)
+const nav=document.querySelector('nav')
+function move(v){
+ by('bar').style.left=v+'%'
+ by('left').style.clipPath='inset(0 '+(100-v)+'% 0 0)'
+ by('range').value=by('drag').value=v
+}
+for(const k of ['range','drag'])by(k).oninput=e=>move(e.target.value)
+views.forEach(([k,name,ref,url,old,updated],i)=>{
+ const b=document.createElement('button')
+ by('camera').add(new Option(name,i))
+ b.textContent=name
+ nav.append(b)
+ b.onclick=()=>{
+  by('camera').value=i
+  for(const el of nav.children)el.setAttribute('aria-pressed',el===b)
+  document.querySelector('h2').textContent=String(i+1).padStart(2,'0')+' / '+name
+  by('ref').textContent=ref+' (online)'
+  by('ref').href=url
+  by('stage').style.aspectRatio=i<3?'1920/456':i<5?'1104/936':'16/9'
+  by('stage').style.width=i==3||i==4?'min(79vh,100%)':'100%'
+  by('left').src=file('before-'+k+'.jpg')
+  by('right').src=file('after-'+k+'.jpg')
+  by('old').textContent=old
+  by('updated').textContent=updated
+  move(50)
+ }
+})
+by('camera').onchange=e=>nav.children[e.target.value].click()
+nav.children[15].click()
+</script></html>
