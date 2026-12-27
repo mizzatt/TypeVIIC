@@ -23,7 +23,7 @@ export function tankProfile(st: number[], s: number): Point[] {
   const crown = cy + height * (deck - 0.91 + 0.17 * full - cy)
   const belt = cy + height * (1.09 - 0.12 * full)
   const foot = cy - height * 0.075 * full
-  const a = landing(body, crown), b = landing(body, foot)
+  const a = landing(body, crown - 0.025 * full), b = landing(body, foot)
   const beam = Math.max(a, b, w - 0.017 * (1 - height) ** 4)
   const upper = new T.CubicBezierCurve(
     new T.Vector2(a, crown - 0.025 * full),

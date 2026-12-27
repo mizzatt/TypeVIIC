@@ -21,7 +21,7 @@ export function profile(st: number[], side: number): Point[] {
     const t = angle + ((Math.PI - angle) * i) / 40
     const v = Math.cos(t)
     // Only flatten the counter and stem beyond the pressure envelope.
-    row.push([x, cy + (v < 0 ? ry : outside ? Math.min(r, height) : r) * v, side * r * Math.sin(t)])
+    row.push([x, cy + (v < 0 ? ry : outside ? Math.min(r, height) : r) * v, i === 40 ? 0 : side * r * Math.sin(t)])
   }
   return row
 }
