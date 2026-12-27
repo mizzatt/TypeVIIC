@@ -31,13 +31,94 @@ jobs:
           pip install playwright pillow
           python -m playwright install chromium
           python scripts/review310.py
+      - name: Check image pairs and exercise the portable production UI
+        run: |
+          cp review310/* docs/phase-310/
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          from playwright.sync_api import sync_playwright
+          from PIL import Image, ImageDraw
+          folder=Path('docs/phase-310')
+          keys=json.loads((folder/'views.json').read_text())
+          # Contact sheets are QA artefacts only.
+          for side in ['before','after']:
+              for group in range(3):
+                  panel=Image.new('RGB',(1320,1375),'#15252e')
+                  for i,k in enumerate(list(keys)[group*15:group*15+15]):
+                      img=Image.open(folder/(side+'-'+k+'.jpg'))
+                      img.thumbnail((438,245))
+                      x,y=i%3*440,i//3*275
+                      panel.paste(img,(x,y))
+                      ImageDraw.Draw(panel).text((x+5,y+249),k)
+                  panel.save(folder/(side+'-sheet'+str(group)+'.jpg'),quality=87)
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(args=['--enable-unsafe-swiftshader','--use-angle=swiftshader'])
+              page=browser.new_page(viewport={'width':1000,'height':770},offline=True)
+              errors=[]
+              page.on('console',lambda m:errors.append(m.text[:400]) if m.type=='error' else None)
+              page.on('pageerror',lambda e:errors.append(str(e)))
+              page.goto((folder/'review.html').resolve().as_uri())
+              print('Review images',page.evaluate("""async()=>{
+                  for(let i=0;i<views.length;i++){
+                      show(i)
+                      await el('left').decode()
+                      await el('right').decode()
+                      if(i<4) await el('overlay').decode()
+                      if(el('left').naturalWidth!==el('right').naturalWidth||el('left').naturalHeight!==el('right').naturalHeight)throw Error('size')
+                  }
+                  await document.querySelector('details img').decode()
+                  show(34);move(34)
+                  return views.length*2
+              }"""),flush=True)
+              page.set_default_timeout(180000)
+              page.set_viewport_size({'width':640,'height':400})
+              page.goto(Path('dist/TypeVIIC.html').resolve().as_uri())
+              def click(s):
+                  page.locator(s).click()
+              click('[aria-label="Controls"]')
+              page.keyboard.press('Escape')
+              click('#settings')
+              for q in ['High','Medium','Low']:
+                  click('#quality button:text("'+q+'")')
+                  print(q,page.evaluate('()=>[view.width,view.height]'),flush=True)
+              page.keyboard.press('Escape')
+              page.mouse.move(270,180)
+              page.mouse.down()
+              page.mouse.move(200,125,steps=4)
+              page.mouse.up()
+              page.mouse.wheel(0,-160)
+              click('#reset')
+              click('#fullscreen')
+              page.wait_for_function('!!document.fullscreenElement')
+              page.keyboard.press('f')
+              page.wait_for_function('!document.fullscreenElement')
+              page.set_viewport_size({'width':386,'height':260})
+              def wait(mode,value):
+                  page.wait_for_function("m=>document.querySelector('#state').textContent===m",arg=mode,polling=250)
+                  assert page.locator('#depth').inner_text()==value
+                  print('UI',mode,value,flush=True)
+              for i,(mode,value) in enumerate([('Periscope','9.3 m'),('Submerged','35.0 m'),('Deep','105.0 m'),('Periscope','6.6 m'),('Surface','0.0 m'),('Periscope','6.6 m'),('Surface','0.0 m')]):
+                  click('#'+mode.lower())
+                  assert page.locator('.modes button:disabled').count()==4
+                  wait(mode,value)
+                  if not i:
+                      click('#instrument')
+                      click('#search')
+                      wait('Periscope','6.6 m')
+              assert not errors,errors
+              print('No browser errors',flush=True)
+              browser.close()
+          
+          PY
+          cp docs/phase-310/* review310/
       - uses: actions/upload-artifact@v6
         with:
           name: Phase310
           path: |
             dist/TypeVIIC.html
             review310/
-          retention-days: 10
+          retention-days: 30
 
   save-views:
     if: github.ref == 'refs/heads/codex/phase-3-10'
