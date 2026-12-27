@@ -16,6 +16,9 @@ Positive simulation depth moves the model toward negative world Y. Heave, roll a
 | config/settings.ts | Environmental parameters, speed, timing and depth targets, camera defaults and rendering presets |
 | rendering/Renderer.ts | WebGL 2 canvas, antialiasing, pixel density cap, shadows and draw call |
 | submarine/model.ts | Assemble one exterior from hull, saddles, casing, stern, tower, scopes and deck builders |
+| submarine/bridgeInstruments.ts | Stationary stands, covers, repeater and binocular pedestal |
+| submarine/periscopes.ts | Independent upper tubes, window meshes and absolute lift setters |
+| environment/swell.ts | Open-water wave coefficients for shader displacement and analytic sampling |
 | submarine/access.ts | Exterior steps, handholds, rail, shared upper floor with aperture and separate hatch cover builder |
 | submarine/loft.ts | Join matching section rows into indexed strips |
 | interior/layout.ts | Pressure section function and longitudinal planning zones, independent of rendering |
@@ -50,6 +53,14 @@ Water and sky use custom display-colour shaders. The waterline builder packs wid
 A generated texture supplies waves and clouds. Analytical sky reflections and a short transparency blend at the camera crossing keep the surface inexpensive. There is no offscreen reflection or refraction pass. Quality changes replace the grid, change the wave layers and reset the directional shadow map. Pixel density is capped at 0.75, 1 and 1.6 respectively. Shadows are off, 1024² or 2048². Settings last for the current page session.
 
 Teardown cancels animation, removes listeners and disposes controls, meshes, materials, the noise and waterline textures, particle pools, shadows and renderer. Vite invokes teardown on hot replacement.
+
+## Phase 3.9 · Independent optical tubes
+
+[Historical reconstruction and tests](docs/periscopes.md). The keyed instrument records in dimensions.ts carry the station, axis, upper and lower cap, bearing and glass offsets. Each tube is built in cap-local space and batched by finish independently. World applies the absolute lift once per update, sharing the root pose with both rotors. The windowMesh centre is the future exterior reference. Keep the internal observer independent of this motion, particularly at the aft fixed eyepiece.
+
+Use DiveController.depthFor for live destinations. The static Periscope entry in settings is the initial aft value. A settled selection outside Periscope does not affect motion. Within it, preserve the old scope as the starting state. An exchange counts as busy even though both mode names are Periscope. Use two successive half-duration smoothsteps and the existing depth and speed integrals. The shallower viewing depth is a fixed threshold for heave suppression, camera blending and lighting so changing selection cannot jump the scene.
+
+For the optical centre (x,h,0) on the vessel, set q = h cos(roll). The ZXY pose gives world Y = sim.y + x sin(pitch) + q cos(pitch). Sample swell at X = distance + x cos(pitch) − q sin(pitch) and Z = h sin(roll). Use unwrapped distance for phase. Gate the small wake by window clearance and immersion of the bridge, and project the centreline shaft crossing separately. The tower wake retains its own station. Both water and geometry tests use the selected tube. The independent viewer cameras are outside the runtime bundle.
 
 ## Phase 3.8 · Underway exterior
 

@@ -1,4 +1,4 @@
-import { boat } from './dimensions.ts'
+import { instruments, type Scope } from './dimensions.ts'
 
 export const ocean = {
   radius: 2600,
@@ -12,9 +12,14 @@ export const ocean = {
   waterFog: 0.0093,
 }
 // Cinematic displacement from the calm surface datum, in metres.
-export const attackScope = boat.scopes.reduce((a, b) => (a.top > b.top ? a : b))
+export const attackScope = instruments.attack
+// Artistic clearance of the window centre over mean sea. Keep above
+// the full swell envelope plus half the height of the larger pane.
+export const viewingClearance = 0.65
+export const viewingDepth = (scope: Scope) => scope.top - scope.windowDrop - viewingClearance
+export const immersionDepth = Math.min(...Object.values(instruments).map(viewingDepth))
 export const dive = {
-  depths: { Surface: 0, Periscope: attackScope.top - 0.95, Submerged: 35, Deep: 105 },
+  depths: { Surface: 0, Periscope: viewingDepth(attackScope), Submerged: 35, Deep: 105 },
   speeds: { Surface: 7.4, Periscope: 4.2, Submerged: 3.6, Deep: 2.8 },
   minimumSeconds: 4,
   secondsPerRootMetre: 2.35,

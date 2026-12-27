@@ -11,8 +11,10 @@ export const paint = {
   plank: 0x665f53,
   black: 0x24292c,
   screw: 0xada28a,
+  bronze: 0x997e52,
   porcelain: 0x634233,
   machined: 0x889599,
+  glass: 0x163439,
   silver: 0xbcc5c4,
   casing: 0x7b878a,
   hull: 0x7a878a,
@@ -140,9 +142,17 @@ const reflections = `
     *(.17+metalnessFactor+.72*fresnel)*(1.-.78*roughnessFactor);
 `
 
+// A stronger sky/sea boundary in the dark, polished optical panes.
+// Use scene irradiance so the glint dims and shifts colour with depth.
+const windowReflection = `
+  float reflectedSky=smoothstep(-.07,.09,ray.y);
+  outgoingLight+=reflectedLight.indirectDiffuse*(vec3(.04,.16,.21)+vec3(2.9,2.6,2.4)*reflectedSky)
+      *(.7+fresnel);
+`
+
 export function exteriorMaterial(color: number) {
   const timber = color === paint.deck || color === paint.plank
-  const bare = [paint.screw, paint.machined, paint.silver].includes(color)
+  const bare = [paint.screw, paint.bronze, paint.machined, paint.silver].includes(color)
   const ceramic = color === paint.porcelain
   const dark = [paint.black, paint.hole].includes(color)
   const material = new T.MeshStandardMaterial({
@@ -151,6 +161,10 @@ export function exteriorMaterial(color: number) {
     metalness: bare ? 0.48 : timber || ceramic || dark ? 0 : 0.13,
     roughness: bare ? 0.37 : ceramic ? 0.29 : timber ? 0.77 : dark ? 0.86 : 0.59,
   })
+  if (color === paint.glass) {
+    material.roughness = 0.095
+    material.metalness = 0.38
+  }
   const surface =
     color === paint.deck
       ? decking
@@ -163,7 +177,8 @@ export function exteriorMaterial(color: number) {
             : [paint.bridge, paint.steel].includes(color)
               ? plating
               : ''
-  material.customProgramCacheKey = () => surface
+  const finish = reflections + (color === paint.glass ? windowReflection : '')
+  material.customProgramCacheKey = () => surface + finish
   material.onBeforeCompile = (shader) => {
     shader.vertexShader =
       'varying vec3 local;\n' +
@@ -182,7 +197,7 @@ export function exteriorMaterial(color: number) {
           '#include <normal_fragment_maps>',
           '#include <normal_fragment_maps>\n' + (surface ? reliefNormal : ''),
         )
-        .replace('#include <opaque_fragment>', reflections + '\n#include <opaque_fragment>')
+        .replace('#include <opaque_fragment>', finish + '\n#include <opaque_fragment>')
   }
   return material
 }

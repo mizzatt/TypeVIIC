@@ -1,6 +1,6 @@
 # Development roadmap
 
-Phases 1 through 3.8 are implemented. The remaining milestones are confirmed future scope. Apply the [historical and visual standards](PROJECT_SPEC.md#standards-for-every-phase) throughout all eight phases. Capture baseline views before each significant modelling or rendering change and follow the [visual verification steps](AGENTS.md#every-significant-modelling-or-rendering-change).
+Phases 1 through 3.9 are implemented. The remaining milestones are confirmed future scope. Apply the [historical and visual standards](PROJECT_SPEC.md#standards-for-every-phase) throughout all eight phases. Capture baseline views before each significant modelling or rendering change and follow the [visual verification steps](AGENTS.md#every-significant-modelling-or-rendering-change).
 
 ## Phase 1 · Exterior and environment foundation — implemented
 
@@ -55,6 +55,13 @@ See [Phase 3 evidence and limitations](docs/phase-3.md). Check frame times on de
 - [x] Clear the planking above the windlass, house the capstan and bollards, revise the leads, covers, anchor seat, timber joints and aerial supports at both ends.
 - [x] Fair the forward shell between existing control points. Record 33 matched pairs and test the revised fit, hull and running scene.
 - [ ] Seek dated underway close-ups, a deck plating schedule and yard sections through the capstan, anchor and stopper. Check the inferred terminal heights, crew clearances and frame times on hardware.
+
+## Phase 3.9 · Historical periscopes and depth integration — implemented
+
+- [x] Separate the forward control-room lookout, aft fixed-eyepiece tube, stationary supports and UZO pedestal. Record [primary evidence, conflicts and unresolved stops](docs/periscopes.md).
+- [x] Stow both at Surface, Submerged and Deep. Allow independent selection, vertical movement and depth adjustment. Tie the surface effect to the raised instrument.
+- [x] Verify both windows, the swept clearances and reversible travel. [Compare 30 views](docs/phase-39/review.html) including a plan overlay and both water crossings.
+- [ ] Seek U 570 stop and guide dimensions, original optical drawings, better forward housing views and a dated ordinary sea fit. Check on a hardware GPU before tuning fine detail.
 
 ## Phase 4 · Interior structure, first-person movement, collision and cameras — next
 

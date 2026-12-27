@@ -1,3 +1,4 @@
+import { createPeriscopes } from './periscopes.ts'
 import { createPropeller } from './propellers.ts'
 import { hatchCover } from './access.ts'
 import { saddles } from './saddles.ts'
@@ -21,5 +22,7 @@ export function createSubmarine() {
   const model = parts.finish()
   const propellers = [-1, 1].map(createPropeller)
   for (const rotor of propellers) model.add(rotor.mesh)
-  return Object.assign(model, { propellers })
+  const periscopes = createPeriscopes()
+  for (const scope of Object.values(periscopes)) model.add(...scope.meshes)
+  return Object.assign(model, { propellers, periscopes })
 }

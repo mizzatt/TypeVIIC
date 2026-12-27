@@ -1,3 +1,4 @@
+import { waves } from './swell.ts'
 import * as T from 'three'
 import { ocean } from '../config/settings'
 import { boat } from '../config/dimensions'
@@ -28,8 +29,7 @@ vec4 contact(vec2 p){
 float band(float a,float width){return 1.-smoothstep(0.,width,abs(a));}
 vec3 waves(vec2 p){
   p.x+=travel;
-  return vec3(dot(p,vec2(.44,.61))+time*.94,
-   dot(p,vec2(-.79,1.08))+time*1.37,dot(p,vec2(1.6,1.95))-time*1.8);
+  return vec3(${waves.map(([x, z, t]) => `dot(p,vec2(${x},${z}))+time*(${t})`).join(',')});
 }
 float crest(vec2 p,vec4 hull){
   float back=halfHull-p.x;
@@ -57,7 +57,7 @@ export function createWater(uniforms: Record<string, T.IUniform>, count: number)
     void main(){
       world=position;
       vec2 p=position.xz;
-      world.y=swell*dot(sin(waves(p)),vec3(1.,.53,.26))+crest(p,contact(p));
+      world.y=swell*dot(sin(waves(p)),vec3(${waves.map((w) => w[3].toFixed(2)).join(',')}))+crest(p,contact(p));
       gl_Position=projectionMatrix*modelViewMatrix*vec4(world,1.);
     }`,
       fragmentShader:
@@ -100,6 +100,7 @@ export function createWater(uniforms: Record<string, T.IUniform>, count: number)
         float front=halfHull-p.x;
         float aft=-p.x-halfHull+4.;
         float behind=scope.x-p.x;
+        float behindTower=${boat.scopes[1].x}-p.x;
         float run=max(0.,aft);
         float bowWidth=max(0.,front)*.36;
         float bow=band(z-bowWidth+broken*(.35+bowWidth*.11),1.05+bowWidth*.13)
@@ -108,7 +109,7 @@ export function createWater(uniforms: Record<string, T.IUniform>, count: number)
         float prop=stern*band(z+broken*(1.+run*.046),3.4+run*.148);
         float ridge=stern*band(z-(1.4+run*.32)+broken*1.4,1.8+run*.065);
         float side=hull.g*band(edge+.12+broken*.61,1.06+1.4*hull.b);
-        float tower=past(behind).b*band(z+broken,2.3+max(behind,0.)*.089)*smoothstep(-2.,2.,behind)*exp(-max(behind,0.)*.071);
+        float tower=past(behindTower).b*band(z+broken,2.3+max(behindTower,0.)*.089)*smoothstep(-2.,2.,behindTower)*exp(-max(behindTower,0.)*.071);
         float wake=past(behind).a*smoothstep(-.32,.18,behind)*exp(-max(behind,0.)*.161);
         float feather=wake*band(z-.29*behind+broken*.12,.225+.055*max(behind,0.));
         float collar=scope.y*band(length(vec2(behind,p.y)),.37);

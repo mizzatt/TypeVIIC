@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { dive, ocean, presets, type Quality } from '../config/settings'
+import { dive, immersionDepth, ocean, presets, type Quality } from '../config/settings'
 import { createSky } from './sky'
 import { createWater, waterGrid } from './ocean'
 import { noiseTexture } from './noise'
@@ -80,8 +80,8 @@ export class Environment {
     const wet = 1 - smooth(cameraHeight, -1, 1)
     const dark =
       0.45 * smooth(depth, 0, dive.depths.Submerged) +
-      0.55 * smooth(depth, dive.depths.Periscope, dive.depths.Deep)
-    const immersion = smooth(depth, 0, dive.depths.Periscope)
+      0.55 * smooth(depth, immersionDepth, dive.depths.Deep)
+    const immersion = smooth(depth, 0, immersionDepth)
     this.water.position.x = this.sky.position.x = x
     this.line.update(sim, dt)
     this.spray.update(sim, this.line, dt, wet)

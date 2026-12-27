@@ -124,20 +124,28 @@ test('pitch moves wet contact aft on diving, forward on surfacing and old foam c
   water.dispose()
 })
 
-test('only the attack scope on the assembled model can clear the periscope waterline', () => {
-  const model = createSubmarine()
-  const amplitude = ocean.swell * (1 + 0.53 + 0.26)
-  const bounds = { head: -Infinity, other: -Infinity }
-  for (const { geometry } of model.children) {
-    const pos = geometry.attributes.position
-    for (let i = 0; i < pos.count; i++) {
-      const radius = Math.hypot(pos.getX(i) - attackScope.x, pos.getZ(i))
-      const part = radius < 0.15 ? 'head' : 'other'
-      bounds[part] = Math.max(bounds[part], pos.getY(i))
-    }
-  }
-  assert.ok(bounds.head > dive.depths.Periscope + amplitude)
-  assert.ok(bounds.other < dive.depths.Periscope - amplitude)
-  assert.ok(Math.abs(bounds.head - dive.depths.Periscope - 0.99) < 1e-5)
-  assert.ok(Math.abs(bounds.other - dive.depths.Periscope + 1.01) < 1e-5)
-})
+for (const scope of boat.scopes)
+  test(
+    'only the raised ' + scope.id + ' scope clears the animated waterline on the assembled model',
+    () => {
+      const sim = new DiveController()
+      sim.selectScope(scope.id)
+      sim.request('Periscope')
+      sim.update(sim.duration)
+      const model = createSubmarine()
+      const amplitude = ocean.swell * (1 + 0.53 + 0.26)
+      const active = model.periscopes[scope.id]
+      active.setExtension(sim.extension(scope.id))
+      model.updateMatrixWorld()
+      const pos = new Vector3()
+      for (const mesh of model.children) {
+        mesh.geometry.computeBoundingBox()
+        const bounds = mesh.geometry.boundingBox.clone().applyMatrix4(mesh.matrixWorld)
+        if (!active.meshes.includes(mesh)) assert.ok(bounds.max.y < sim.depth - amplitude)
+        else if (mesh === active.windowMesh) {
+          assert.ok(bounds.min.y > sim.depth + amplitude)
+          close(bounds.getCenter(pos).y, scope.top - scope.windowDrop)
+        }
+      }
+    },
+  )

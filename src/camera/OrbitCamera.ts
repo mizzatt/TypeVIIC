@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { camera as c, dive } from '../config/settings'
+import { camera as c, dive, immersionDepth } from '../config/settings'
 
 import { followOrbit } from './framing'
 import type { DiveController } from '../simulation/DiveController'
@@ -67,8 +67,8 @@ export class OrbitCamera implements CameraRig {
     // Only adjust the rendered orbit. Preserve the user's requested angles.
     const radius = pos.length()
     const polar = this.polar.setFromVector3(pos)
-    const immersion = T.MathUtils.smoothstep(depth, 0, dive.depths.Periscope)
-    const below = T.MathUtils.smoothstep(depth, dive.depths.Periscope, dive.depths.Submerged)
+    const immersion = T.MathUtils.smoothstep(depth, 0, immersionDepth)
+    const below = T.MathUtils.smoothstep(depth, immersionDepth, dive.depths.Submerged)
     const cap = Math.asin(Math.min(1, Math.max(0, depth - c.target[1] - 2) / radius))
     const elevation = Math.PI / 2 - polar.phi
     const bias = 0.083 * immersion * (1 - below) * Math.cos(elevation)

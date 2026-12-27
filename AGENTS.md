@@ -23,6 +23,8 @@ For every exterior and interior component, establish separately whether it exist
 
 Use [the August 1941 underway review](docs/underway.md) for the default sea scene. Keep variable fittings independently authored where practical. Check both ends and compare the [inspection cameras](docs/phase-38/views.json) and tests/underway.test.mjs when altering the deck, casing or aerials.
 
+Keep [the two scopes and UZO](docs/periscopes.md) distinct. Preserve the guide clearances, lowered underway poses, station identities and window-based viewing depths. Check both selections, their exchange, [matched cameras](docs/phase-39/views.json) and tests/periscopes.test.mjs when editing this area.
+
 ### Rendering and assets
 
 - Aim for the realism and immersion of dedicated submarine simulations. Avoid a cartoon, plastic or simplistic procedural appearance. Prefer procedural geometry where it holds up at inspection distance.

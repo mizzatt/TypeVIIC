@@ -1,0 +1,329 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Type VIIC · The two periscopes of U 570</title>
+<style>
+*{box-sizing:border-box}
+body{background:#10232b;color:#f6f2e7;margin:auto;max-width:1360px;padding:3vw 4vw;font:16px/1.45 system-ui}
+header,section,.row{display:flex;gap:15px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header,small,strong{font:600 12px/1.45 system-ui;letter-spacing:.125em;text-transform:uppercase;color:#aac7cc}
+header{border-bottom:1px solid #47626a;padding-bottom:14px}
+h1{font:normal clamp(32px,4.5vw,58px)/1.08 Georgia;margin:24px 0 8px}
+h2{font:normal 26px Georgia;margin:0}
+p{color:#cedadd;margin:6px 0}
+a,strong{color:#efc17a;text-underline-offset:4px}
+select{display:none;max-width:100%;margin:16px 0;padding:10px;border-radius:5px;color:#f6f2e7;background:#193642;border:1px solid #aac7cc;font:inherit}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:18px 0 26px}
+button{font:14px system-ui;cursor:pointer;color:#dce9e8;background:#193642;border:1px solid #40606b;padding:6px 9px;border-radius:5px}
+button:hover{border-color:#efc17a}button[aria-pressed=true]{background:#efc17a;color:#10232b}
+#stage{position:relative;overflow:hidden;margin:16px auto 4px;max-width:100%;background:#bdced1}
+#stage img,#stage input{position:absolute;inset:0;width:100%;height:100%}
+#stage input{opacity:0;cursor:ew-resize;margin:0}
+#stage span{position:absolute;top:8px;font:12px system-ui;letter-spacing:.08em;background:#11252cdd;border-radius:4px;padding:4px 9px}
+#bar{position:absolute;top:0;bottom:0;width:2px;box-shadow:0 0 3px #0007;background:white}
+#range{width:100%;margin:10px 0}
+input{accent-color:#efc17a}
+article{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:14px 0 22px}
+@media(max-width:650px){nav{display:none}select{display:block;width:100%}article{grid-template-columns:1fr;gap:8px}button{font-size:12px}#stage span{font-size:10px;top:3px}}
+</style>
+<header><span>Type VIIC &nbsp; / &nbsp; U 570</span><span>August 1941 &nbsp; • &nbsp; Phase 3.9</span></header>
+<h1>The two periscopes of U 570</h1>
+<p>Choose a view and drag the divider to compare the two models. The left side shows Phase 3.8. The right side shows Phase 3.9. References open online.</p>
+<nav aria-label="Inspection views"></nav>
+<select id="camera" aria-label="Inspection view"></select>
+<section><h2></h2><a id="ref" target="_blank" rel="noopener"></a></section>
+<p id="legend" hidden><label><input id="toggle" type="checkbox" checked> Overlay the Taylor drawing in orange and the manual heights in blue</label></p>
+<div id="stage"><img id="right" alt="Phase 3.9"><img id="left" alt="Phase 3.8"><svg id="trace" viewBox="0 0 1104 936" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">
+<g transform="translate(366.33 754.75) scale(71.6883 -71.6883)">
+<g stroke="#cd5921" stroke-width=".024" fill="#e1662620">
+<path d="M1.12 3.02 L1.35 4.52 1.385 4.59 1.395 8.29 1.45 8.34 1.475 9.48 1.435 9.53 1.435 9.74 1.555 9.74 1.555 9.53 1.52 9.48 1.565 8.34 1.61 8.29 1.625 4.6 1.69 4.52 1.98 3.02 Z"/>
+<path d="M3.68 3.02 L3.74 4.5 3.8 4.59 3.806 5.79 3.856 6.45 3.865 6.88 3.819 7.04 3.99 7.04 3.944 6.88 3.954 6.45 4.004 5.79 4.01 4.59 4.07 4.5 4.13 3.02 Z"/>
+</g>
+<path d="M.8 9.923H2.2 M3.15 7.259H4.55 M.45 4.657H4.93 M.45 1.26H4.93 " stroke="#0777ad" stroke-width=".035" fill="none"/>
+</g>
+<g font-family="system-ui" font-size="17" fill="#005888">
+<text x="313" y="48">14.663 m</text><text x="703" y="240">11.999 m</text><text x="718" y="408">9.397 m</text><text x="748" y="648" fill="#005888">6.000 m</text><text x="41" y="895" fill="#d1edff">Heights above keel · keel below frame</text>
+</g></svg><div id="bar"></div>
+<span style="left:9px">3.8</span><span style="right:9px">3.9</span><input id="drag" type="range" aria-label="Move divider" tabindex="-1"></div>
+<input id="range" type="range" aria-label="Previous model share">
+<article aria-live="polite"><div><strong>Phase 3.8</strong><p id="old"></p></div><div><strong>Phase 3.9</strong><p id="updated"></p></div></article>
+<small>Project dimensions &nbsp; / &nbsp; 67.10 m length &nbsp; · &nbsp; 6.20 m beam &nbsp; · &nbsp; 4.74 m draught</small>
+<script>
+const views=[
+ [
+  "port",
+  "Port profile",
+  "Capture sequence",
+  "https://www.uboatarchive.net/U-570/U-570CapturePhotos.htm",
+  "Two tall shafts dominate the underway silhouette.",
+  "Both tips sit at the screen. The offset direction-finding loop remains."
+ ],
+ [
+  "starboard",
+  "Starboard profile",
+  "German general arrangement",
+  "https://www.uboatarchive.net/U-570/U-570GeneralPlanEnclosureA.htm",
+  "The bridge looks permanently deployed.",
+  "The free surface above the bridge shows the change in profile. Hull length and trim are unchanged."
+ ],
+ [
+  "plan",
+  "Bridge plan",
+  "David Taylor plan",
+  "https://www.uboatarchive.net/U-570/U-570GeneralPlanDavidTaylorHR.htm",
+  "Similar large bases flank the hatch and slab sight.",
+  "Separate guides, repeater and pedestal leave the hatch accessible. Mast centres retain the established X positions."
+ ],
+ [
+  "stands",
+  "Lowered elevation",
+  "British report",
+  "https://www.uboatarchive.net/U-570/U-570BritishReport.htm",
+  "Tall secondary cones project above the screen.",
+  "Guides finish at or just below rim level. The loop is a separate fitting."
+ ],
+ [
+  "design",
+  "Height overlay",
+  "David Taylor plan",
+  "https://www.uboatarchive.net/U-570/U-570GeneralPlanDavidTaylorHR.htm",
+  "The aft cap falls short of the design height. The forward cap is too high.",
+  "Both extended for measurement only. The orange outlines follow the reduced drawing. The blue ticks use the manual heights."
+ ],
+ [
+  "forward",
+  "From forward",
+  "Inspection photo 4",
+  "https://www.uboatarchive.net/U-570/U-570Photo4.htm",
+  "The forward shaft passes through a generic grey cone.",
+  "A smaller bolted cover, top band and two short ties sit inside the bridge."
+ ],
+ [
+  "aft",
+  "From aft",
+  "Inspection photo 6",
+  "https://www.uboatarchive.net/U-570/U-570Photo6.htm",
+  "Two silver stems rise through matching supports.",
+  "The guard and the stub of the aft head remain exposed. The forward cap sits low."
+ ],
+ [
+  "lookout",
+  "Forward stowed",
+  "Inspection photo 4",
+  "https://www.uboatarchive.net/U-570/U-570Photo4.htm",
+  "The shaft and block sight obscure the forward end.",
+  "The dark divided cover has a flush head and a raised bearing edge. The forward stop is uncertain."
+ ],
+ [
+  "lowered",
+  "Aft stowed",
+  "Inspection photo 6",
+  "https://www.uboatarchive.net/U-570/U-570Photo6.htm",
+  "The shaft fills the left of the frame. No distinct stand is visible behind it.",
+  "The forward repeater sits below the little head between the guard ends. The near cover partly masks the left side."
+ ],
+ [
+  "search",
+  "Search raised",
+  "IWM A 9862",
+  "https://www.iwm.org.uk/collections/item/object/205143645",
+  "The after shaft stays raised behind the forward tube.",
+  "The broader forward instrument rises alone. Note the waist, flared top and long shoulder."
+ ],
+ [
+  "attack",
+  "Attack raised",
+  "US sketch 34a",
+  "https://www.uboatarchive.net/U-570/U-570ONIReportPgg34a.jpg",
+  "Both tubes project and the higher head is oversized.",
+  "The aft shaft tapers sharply into the wired section. The search cover stays down."
+ ],
+ [
+  "both",
+  "Both raised",
+  "David Taylor plan",
+  "https://www.uboatarchive.net/U-570/U-570GeneralPlanDavidTaylorHR.htm",
+  "Two similar poles have different lengths.",
+  "Comparison pose only. The aft head is substantially finer than the forward head."
+ ],
+ [
+  "glass-s",
+  "Search profile",
+  "IWM A 9862",
+  "https://www.iwm.org.uk/collections/item/object/205143645",
+  "A projecting block dominates a heavy black cylinder.",
+  "A dark, rounded head narrows below the window. The dimensions of the glass are inferred."
+ ],
+ [
+  "glass-a",
+  "Attack profile",
+  "US sketch 34a",
+  "https://www.uboatarchive.net/U-570/U-570ONIReportPgg34a.jpg",
+  "The cap is low and the upper stem is uniformly thick.",
+  "The neck is narrow above the D collar. Wires start well below the window."
+ ],
+ [
+  "socket-s",
+  "Forward bearing",
+  "VIIC manual pp. 71–73",
+  "https://www.uboatarchive.net/Manual/Manual.htm",
+  "The pole steps down from a tall upper cone.",
+  "A silver barrel runs inside the annular collar. The larger cover is fixed."
+ ],
+ [
+  "socket-a",
+  "Aft bearing",
+  "Inspection photo 6",
+  "https://www.uboatarchive.net/U-570/U-570Photo6.htm",
+  "The plain stand has no distinctive upper fittings.",
+  "The shaft passes through the bolted bearing inside the open guard. The repeater stays forward."
+ ],
+ [
+  "uzo",
+  "UZO",
+  "Inspection photo 5",
+  "https://www.uboatarchive.net/U-570/U-570Photo5.htm",
+  "A rectangular block tops the tube by the hatch.",
+  "A fluted seat and stacked rings stand aft of the search cover. Binoculars are off."
+ ],
+ [
+  "rising",
+  "Half lift · aft",
+  "US sketch 34a",
+  "https://www.uboatarchive.net/U-570/U-570ONIReportPgg34a.jpg",
+  "Both shafts are high and extend outside this crop.",
+  "The aft instrument is halfway up in its fixed guide. The other remains seated."
+ ],
+ [
+  "wire",
+  "Lower barrel",
+  "US inspection",
+  "https://www.uboatarchive.net/U-570/U-570ONIReport.htm",
+  "The old long cone narrows even here.",
+  "The straight portion stays cylindrical. The wires are higher up, visible in Attack profile."
+ ],
+ [
+  "detail-a",
+  "Aft window",
+  "US sketch 34a",
+  "https://www.uboatarchive.net/U-570/U-570ONIReportPgg34a.jpg",
+  "This close camera looks over the original low tip.",
+  "A small bedded pane sits on the measured head envelope. The frame relief is illustrative."
+ ],
+ [
+  "detail-s",
+  "Forward window",
+  "IWM A 9862",
+  "https://www.iwm.org.uk/collections/item/object/205143645",
+  "The older block fills much of the frame.",
+  "The wider pane has its own proportions and a dark seat. The aperture orientation is a display choice."
+ ],
+ [
+  "aft-stand",
+  "Aft stand",
+  "IWM A 9862",
+  "https://www.iwm.org.uk/collections/item/object/205143645",
+  "The broad cone lacks drains and guard detail.",
+  "Large lower openings, smaller upper holes, the shoulder, grab and curved guard follow the photograph qualitatively."
+ ],
+ [
+  "duo",
+  "Two partial lifts",
+  "IWM A 9862",
+  "https://www.iwm.org.uk/collections/item/object/205143645",
+  "The bulky support hides the second tube.",
+  "Comparison only. The twist and midpoint guide appear below the fine neck. The forward head has a smooth outline."
+ ],
+ [
+  "lowering",
+  "Half lift · forward",
+  "British report",
+  "https://www.uboatarchive.net/U-570/U-570BritishReport.htm",
+  "The old rods extend outside the frame.",
+  "A partly raised lookout passes the stationary loop. No movement of the UZO."
+ ],
+ [
+  "surface",
+  "Underway",
+  "Capture sequence",
+  "https://www.uboatarchive.net/U-570/U-570CapturePhotos.htm",
+  "Both instruments remain high in the running scene.",
+  "The low fit reads against the sky. Bow disturbance and tower remain in the same scene."
+ ],
+ [
+  "transition",
+  "During descent",
+  "VIIC manual pp. 71–73",
+  "https://www.uboatarchive.net/Manual/Manual.htm",
+  "Both shafts remain high as the bridge enters the sea.",
+  "The aft instrument is rising during the change in trim. The elapsed time matches, the target depth differs."
+ ],
+ [
+  "water-a",
+  "At sea · attack",
+  "US sketch 34a",
+  "https://www.uboatarchive.net/U-570/U-570ONIReportPgg34a.jpg",
+  "A prominent black block rises above a broad shaft.",
+  "Only the slim upper part breaks the surface. Foam localises at its crossing."
+ ],
+ [
+  "water-s",
+  "At sea · search",
+  "IWM A 9862",
+  "https://www.iwm.org.uk/collections/item/object/205143645",
+  "There was no selection. The old aft head appears at the left.",
+  "The broader forward head takes its own position at the surface. The aft tube is down."
+ ],
+ [
+  "submerged",
+  "Submerged",
+  "German general arrangement",
+  "https://www.uboatarchive.net/U-570/U-570GeneralPlanEnclosureA.htm",
+  "Both poles stay high under water.",
+  "Both stand down. The root follows the same 35 m destination."
+ ],
+ [
+  "deep",
+  "Deep",
+  "British report",
+  "https://www.uboatarchive.net/U-570/U-570BritishReport.htm",
+  "Long shafts remain in silhouette at depth.",
+  "The low bridge profile persists under attenuation. The loop is still visible."
+ ]
+]
+const embedded={}
+const file=n=>embedded[n]||n
+const by=id=>document.getElementById(id)
+const nav=document.querySelector('nav')
+function move(v){
+ by('bar').style.left=v+'%'
+ by('left').style.clipPath='inset(0 '+(100-v)+'% 0 0)'
+ by('range').value=by('drag').value=v
+}
+for(const k of ['range','drag'])by(k).oninput=e=>move(e.target.value)
+views.forEach(([k,name,ref,url,old,updated],i)=>{
+ const b=document.createElement('button')
+ by('camera').add(new Option(name,i))
+ b.textContent=name
+ nav.append(b)
+ b.onclick=()=>{
+  by('camera').value=i
+  for(const el of nav.children)el.setAttribute('aria-pressed',el===b)
+  document.querySelector('h2').textContent=String(i+1).padStart(2,'0')+' / '+name
+  by('ref').textContent=ref+' (online)'
+  by('ref').href=url
+  by('stage').style.aspectRatio=i<2?'1920/456':i<5?'1104/936':'16/9'
+  by('stage').style.width=i>=2&&i<=4?'min(79vh,100%)':'100%'
+  by('legend').hidden=i!==4
+  by('toggle').onchange=()=>by('trace').style.display=i===4&&by('toggle').checked?'block':'none'
+  by('toggle').onchange()
+  by('left').src=file('before-'+k+'.jpg')
+  by('right').src=file('after-'+k+'.jpg')
+  by('old').textContent=old
+  by('updated').textContent=updated
+  move(i===4?0:50)
+ }
+})
+by('camera').onchange=e=>nav.children[e.target.value].click()
+nav.children[11].click()
+</script></html>

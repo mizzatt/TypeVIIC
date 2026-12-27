@@ -1,9 +1,10 @@
 import * as T from 'three'
-import { boat, section } from '../config/dimensions.ts'
+import { boat, section, scopeTop } from '../config/dimensions.ts'
 import { profile } from '../submarine/hull.ts'
 import { tankProfile } from '../submarine/saddles.ts'
 import type { Point } from '../submarine/parts.ts'
-import { attackScope, dive } from '../config/settings.ts'
+import { swellAt } from './swell.ts'
+import { dive } from '../config/settings.ts'
 import type { DiveController } from '../simulation/DiveController.ts'
 
 const ramp = T.MathUtils.smoothstep
@@ -93,12 +94,23 @@ export class Waterline {
     }
     this.previousPitch = pitch
     this.previousY = y
-    const mastLevel = (-y - s * attackScope.x) / c
-    this.scope.set(
-      c * attackScope.x - s * mastLevel,
-      ramp(mastLevel, boat.bridge.top, boat.bridge.top + 1) *
-        (1 - ramp(mastLevel, attackScope.top - 0.12, attackScope.top + 0.18)),
-    )
+    // Transform the moving window through the same ZXY pose as World.
+    // Retain the last source X while residual foam drifts behind the boat.
+    this.scope.y = 0
+    for (const scope of boat.scopes) {
+      const lift = sim.extension(scope.id)
+      if (!lift) continue
+      const height = scopeTop(scope, lift) - scope.windowDrop
+      const x = scope.x + scope.glassX
+      const projected = height * Math.cos(sim.roll)
+      const water = swellAt(distance + c * x - s * projected, height * Math.sin(sim.roll), sim.time)
+      const clearance = y + s * x + c * projected - water
+      const crossing = (water - y - s * scope.x) / c
+      this.scope.set(
+        c * scope.x - s * crossing,
+        ramp(crossing, boat.bridge.top, boat.bridge.top + 0.85) * ramp(clearance, 0, 0.16),
+      )
+    }
     this.sources.set(bow * drive, stern * drive, bridge * drive, this.scope.y * drive)
     // One metre per texel. Old foam stays in the water when a source disappears.
     const steps = Math.min(
