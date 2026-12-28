@@ -1,5 +1,7 @@
 # Phase 5 · Inside U 570
 
+> Historical snapshot. The [Phase 5.1 registration](phase-51/registration.md) and [audit](phase-51/audit.md) supersede the original stations, floor profile, tower curves and receiver order.
+
 [22 paired views](phase-5/review.html) · [Fixed cameras](phase-5/views.json) · [Structural measurements](interior.md) · [Reference register](../HISTORICAL_REFERENCES.md#phase-5--interior-reconstruction)
 
 ![Looking up and aft in the diesel room](phase-5/after-board.jpg)

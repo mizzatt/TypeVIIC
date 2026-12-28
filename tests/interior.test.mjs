@@ -258,3 +258,86 @@ test('standing visitor stoops under the forward lamp guards and can still crouch
   w.pose.x = 12
   assert.ok(Math.abs(settle() - normal) < 0.001)
 })
+
+test('registered flats terminate at the divisions with no inherited ramps', async () => {
+  const { frames, towerRadii } = await import('../src/config/dimensions.ts')
+  assert.deepEqual(
+    openings.map((d) => d.frame),
+    [16.5, 29, 39, 50.5, 63],
+  )
+  assert.deepEqual(
+    openings.map((d) => d.x),
+    [-15.1, -7.75, -1.65, 5.4, 13.2],
+  )
+  const levels = [-2.29, -2.25, -1.96, -1.96, -1.89, -2.22]
+  openings.forEach((d, i) => {
+    for (const delta of [0.001, 0.4, 1.3]) {
+      assert.equal(floor(d.x - delta), levels[i])
+      assert.equal(floor(d.x + delta), levels[i + 1])
+    }
+    assert.ok(d.y - d.h / 2 > Math.max(levels[i], levels[i + 1]))
+  })
+  assert.equal(frames.pitch, 0.5969)
+  assert.ok(Math.abs(frames.depth - 0.19685) < 1e-9)
+  assert.equal(towerRadii.nose, 0.575)
+  assert.equal(towerRadii.side, 2.26)
+  for (const [x, d] of [
+    [-21.4, 3.36],
+    [-16.6, 4.02],
+    [-10.75, 4.38],
+    [-1.9, 4.7],
+    [8.4, 4.49],
+    [17.35, 3.76],
+  ])
+    assert.ok(Math.abs(pressureSection(x).radius * 2 - d) < 0.04)
+})
+
+test('each sealed bow rim clears the working flat, adjacent pair and visitor limit', async () => {
+  const { Compartment, c } = await import('../src/interior/Compartment.ts')
+  const { bowRoom } = await import('../src/interior/quarters.ts')
+  const m = new Compartment()
+  bowRoom(m)
+  const rims = []
+  m.batch().traverse((o) => {
+    if (!o.isMesh || o.material.color.getHex() !== c.enamel) return
+    const a = o.geometry.attributes.position
+    for (let i = 0; i < a.count; i++)
+      if (a.getX(i) > 21) rims.push([a.getX(i), a.getY(i), a.getZ(i)])
+  })
+  for (const z of [-0.49, 0.49])
+    for (const y of [-1.775, -0.855]) {
+      const group = rims.filter(
+        ([, h, u]) => Math.sign(u) === Math.sign(z) && Math.abs(h - y) < 0.459,
+      )
+      assert.ok(group.length > 64)
+      for (const [x, h, u] of group) {
+        assert.ok(x > 20.735 + 0.143)
+        assert.ok(h > floor(x) + 0.05 && Math.abs(u) > 0.11)
+        assert.ok(Math.hypot(h - y, u - z) < 0.371)
+      }
+    }
+})
+
+test('the motor flat ends at the steel lip on each side of the visitor', async () => {
+  const { Compartment, c } = await import('../src/interior/Compartment.ts')
+  const { shell } = await import('../src/interior/structure.ts')
+  const m = new Compartment()
+  shell(m)
+  const sides = new Set()
+  m.batch().traverse((o) => {
+    if (!o.isMesh || o.material.color.getHex() !== c.deck) return
+    const p = o.geometry.attributes.position
+    for (let i = 0; i < p.count; i++)
+      if (p.getX(i) > -19 && p.getX(i) < -16.1) {
+        const z = p.getZ(i)
+        assert.ok(Math.abs(z) < 0.412)
+        if (Math.abs(z) > 0.39) sides.add(Math.sign(z))
+      }
+  })
+  assert.equal(sides.size, 2)
+  const w = visit()
+  for (const s of [-1, 1]) {
+    assert.ok(!w.collision.clear({ level: 'hull', x: -17.18, z: s * 0.5 }, true))
+    assert.ok(w.collision.clear({ level: 'hull', x: -17.18, z: s * 0.2 }, false))
+  }
+})

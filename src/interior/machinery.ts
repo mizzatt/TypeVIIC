@@ -25,6 +25,17 @@ export function diesels(m: Compartment) {
     const side = s > 0 ? 0 : Math.PI
     m.axial(c.iron, [-11.23, y + 1.52, s * 1.13], 0.145, 5.33)
     m.axial(c.nickel, [-11.1, y + 1.18, s * 0.555], 0.033, 5.17)
+    for (const end of [-13.68, -8.524])
+      m.rod(c.casing, [end, y + 1.18, s * 0.556], [end, y + 1.18, s * 0.759], 0.041)
+    for (let i = 0; i < 12; i++) {
+      const a = (i * Math.PI) / 6
+      m.axial(
+        c.iron,
+        [-14.447, y + 1.41 + 0.268 * Math.sin(a), z + 0.268 * Math.cos(a)],
+        0.019,
+        0.045,
+      )
+    }
     for (let i = 0; i < 6; i++) {
       const x = -13.18 + i * 0.801 + (i >= 3 ? 0.047 : 0)
       run(
@@ -59,7 +70,31 @@ export function diesels(m: Compartment) {
       handle(m, x, y + 0.63, s * 0.479, -s)
       m.axial(c.casing, [x, y + 0.34, s * 0.49], 0.034, 0.068)
       m.round(c.sage, [x, y + 1.43, s * 0.91], [0.739, 0.38, 0.64], 0.063)
-      m.round(c.casing, [x, y + 1.642, s * 0.888], [0.69, 0.094, 0.65], 0.04)
+      // Peaked covers and paired bosses above the access doors (P27,29).
+      m.round(c.iron, [x, y + 1.622, s * 0.888], [0.716, 0.035, 0.654])
+      m.round(c.casting, [x, y + 1.656, s * 0.888], [0.699, 0.08, 0.649], 0.037)
+      for (const dx of [-0.147, 0.147]) {
+        m.post(c.casting, x + dx, y + 1.689, s * 0.813, 0.089, 0.141, 0.105, 36)
+        m.post(c.nickel, x + dx, y + 1.776, s * 0.813, 0.015, 0.104)
+        m.post(c.iron, x + dx, y + 1.791, s * 0.813, 0.034, 0.043, 0.038, 6)
+        m.post(c.casting, x + dx, y + 0.951, s * 0.52, 0.128, 0.054)
+        m.post(c.brass, x + dx, y + 1.079, s * 0.52, 0.047, 0.039, 0.039, 6)
+        m.post(c.zinc, x + dx, y + 1.124, s * 0.52, 0.267, 0.016)
+        m.rod(c.casting, [x + dx, y + 1.39, s * 0.52], [x + dx, y + 1.39, s * 0.617], 0.031)
+        run(
+          m,
+          c.copper,
+          0.009,
+          [x + dx, y + 1.747, s * 0.721],
+          [x + dx, y + 1.747, s * 0.47],
+          [x + dx * 0.49, y + 1.572, s * 0.47],
+          [x + dx * 0.49, y + 1.314, s * 0.47],
+          [x + dx * 0.49, y + 1.314, s * 0.616],
+        )
+      }
+      for (let k = -4; k <= 4; k++)
+        m.box(c.black, [x + 0.041 * k, y + 1.545, s * 0.558], [0.027, 0.009, 0.009])
+      m.post(c.brass, x, y + 1.369, s * 0.565, 0.022, 0.056, 0.056, 6)
       m.round(c.iron, [x, y + 0.642, s * 0.556], [0.67, 0.563, 0.07], 0.032)
       m.round(c.sage, [x, y + 0.64, s * 0.519], [0.599, 0.489, 0.047], 0.022)
       m.post(c.nickel, x, y + 1.24, s * 0.564, 0.311, 0.042)
@@ -69,6 +104,8 @@ export function diesels(m: Compartment) {
     }
     m.axial(c.casing, [-14.12, y + 0.94, z], 0.469, 0.543)
     m.rim(c.nickel, [-14.41, y + 0.94, z], 0.366, 0.035)
+    m.round(c.casting, [-14.128, y + 0.477, z], [0.45, 0.424, 0.624], 0.057)
+    if (s < 0) face(m, [-14.145, y + 1.051, -0.703], Math.PI).wheel(0.222, 0.174)
     // Clutch end blower. Closed lobed cover and intake elbow.
     for (const h of [1.03, 1.41]) {
       m.axial(c.sage, [-14.16, y + h, z], 0.31, 0.53)
@@ -87,7 +124,7 @@ export function diesels(m: Compartment) {
     m.post(c.iron, -8.899, y + 1.56, s * 0.602, 0.672, 0.035)
     face(m, [-8.43, y + 1.53, s * 0.497], side).dial(0.114, true)
     m.axial(c.iron, [-8.28, y + 0.64, z], 0.407, 0.36)
-    m.rim(c.nickel, [-8.06, y + 0.64, z], 0.265, 0.029)
+    m.rim(c.nickel, [-8.101, y + 0.64, z], 0.265, 0.029)
   }
   // P26 looks up and aft at one high board with two meter groups.
   const towardBow = -Math.PI / 2
@@ -109,64 +146,113 @@ export function diesels(m: Compartment) {
 export function motors(m: Compartment) {
   const y = floor(-18)
   breech(m, -22.05, -1.13, 0, -1)
+  // Carry the closed display on the after flat. Collar and support
+  // sections are estimated, only the external silhouette is modelled.
+  for (const x of [-22.254, -23.362]) {
+    m.rim(c.casting, [x, -1.13, 0], 0.354, 0.034)
+    m.round(c.casting, [x, y + 0.052, 0], [0.194, 0.104, 0.736])
+    for (const side of [-1, 1]) {
+      m.rod(c.casing, [x, y + 0.092, side * 0.264], [x, -1.406, side * 0.226], 0.052)
+      m.post(c.nickel, x, y + 0.102, side * 0.317, 0.021, 0.019, 0.019, 6)
+      m.rod(
+        c.casting,
+        [x + side * 0.023, -1.536, side * 0.23],
+        [x + side * 0.023, -1.947, side * -0.228],
+        0.021,
+      )
+    }
+  }
   for (const s of [-1, 1]) {
     const z = s * 0.981
     m.block(-17.6, z, 3.94, 1.04)
-    for (const x of [-19.1, -17.62, -16.12]) m.post(c.iron, x, y + 0.51, s * 1.22, 0.61, 0.074)
-    m.axial(c.casing, [-17.62, y + 0.412, z], 0.473, 3.59)
-    for (let i = 0; i < 7; i++)
-      m.axial(i % 2 ? c.rib : c.iron, [-19.22 + 0.54 * i, y + 0.412, z], 0.488, 0.09)
+
     const angle = s > 0 ? 0 : Math.PI
-    // Paired armature casings, bands and bolted inspection lids.
-    for (const x of [-18.52, -16.72]) {
-      for (const u of [-0.66, -0.56, 0.56, 0.66])
-        m.rim(c.nickel, [x + u, y + 0.412, z], 0.474, 0.012)
-      m.round(c.iron, [x, y + 0.453, s * 0.52], [0.835, 0.33, 0.113])
-      m.round(c.sage, [x, y + 0.453, s * 0.461], [0.74, 0.285, 0.021])
-      handle(m, x, y + 0.453, s * 0.45, -s, 0.275)
-      for (const dx of [-0.32, 0.32])
-        for (const h of [0.354, 0.549])
-          face(m, [x, y, s * 0.45], angle).pin(c.nickel, dx, h, 0, 0.018, 0.016, 6)
+    m.round(c.casting, [-17.18, y - 0.486, z], [2.83, 0.218, 0.608], 0.039)
+    m.axial(c.sage, [-17.18, y + 0.011, z], 0.468, 2.69)
+    m.axial(c.iron, [-18.974, y + 0.011, z], 0.244, 0.91)
+    for (const x of [-18.49, -17.22, -17.14, -15.87]) {
+      m.axial(c.casting, [x, y + 0.011, z], 0.495, 0.064)
+      m.rim(c.rib, [x, y + 0.011, z], 0.493, 0.009)
+      const end = face(m, [x, y + 0.011, z], x < -17.2 ? Math.PI / 2 : -Math.PI / 2)
+      for (let k = 0; k < 20; k++) {
+        const a = (k * Math.PI) / 10
+        end.pin(c.nickel, Math.sin(a) * 0.452, Math.cos(a) * 0.452, 0.03, 0.058, 0.017, 6)
+      }
     }
-    for (let i = 0; i < 4; i++) {
-      const x = -18.926 + i * 0.874
-      m.round(c.casing, [x, y + 1.228, s * 1.048], [0.854, 0.817, 0.506])
-      m.round(c.iron, [x, y + 1.253, s * 0.782], [0.812, 0.704, 0.063])
-      for (const dx of [-0.239, 0, 0.239]) {
-        if (i % 2 === 0) face(m, [x + dx, y + 1.445, s * 0.748], angle).dial(0.095)
-        else {
-          m.round(c.black, [x + dx, y + 1.44, s * 0.747], [0.204, 0.223, 0.038])
-          m.box(c.face, [x + dx, y + 1.49, s * 0.726], [0.158, 0.075, 0.009])
-          for (let k = -3; k <= 3; k++)
-            m.box(c.black, [x + dx + 0.02 * k, y + 1.509, s * 0.72], [0.003, 0.022, 0.005])
-          m.rod(c.red, [x + dx, y + 1.46, s * 0.719], [x + dx + 0.031, y + 1.516, s * 0.719], 0.003)
-          face(m, [x + dx, y + 1.39, s * 0.733], angle).pin(c.brass, 0, 0, 0, 0.061, 0.034)
-        }
-        // British Main Motor Switchboards §§5–8. Only the enclosed front and
-        // insulated handles face the passage. No exposed copper links.
-        m.round(c.black, [x + dx, y + 1.124, s * 0.744], [0.191, 0.324, 0.051])
-        m.round(c.casing, [x + dx, y + 1.124, s * 0.718], [0.166, 0.292, 0.024])
-        const cover = face(m, [x + dx, y + 1.124, s * 0.707], angle)
-        for (const a of [-1, 1])
-          for (const b of [-1, 1]) cover.pin(c.nickel, 0.064 * a, 0.122 * b, 0, 0.008, 0.008, 6)
-        cover.pin(c.iron, 0, 0.035, 0, 0.028, 0.052, 20)
-        cover.pin(c.nickel, 0, 0.035, 0.028, 0.04, 0.031, 16)
-        m.round(c.rubber, [x + dx, y + 1.101, s * 0.659], [0.039, 0.144, 0.035], 0.016)
+    for (const x of [-17.85, -16.51]) {
+      for (const u of [-0.46, 0.46]) m.rim(c.nickel, [x + u, y + 0.011, z], 0.47, 0.012)
+      m.round(c.casting, [x, y + 0.192, s * 0.594], [0.818, 0.307, 0.137], 0.053)
+      m.round(c.rib, [x, y + 0.192, s * 0.518], [0.748, 0.267, 0.038])
+      handle(m, x, y + 0.192, s * 0.499, -s, 0.238)
+      for (const u of [-0.31, 0.31])
+        for (const v of [-0.096, 0.096])
+          face(m, [x, y + 0.192, s * 0.499], angle).pin(c.iron, u, v, 0, 0.021, 0.016, 6)
+    }
+    // Graph motor-room views. Overhanging drum shields with raised
+    // straps, insulated pulls, dark meters and a separate end standard.
+    for (const x of [-19.17, -18.31, -17.21, -15.94]) {
+      m.post(c.iron, x, y + 0.554, s * 1.438, 1.09, 0.04)
+      m.rod(c.casting, [x, y + 0.57, s * 1.41], [x, y + 0.57, s * 1.788], 0.047)
+      m.rod(c.casting, [x, y + 0.573, s * 1.472], [x, y + 0.975, s * 1.059], 0.038)
+      m.round(c.iron, [x, y + 1.02, z], [0.065, 0.072, 1.05])
+      m.rod(c.black, [x, y + 0.833, s * 0.453], [x, y + 1.028, s * 0.611], 0.023)
+    }
+    m.axial(c.rubber, [-17.6, y + 0.833, s * 0.453], 0.027, 3.49)
+    m.round(c.enamel, [-17.515, y + 1.355, s * 1.152], [3.52, 0.679, 0.636], 0.045)
+    for (const base of [-18.58, -17.398]) {
+      m.axial(c.enamel, [base, y + 1.33, s * 0.835], 0.306, 1.169)
+      for (let k = -2; k <= 2; k++) {
+        const x = base + k * 0.219
+        m.axial(c.rib, [x, y + 1.33, s * 0.835], 0.314, 0.066)
+        m.axial(c.enamel, [x, y + 1.33, s * 0.835], 0.319, 0.052)
+        const grip = face(m, [x, y + 1.317, s * 0.519], angle)
+        grip.pin(c.black, 0, 0, 0, 0.031, 0.046, 24)
+        grip.pin(c.nickel, 0, 0, 0.031, 0.061, 0.025)
+        grip.pin(c.rubber, 0, 0, 0.059, 0.154, 0.028, 20)
+        grip.pin(c.iron, 0, 0, 0.154, 0.167, 0.024)
+        m.box(c.black, [x + 0.079, y + 1.409, s * 0.538], [0.072, 0.039, 0.029])
+      }
+      for (const dx of [-0.373, -0.13, 0.13, 0.373]) {
+        const x = base + dx
+        m.post(c.casing, x, y + 1.664, s * 0.902, 0.164, 0.051)
+        m.rod(c.black, [x, y + 1.811, s * 0.911], [x, y + 1.811, s * 0.739], 0.114, 0.114, 36)
+        face(m, [x, y + 1.811, s * 0.739], angle).dial(0.108)
         run(
           m,
           c.insulation,
-          0.024,
-          [x + dx, y + 1.59, s * 0.972],
-          [x + dx, y + 1.756, s * 0.972],
-          [x + dx, y + 1.756, s * 1.22],
-          [x + dx, y + 1.58, s * 1.22],
+          0.021,
+          [x, y + 1.81, s * 0.891],
+          [x, y + 1.81, s * 1.147],
+          [x, y + 1.65, s * 1.147],
         )
       }
-      m.axial(c.black, [x, y + 0.857, s * 0.68], 0.029, 0.876)
-      m.rod(c.nickel, [x, y + 0.857, s * 0.68], [x, y + 0.857, z], 0.021)
     }
-    m.axial(c.casing, [-19.544, y + 0.421, z], 0.312, 0.322)
-    m.rim(c.nickel, [-19.706, y + 0.421, z], 0.278, 0.023)
+    for (const [x, h, r] of [
+      [-16.8, 1.33, 0.164],
+      [-16.414, 1.294, 0.143],
+      [-16.033, 1.406, 0.116],
+    ]) {
+      m.round(c.enamel, [x + 0.122, y + 1.402, s * 0.838], [0.319, 0.784, 0.585], 0.031)
+      const panel = face(m, [x + 0.122, y + h, s * 0.544], angle)
+      panel.wheel(r, 0.105, c.black)
+      panel.pin(c.brass, 0, -0.213, 0, 0.026, 0.036)
+      m.round(c.black, [x + 0.122, y + 1.628, s * 0.542], [0.194, 0.053, 0.014])
+      for (const a of [-1, 1]) panel.pin(c.nickel, a * 0.081, 1.628 - h, 0, 0.014, 0.006)
+    }
+    for (const x of [-19.1, -18.91, -18.72]) {
+      run(
+        m,
+        c.insulation,
+        0.025,
+        [x, y + 1.056, z],
+        [x, y + 0.708, z],
+        [x, y + 0.708, s * 1.26],
+        [x, y + 0.108, s * 1.26],
+      )
+      for (let k = 0; k < 6; k++) m.post(c.zinc, x, y + 0.862 + k * 0.019, z, 0.01, 0.031)
+    }
+    m.axial(c.casing, [-19.544, y + 0.011, z], 0.312, 0.322)
+    m.rim(c.nickel, [-19.706, y + 0.011, z], 0.278, 0.023)
     m.block(-19.635, z, 0.191, 1.04)
     m.block(-20.68, s * 0.91, 1.53, 0.811)
     m.round(c.iron, [-20.68, y + 0.289, s * 0.91], [1.48, 0.56, 0.74])
@@ -176,6 +262,22 @@ export function motors(m: Compartment) {
       m.axial(c.sage, [-20.68, y + 0.939, 0.932], 0.31, 1.458)
       for (const dx of [-0.59, -0.451, 0, 0.451, 0.59])
         m.axial(c.iron, [-20.68 + dx, y + 0.939, 0.932], 0.337, 0.043)
+      for (const a of [-1, 1]) {
+        const end = face(m, [-20.68 + a * 0.728, y + 0.939, 0.932], (-a * Math.PI) / 2)
+        end.pin(c.casing, 0, 0, 0, 0.047, 0.279, 40)
+        end.rim(c.nickel, 0.047, 0.182, 0.016)
+        end.pin(c.rib, 0, 0, 0.046, 0.094, 0.131, 32)
+        for (let k = 0; k < 10; k++)
+          end.pin(
+            c.iron,
+            0.238 * Math.cos(0.628 * k),
+            0.238 * Math.sin(0.628 * k),
+            0.044,
+            0.065,
+            0.018,
+            6,
+          )
+      }
       m.round(c.casing, [-20.68, y + 1.219, 0.936], [0.47, 0.328, 0.415])
       for (const dx of [-0.49, 0.49]) {
         m.round(c.iron, [-20.68 + dx, y + 0.608, 0.932], [0.168, 0.237, 0.484])
@@ -205,8 +307,24 @@ export function motors(m: Compartment) {
         [-20.37, y + 1.5, -0.91],
         [-20.37, y + 1.31, -0.91],
       )
-      face(m, [-20.37, y + 0.963, -0.65], angle).wheel(0.243, 0.115, c.nickel)
+      face(m, [-20.37, y + 0.963, -0.65], angle).wheel(0.327, 0.134, c.nickel)
     }
-    m.axial(c.iron, [-21.43, y + 0.253, s * 0.805], 0.103, 4.1)
+    // Join the visible coupling to its bearing rather than carrying
+    // a surface shaft through the compressor foundations.
+    m.post(c.casting, -19.241, y - 0.588, z, 0.464, 0.139)
+    m.round(c.casting, [-19.531, y - 0.251, z], [0.31, 0.672, 0.312])
+    for (const x of [-17.85, -16.51]) {
+      m.post(c.iron, x, y + 0.439, z, 0.261, 0.093)
+      run(
+        m,
+        c.casing,
+        0.058,
+        [x, y + 0.666, z],
+        [x, y + 0.799, z],
+        [x, y + 0.799, s * 1.14],
+        [x, y + 1.033, s * 1.14],
+      )
+      for (const h of [0.515, 0.651]) m.post(c.rib, x, y + h, z, 0.019, 0.106)
+    }
   }
 }

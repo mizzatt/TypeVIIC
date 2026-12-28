@@ -56,7 +56,7 @@ For every significant modelling or rendering change, capture matching overview a
 
 Follow the [verification steps](AGENTS.md#every-significant-modelling-or-rendering-change). Report the comparison views, reference findings, measured performance across Low, Medium and High, remaining inaccuracies, visual limitations and checks that could not be completed. Automated tests establish only the properties they check. Claims of historical accuracy or photorealism require sufficient historical and visual evidence.
 
-## Implemented through Phase 5
+## Implemented through Phase 4 · Phase 5 under review
 
 - One procedural exterior in an animated ocean, with sunlight, sky, fog, wave motion, underwater colour and lighting. Maintain a full-viewport scene and compact controls for modes, state, depth, help, reset, fullscreen and three quality levels.
 - A damped external camera with bounded zoom, resize handling and a shared vessel model. Four selectable destinations share a controller. Submerging and Surfacing are temporary states with conflicting requests locked out.
@@ -107,7 +107,7 @@ Keep the [connected foundation](docs/interior.md) in the vessel frame. Preserve 
 
 ### Detailed interior · Phase 5
 
-Use the [compartment study](docs/interior-reconstruction.md) and its camera pairs for future work. Preserve the separate listening and wireless benches, accommodation by rank, galley opposite the heads, optical stations, enclosed motor boards, twin G.W. engine banks and closed end housings. Recheck fittings against normal underway evidence before adding labels or concealed parts. Retain room lighting control and a dry cabin at every depth. Keep total standing height provisionally at 1.7272 m and eye height at 1.562 m. This visitor choice establishes no historical recruitment limit.
+Use the [registered arrangement](docs/phase-51/registration.md), [assembly audit](docs/phase-51/audit.md) and [matched camera pairs](docs/phase-51/review.html) for future work. They supersede conflicting prototype stations, sloping floors and booth labels in the [earlier study](docs/interior-reconstruction.md). Preserve the separate listening and wireless benches, accommodation by rank, galley opposite the heads, optical stations, enclosed motor boards, twin G.W. engine banks and closed end housings. Recheck fittings against normal underway evidence before adding labels or concealed parts. Retain room lighting control and a dry cabin at every depth. Keep total standing height provisionally at 1.7272 m and eye height at 1.562 m. This visitor choice establishes no historical recruitment limit.
 
 ## Confirmed future requirements
 
@@ -140,3 +140,7 @@ Review historical evidence, polish visuals, optimise resource use and test deplo
 Use Three.js WebGL, strict TypeScript, Vite, HTML, CSS, npm and GitHub. Keep dependencies minimal. Extend the module boundaries in [ARCHITECTURE.md](ARCHITECTURE.md), including the single shared model and central configuration. Avoid unnecessary geometry and rendering passes. Dispose resources on replacement and teardown.
 
 A clean checkout must install, type-check, test and build. Follow the README browser checklist when available. Report actual results, limitations and untested areas. Maintain evidence, regression tests and [milestones](ROADMAP.md) with each change. Implement only the phase requested.
+
+### Historical acceptance for the whole vessel
+
+Apply the existing evidence hierarchy retrospectively and in every future phase. Suitable original German construction drawings govern visible geometry. Equipment and installation sheets govern shape, scale, placement and mounts. Register sections and plans to the vessel datum before modelling. Audit inherited dimensions, including prototype values. Correct existing work where better evidence contradicts it. Keep a record of measured dimensions, scaled readings, overlays, discrepancies and the resulting changes. Inspect matching close and visitor views. Citations and passing tests alone cannot demonstrate compliance. Use assumptions only after a reasonable search for suitable evidence. Record every significant uncertainty, inaccessible source and unresolved visual issue. Resolve correctable historical errors and visible defects before declaring completion. Phase 5 remains incomplete pending the owner's visual acceptance.

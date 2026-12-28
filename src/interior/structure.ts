@@ -1,5 +1,14 @@
 import * as T from 'three'
-import { boat, passage, pressureAft, pressureForward } from '../config/dimensions.ts'
+import { face } from './fittings.ts'
+import {
+  boat,
+  instruments,
+  passage,
+  pressureAft,
+  pressureForward,
+  frames,
+  towerRadii,
+} from '../config/dimensions.ts'
 import { strip } from '../submarine/loft.ts'
 import type { Point } from '../submarine/parts.ts'
 import { c, Compartment } from './Compartment.ts'
@@ -7,13 +16,13 @@ import { floor, openings, pressureSection } from './layout.ts'
 
 const hatch = boat.access.hatch,
   tau = 2 * Math.PI
-function arc(x: number, inset: number) {
+function arc(x: number, inset: number, relief = 0) {
   const { radius, centerY } = pressureSection(x)!
   const r = Math.max(0, radius - inset)
   const cut = Math.sqrt(Math.max(0, 0.325 ** 2 - (x - hatch.x) ** 2))
-  const start = cut ? Math.asin(cut / r) : 0
-  return Array.from({ length: 57 }, (_, i): Point => {
-    const a = start + ((tau - 2 * start) * i) / 56
+  const start = cut || relief ? Math.asin(Math.max(cut, relief) / r) : 0
+  return Array.from({ length: 97 }, (_, i): Point => {
+    const a = start + ((tau - 2 * start) * i) / 96
     return [x, centerY + r * Math.cos(a), r * Math.sin(a)]
   })
 }
@@ -26,52 +35,71 @@ export function shell(m: Compartment) {
     xs.sort((a, b) => a - b).map((x) => arc(x, 0.024)),
     c.enamel,
   )
-  // Sample bulb tees. Leave clear bands at divisions and penetrations.
-  for (let i = 0; i <= 80; i++) {
-    const x = -25.05 + i * 0.61
+  // ONI II.B.2 section dimensions. Interrupt at pressure straps and trunk.
+  for (let i = 0; i < 82; i++) {
+    const x = -15.1 + (i - 16.5) * frames.pitch
     if (openings.some((d) => Math.abs(x - d.x - d.dish) < 0.15) || Math.abs(x - hatch.x) < 0.39)
       continue
-    strip(m, [arc(x, 0.022), arc(x, 0.169)], c.rib)
-    strip(m, [arc(x - 0.032, 0.168), arc(x + 0.032, 0.168)], c.enamel)
+    // Return each interrupted web against the optical gland.
+    const atWell = Math.abs(x - instruments.attack.x) < 0.467
+    const offset = x - (atWell ? instruments.attack.x : instruments.search.x)
+    const relief = Math.sqrt(Math.max(0, (atWell ? 0.445 : 0.189) ** 2 - offset ** 2))
+    strip(m, [arc(x, 0.022, relief), arc(x, frames.depth, relief)], c.rib)
+    strip(
+      m,
+      [
+        arc(x - frames.bulb / 2, frames.depth, relief),
+        arc(x + frames.bulb / 2, frames.depth, relief),
+      ],
+      c.enamel,
+    )
   }
-  const edges = [
-    -24.05,
-    ...openings.flatMap((d) => [d.x - 0.32, d.x, d.x + 0.32]),
-    -6.42,
-    -5.78,
-    22.66,
-  ].sort((a, b) => a - b)
+  // End each run at the division. Carry the margins out to the curved shell.
+  const edges = [-23.7, ...openings.map((d) => d.x), 22.72]
   for (let j = 1; j < edges.length; j++) {
     const a = edges[j - 1],
       b = edges[j],
-      count = Math.ceil((b - a) / 0.72)
-    for (let i = 0; i < count; i++) {
-      const x0 = a + ((b - a) * i) / count,
-        x1 = a + ((b - a) * (i + 1)) / count,
+      n = Math.ceil((b - a) / 0.71),
+      l = (b - a) / n
+    const timber = j === 3 || j > 4,
+      y = floor((a + b) / 2)
+    const cross = (x: number, inset: number, top: number): Point[] => {
+      const { radius, centerY } = pressureSection(x)!
+      const z = Math.sqrt((radius - inset) ** 2 - (top - centerY) ** 2)
+      return [
+        [x, top, -z],
+        [x, top, z],
+      ]
+    }
+    for (let i = 0; i < n; i++) {
+      const x0 = a + i * l,
+        x1 = x0 + l,
         x = (x0 + x1) / 2
-      const end = pressureSection(x0)!
-      const width = Math.min(
-        1.7,
-        pressureSection(x)!.radius - 0.38,
-        Math.sqrt((end.radius - 0.055) ** 2 - (floor(x0) - 0.1 - end.centerY) ** 2),
-      )
-      const board = x > 5.43 || (x < -1.46 && x > -6)
-      const span = Math.hypot(x1 - x0, floor(x1) - floor(x0))
-      const plate = (z: number, w: number, h: number, col: number, dy = 0) => {
-        m.add(
-          col,
-          new T.BoxGeometry(span - (dy ? 0.004 : 0), h, w).rotateZ(
-            Math.atan2(floor(x1) - floor(x0), x1 - x0),
-          ),
-          [x, floor(x) - h / 2 + dy, z],
-        )
-      }
-      plate(0, 2 * width, 0.09, c.black)
-      for (const s of [-1, 1]) {
-        plate((s * width) / 2, width - 0.005, 0.024, board ? c.planks : c.deck, 0.012)
-        plate(s * 0.377, 0.019, 0.012, board ? c.trim : c.iron, 0.016)
-        for (const dx of [-0.23, 0.23])
-          if (span > 0.53) m.post(c.iron, x + dx, floor(x + dx) + 0.011, s * 0.31, 0.003, 0.012)
+      // G frame 14. The flat runs *between* the armatures. Return
+      // the steel lip into the machinery well, with a back plate below.
+      const well = j === 1 && x > -19.95 && x < -15.6
+      const back = y - (well ? 0.59 : 0.013)
+      strip(m, [cross(x0, 0.022, back), cross(x1, 0.022, back)], c.black)
+      if (well)
+        for (const u of [x0, x1]) {
+          if ((u === x0 && x - l < -19.95) || (u === x1 && x + l > -15.6))
+            strip(m, [cross(u, 0.024, y), cross(u, 0.024, back)], c.casting)
+        }
+      for (const sign of [-1, 1]) {
+        const row = (u: number): Point[] => [
+          [u, y, sign * 0.004],
+          [u, y, sign * (well ? 0.411 : cross(u, 0.024, y)[1][2])],
+        ]
+        strip(m, [row(x0 + 0.002), row(x1 - 0.002)], timber ? c.planks : c.deck)
+        if (well) {
+          m.box(c.casting, [x, y - 0.295, sign * 0.409], [l, 0.59, 0.026])
+          m.box(c.nickel, [x, y + 0.003, sign * 0.402], [l, 0.016, 0.031])
+        }
+        m.box(c.iron, [x, y - 0.002, sign * 0.371], [l - 0.006, 0.008, 0.017])
+        for (const dx of [-0.39, 0.39]) {
+          m.post(c.iron, x + l * dx, y, sign * 0.33, 0.002, 0.014)
+          m.post(c.nickel, x + l * dx, y + 0.002, sign * 0.33, 0.003, 0.008, undefined, 6)
+        }
       }
     }
   }
@@ -125,6 +153,8 @@ function slab(
 }
 export function bulkhead(m: Compartment, d: Opening) {
   if (d.round) {
+    const wall = pressureSection(d.x + d.dish)!
+    m.rim(c.rib, [d.x + d.dish, wall.centerY, 0], wall.radius - 0.068, 0.048)
     // Ease the return out from the offset throat to the circular hull strap.
     for (const side of [-1, 1]) {
       const end = pressureSection(d.x + d.dish)!
@@ -142,24 +172,58 @@ export function bulkhead(m: Compartment, d: Opening) {
       })
       strip(m, bands, c.enamel)
     }
-  } else slab(m, d, null, 0, 0.035, c.enamel)
+  } else {
+    slab(m, d, null, 0, 0.018, c.enamel)
+    for (const side of [-1, 1])
+      for (const sign of [-1, 1]) {
+        const depth = pressureSection(d.x)!
+        for (const z of [0.545, 1.018, 1.438]) {
+          const low = floor(d.x + side * 0.024)
+          const top = depth.centerY + Math.sqrt((depth.radius - 0.033) ** 2 - z * z)
+          m.box(c.rib, [d.x + side * 0.042, (low + top) / 2, sign * z], [0.067, top - low, 0.027])
+        }
+      }
+  }
   slab(m, d, 0.095, 0, 0.115, c.iron)
   slab(m, d, 0.08, 0.016, 0.14, c.sage)
   slab(m, d, 0.04, 0.009, 0.145, c.edge)
   const leaf = new Compartment()
-  slab(leaf, d, 0.026, null, 0.058, c.sage)
+  slab(leaf, d, -0.004, null, 0.068, c.sage)
+  slab(m, d, 0.004, -0.005, 0.027, c.rubber)
   for (const s of [-1, 1]) {
     const x = d.x + s * 0.036
     if (d.round) {
       leaf.rim(c.nickel, [x, d.y, d.z], 0.35, 0.017)
-      leaf.axial(c.casing, [x, d.y, d.z], 0.28, 0.034)
+      leaf.axial(c.casing, [x, d.y, d.z], 0.319, 0.034)
+      const flange = face(leaf, [x, d.y, d.z], (-s * Math.PI) / 2)
+      flange.rim(c.rib, 0.022, 0.296, 0.014)
+      for (let i = 0; i < 12; i++) {
+        const a = (i * tau) / 12
+        flange.pin(c.iron, 0.374 * Math.cos(a), 0.374 * Math.sin(a), -0.005, 0.015, 0.012, 6)
+        if (i % 2 === 0)
+          leaf.rod(
+            c.sage,
+            flange.pos(0.06 * Math.cos(a), 0.06 * Math.sin(a), 0.02),
+            flange.pos(0.293 * Math.cos(a), 0.293 * Math.sin(a), 0.02),
+            0.014,
+          )
+      }
     } else {
+      for (const h of [-0.54, 0, 0.54])
+        for (const k of [-1, 1]) {
+          const pivot: Point = [x + s * 0.036, d.y + h, d.z + 0.239 * k]
+          leaf.axial(c.nickel, pivot, 0.026, 0.075)
+          leaf.rod(c.iron, pivot, [pivot[0], pivot[1] - 0.034, pivot[2] + k * 0.085], 0.017)
+          leaf.rod(c.black, pivot, [pivot[0], pivot[1] + 0.116, pivot[2] - 0.016 * k], 0.012)
+        }
       for (let i = -1; i <= 1; i++)
         leaf.round(c.casing, [x, d.y + i * 0.45, d.z], [0.022, 0.33, 0.42])
     }
     leaf.axial(c.brass, [x, d.y, d.z], 0.052, 0.094)
     leaf.rod(c.black, [x + s * 0.05, d.y, d.z], [x + s * 0.05, d.y + 0.07, d.z - 0.19], 0.023)
-    m.axial(c.iron, [d.x, d.y + s * 0.17, d.z + d.w / 2 + 0.03], 0.046, 0.17)
+    const hz = d.z + d.w / 2 + 0.035
+    m.post(c.iron, d.x, d.y + s * 0.192 - 0.062, hz, 0.124, 0.042)
+    leaf.box(c.rib, [d.x, d.y + s * 0.192, hz - 0.075], [0.087, 0.056, 0.152])
   }
   const hinge = new T.Group(),
     panel = leaf.batch()
@@ -172,11 +236,19 @@ export function bulkhead(m: Compartment, d: Opening) {
 export function towerShell(m: Compartment) {
   const { towerFloor: y } = passage
   const wall = new T.Shape()
-  wall.moveTo(0.78, 0)
-  wall.bezierCurveTo(0.78, -0.98, 1.92, -1.07, 3.17, -0.54)
-  wall.bezierCurveTo(3.66, -0.34, 3.66, 0.34, 3.17, 0.54)
-  wall.bezierCurveTo(1.92, 1.07, 0.78, 0.98, 0.78, 0)
-  const edge = wall.getPoints(40)
+  // M A.II §4. Join the two circular arcs at their shared radial tangent.
+  const cx = 2.03,
+    nose = 2.955,
+    { side, nose: r, plate } = towerRadii
+  const theta = Math.asin((nose - cx) / (side - r)),
+    cy = (side - r) * Math.cos(theta)
+  const half = side - plate - cy
+  wall.absellipse(cx, 0, 1.24 - plate, half, Math.PI / 2, (3 * Math.PI) / 2, false, 0)
+  wall.absarc(cx, cy, side - plate, -Math.PI / 2, -Math.PI / 2 + theta, false)
+  wall.absarc(nose, 0, r - plate, -Math.PI / 2 + theta, Math.PI / 2 - theta, false)
+  wall.absarc(cx, -cy, side - plate, Math.PI / 2 - theta, Math.PI / 2, false)
+  wall.closePath()
+  const edge = wall.getPoints(28)
   strip(
     m,
     [0.55, 3.06].map((h) => edge.map(({ x, y }): Point => [x, h, -y])),
@@ -200,6 +272,23 @@ export function towerShell(m: Compartment) {
       c.sage,
     )
   }
+  // Inside returns, bolted hatch landings and exposed terminal plate.
+  for (const h of [y + 0.014, 3.0]) {
+    for (let i = 0; i < 16; i++) {
+      const a = (i * tau) / 16
+      m.post(
+        c.iron,
+        hatch.x + 0.382 * Math.cos(a),
+        h - 0.011,
+        0.382 * Math.sin(a),
+        0.02,
+        0.012,
+        0.012,
+        6,
+      )
+    }
+    m.ring(c.sage, [hatch.x, h, 0], 0.38, 0.018)
+  }
   const low = floor(hatch.x) + passage.skirt
   m.add(c.sage, new T.CylinderGeometry(0.322, 0.322, y - low, 48, 1, true), [
     hatch.x,
@@ -207,11 +296,18 @@ export function towerShell(m: Compartment) {
     0,
   ])
   m.ring(c.edge, [hatch.x, low, 0], 0.32, 0.016)
+  for (const h of [low + 0.06, y - 0.206]) m.ring(c.iron, [hatch.x, h, 0], 0.329, 0.012)
+  m.post(c.edge, hatch.x - 0.319, low, 0, y - low, 0.008)
+
   for (const s of [-1, 1]) {
     const x = hatch.x + s * 0.164
     m.post(c.casing, x, floor(x), 0.248, 0.497 - floor(x), 0.023)
     m.post(c.casing, x, 0.776, 0.248, 2.236, 0.023)
-    for (const h of [-1.72, -0.5, 0.86, 2.62]) m.rod(c.iron, [x, h, 0.24], [x, h, 0.34], 0.028)
+    for (const h of [low + 0.065, 0.31, 0.922, 2.62]) {
+      const z = h < 0.55 ? 0.281 : 0.705 - (x - hatch.x) * 0.35
+      m.rod(c.iron, [x, h, 0.242], [x, h, z], 0.018)
+      if (h > 0.55) m.rod(c.rib, [x, h, z - 0.026], [x, h, z + 0.057], 0.041)
+    }
   }
   for (let i = 0; i < 16; i++) {
     const h = -1.71 + i * 0.297
@@ -228,7 +324,11 @@ export function lid(y: number) {
   m.ring(c.nickel, [0, -0.03, 0], 0.27, 0.018)
   m.post(c.brass, 0, -0.094, 0, 0.07, 0.04)
   m.ring(c.iron, [0, -0.095, 0], 0.16, 0.015)
-  m.box(c.iron, [0, -0.095, 0], [0.32, 0.026, 0.027])
+  for (let i = 0; i < 6; i++) {
+    const a = (i * tau) / 6
+    m.rod(c.iron, [0, -0.095, 0], [0.16 * Math.cos(a), -0.095, 0.16 * Math.sin(a)], 0.009)
+    if (i % 2 === 0) m.post(c.rib, 0.246 * Math.cos(a), -0.067, 0.246 * Math.sin(a), 0.04, 0.034)
+  }
   const g = new T.Group(),
     mesh = m.batch()
   const offset = y < 1 ? -0.35 : 0.35

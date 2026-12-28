@@ -79,13 +79,20 @@ See [Phase 3 evidence and limitations](docs/phase-3.md). Check frame times on de
 - [x] Implement climbing and descent on both sides, including a crouched transfer under the top rail. Check camera paths on both sides. Keep actual reach, hinges and clearances provisional.
 - [x] Add a basic observation camera tied to the scope head and preserve the visitor's position when returning to the interior.
 
-## Phase 5 · Detailed interior modelling and equipment interaction — first reconstruction implemented
+## Phase 5 · Detailed interior modelling and equipment interaction — incomplete · owner visual acceptance required
 
 - [x] Refine all six rooms and enclosed tower using the [compartment evidence review](docs/interior-reconstruction.md). Compare the [22 paired views](docs/phase-5/review.html).
 - [x] Add guarded lights, local dimming, differentiated finishes, services, furnishings, closed equipment and static machinery. Retain doors, ladders, optics and camera handoffs.
 - [x] Separate body and eye height. Check access with the provisional 1.7272 m visitor, crouch and forward headroom.
 - [ ] Seek German medical criteria, yard installation dimensions, cabin linings, watch-state photos, radio faces and paint schedules. Resolve door handing, coamings, frame stations and the 60/63 discrepancy.
 - [ ] Revisit ordinary storage and furnishing interactions once travel and clearances are established. Profile real GPUs with all doors open. Keep military equipment inert.
+
+### Phase 5.1 · Reconstruction review
+
+- [x] Register A 01015, compare the transverse sections, revise the flats, openings, machinery, living spaces, tower and services. Record [source limits and discrepancies](docs/phase-51/audit.md).
+- [x] Capture [matched views and the visitor route](docs/phase-51/review.html). Supply [section and plan overlays](docs/phase-51/overlay.html).
+- [ ] Resolve remaining equipment and installation details against original sheets, especially the receiving equipment, tower, end supports, pipe cards and steering gear. Repeat close inspection with doors open.
+- [ ] Obtain the owner’s visual acceptance of historical fit, clipping, materials, lighting and density. Phase 5 stays open until then. Do not start Phase 6 on the strength of automated checks.
 
 ## Phase 6 · Audio, machinery animation and atmosphere
 

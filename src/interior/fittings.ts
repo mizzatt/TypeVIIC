@@ -13,23 +13,30 @@ export function face(m: Compartment, at: Point, angle = 0) {
     m.rod(color, pos(x, y, start), pos(x, y, end), r, r, n)
   }
   function rim(color: number, d: number, r: number, t: number) {
-    m.add(color, new T.TorusGeometry(r, t, 6, 32).rotateY(angle), pos(0, 0, d))
+    m.add(color, new T.TorusGeometry(r, t, 9, r > 0.1 ? 56 : 32).rotateY(angle), pos(0, 0, d))
   }
   function dial(r: number, brass = false) {
     pin(c.black, 0, 0, -0.008, 0.41 * r, r, 32)
     rim(brass ? c.brass : c.nickel, 0.392 * r, 0.911 * r, 0.061 * r)
-    pin(c.face, 0, 0, 0.39 * r, 0.42 * r, 0.823 * r, 32)
-    for (let i = -12; i <= 12; i++) {
-      const a = i * 0.199,
-        h = i % 3 ? 0.66 : 0.54
-      const mid = (r * (h + 0.754)) / 2
-      m.add(
-        i === 10 ? c.red : c.iron,
-        new T.PlaneGeometry(r * (i % 3 ? 0.022 : 0.044), r * (0.754 - h))
-          .rotateZ(-a)
-          .rotateY(angle),
-        pos(mid * Math.sin(a), mid * Math.cos(a), 0.426 * r),
-      )
+    m.add(
+      c.dial,
+      new T.CircleGeometry(0.829 * r, 40).rotateY(angle + Math.PI),
+      pos(0, 0, 0.421 * r),
+    )
+    if (r > 0.073) {
+      rim(c.black, 0.43 * r, 0.85 * r, 0.023 * r)
+      for (let k = 0; k < 4; k++) {
+        const a = (Math.PI * (k + 0.5)) / 2
+        pin(
+          c.iron,
+          0.91 * r * Math.cos(a),
+          0.91 * r * Math.sin(a),
+          0.39 * r,
+          0.463 * r,
+          r * 0.035,
+          8,
+        )
+      }
     }
     const a = 1.58 * Math.sin(at[0] * 17 + at[1] * 5 + at[2])
     m.rod(
@@ -43,14 +50,17 @@ export function face(m: Compartment, at: Point, angle = 0) {
   }
   function wheel(r: number, depth: number, color = c.iron) {
     pin(c.nickel, 0, 0, -0.012, depth, 0.125 * r)
-    rim(color, depth, r, 0.086 * r)
+    rim(color, depth, r, (r > 0.18 ? 0.055 : 0.08) * r)
+    if (r > 0.15) rim(c.iron, depth - 0.009, r * 0.914, 0.006)
     for (let i = 0; i < 5; i++) {
       const a = i * Math.PI * 0.4
       m.rod(
         color,
-        pos(0, 0, depth - 0.024),
+        pos(0, 0, depth - Math.min(0.024, r * 0.19)),
         pos(r * Math.sin(a), r * Math.cos(a), depth),
-        0.054 * r,
+        0.079 * r,
+        0.041 * r,
+        12,
       )
     }
     pin(color, 0, 0, depth - 0.035, depth + 0.019, 0.204 * r)
@@ -73,7 +83,15 @@ export function run(m: Compartment, col: number, r: number, ...points: Point[]) 
     start = leave
   }
   path.add(new T.LineCurve3(start, ps[ps.length - 1]))
-  m.add(col, new T.TubeGeometry(path, Math.max(14, Math.ceil(path.getLength() / 0.039)), r, 8))
+  m.add(
+    col,
+    new T.TubeGeometry(
+      path,
+      Math.max(14, Math.ceil(path.getLength() / 0.039)),
+      r,
+      r > 0.025 ? 16 : 10,
+    ),
+  )
 }
 
 export function handle(m: Compartment, x: number, y: number, z: number, s: number, width = 0.13) {
