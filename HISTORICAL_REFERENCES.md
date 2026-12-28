@@ -174,3 +174,15 @@ The linked DDB binary returned 404. Its title, date, revision and applicability 
 | Living spaces and communications | P10, P14–16, P23–24, manual Boat Lighting and Hot Plates, British W/T and listening descriptions | Berth types, desks, receiving benches, three plates and oven. Soft goods, cabinet faces and daytime dressing need period close-ups. |
 | Services and finishes | Captured plates [13](https://www.uboatarchive.net/U-570/U-570Plate13.htm), [14](https://www.uboatarchive.net/U-570/U-570Plate14.htm), [15](https://www.uboatarchive.net/U-570/U-570Plate15.htm) and [18](https://www.uboatarchive.net/U-570/U-570Plate18.htm), British Cables §3 and Lighting and Heating §§4–7, ONI II.B.13 and B.19 | Follow grouped runs, boxes and protected lamps. Diagrams cannot locate every clamp. No verified colour schedule or complete marking set. |
 | Height | [U 570 interrogation](https://www.uboatarchive.net/U-570/U-570INT.htm), manual and inspection texts | No dated German selection order established. Retain the owner’s provisional visitor height separately from historical claims. |
+
+### Historical acceptance for the whole vessel
+
+Apply the existing evidence hierarchy retrospectively and in every future phase. Suitable original German construction drawings govern visible geometry. Equipment and installation sheets govern shape, scale, placement and mounts. Register sections and plans to the vessel datum before modelling. Audit inherited dimensions, including prototype values. Correct existing work where better evidence contradicts it. Keep a record of measured dimensions, scaled readings, overlays, discrepancies and the resulting changes. Inspect matching close and visitor views. Citations and passing tests alone cannot demonstrate compliance. Use assumptions only after a reasonable search for suitable evidence. Record every significant uncertainty, inaccessible source and unresolved visual issue. Resolve correctable historical errors and visible defects before declaring completion. Phase 5 remains incomplete pending the owner's visual acceptance.
+
+### Phase 5.1 · Registered interior
+
+Use the [registration measurements](docs/phase-51/registration.md), [assembly evidence and open questions](docs/phase-51/audit.md) and [drawing overlay](docs/phase-51/overlay.html) together. The current drawing supersedes the provisional Phase 4–5 flats.
+
+- A 01015 lower plan and B W/T place Funk against control, Horch immediately forward. The former booth captions were reversed. U II.B.2 gives 23½ inch frame spacing, 7¾ inch depth and 2⅜ inch bulb breadth.
+- Check [Graph photographs](https://www.destinationsjourney.com/historical-military-photographs/hms-graph-type-viic-u-boat/) “Main motor switches” and “Motor Control Room” with G 14 and P30–33. Compare “The Trimming panel and hydroplane control” and “The blowing panels” with P19–21. These captured-boat views support visible form only where compatible with the German arrangement.
+- The [review queue](docs/evidence-review.md) remains active. The comparison viewer contains original model renders only.

@@ -50,21 +50,35 @@ export function receiver(m: Compartment, x: number, wireless: boolean) {
         [u + a * 0.211, y + 1.234, 1.047],
         [u + a * 0.211, y + 1.234, 1.112],
       )
-      for (const v of [-0.157, -0.055, 0.055, 0.157]) {
-        f.pin(c.rubber, v, -0.174, 0, 0.047, 0.031, 16)
-        f.pin(c.face, v, -0.154, 0.047, 0.05, 0.004)
-      }
       f.pin(c.brass, a * 0.158, 0, 0, 0.029, 0.017)
     }
+    for (const v of [-0.157, -0.055, 0.055, 0.157]) {
+      f.pin(c.rubber, v, -0.174, 0, 0.047, 0.031, 16)
+      f.pin(c.face, v, -0.154, 0.047, 0.05, 0.004)
+    }
+    // Rear cable cleat and slots in the two different receiver faces.
+    m.box(c.iron, [u, y + 0.805, 1.507], [0.295, 0.058, 0.116])
+    for (const a of [-1, 1]) {
+      for (let j = 0; j < 6; j++)
+        m.box(c.black, [u + 0.154 * a, y + 1.105 + j * 0.014, 1.102], [0.056, 0.006, 0.011])
+      f.pin(c.black, 0.151 * a, -0.065, 0, 0.026, 0.021, 24)
+      f.pin(c.nickel, 0.151 * a, -0.065, 0.025, 0.034, 0.012)
+      for (const dy of [-0.229, tall ? 0.406 : 0.228])
+        f.pin(c.nickel, 0.218 * a, dy, 0, 0.008, 0.006)
+    }
+    if (wireless) {
+      m.box(c.black, [u, y + 0.963, 1.099], [0.148, 0.034, 0.016])
+      for (const dx of [-0.058, 0.058]) f.pin(c.nickel, dx, -0.076, 0.014, 0.019, 0.005)
+    } else if (tall) f.wheel(0.134, 0.102, c.black)
     for (let j = 0; j < 3; j++)
       run(
         m,
         c.insulation,
         0.011,
-        [u + 0.044 * j, y + 0.82 + h, 1.398],
-        [u + 0.044 * j, y + 0.91 + h, 1.398],
-        [u + 0.044 * j, y + 0.91 + h, 1.465],
-        [u + 0.044 * j, y + 0.71, 1.465],
+        [u + 0.044 * j, y + 0.765 + h, 1.398],
+        [u + 0.044 * j, y + 0.852 + h, 1.398],
+        [u + 0.044 * j, y + 0.852 + h, 1.537],
+        [u + 0.044 * j, y + 0.817, 1.537],
       )
   }
   // Paired receivers on a curved spring band on a stand.
@@ -108,8 +122,9 @@ export function stove(m: Compartment) {
     [-6.805, -1.018],
     [-6.98, -0.712],
   ]) {
-    m.post(c.black, x, y + 0.855, z, 0.027, 0.137)
-    for (const r of [0.08, 0.112, 0.133]) m.ring(c.iron, [x, y + 0.883, z], r, 0.004)
+    m.post(c.black, x, y + 0.855, z, 0.027, z > -0.8 ? 0.106 : 0.137)
+    for (const r of [0.08, 0.112, 0.133])
+      m.ring(c.iron, [x, y + 0.883, z], z > -0.8 ? r * 0.76 : r, 0.004)
   }
   m.post(c.nickel, -7.155, y + 0.886, -1.018, 0.194, 0.122)
   m.post(c.iron, -7.155, y + 1.079, -1.018, 0.025, 0.132, 0.094)
@@ -117,8 +132,8 @@ export function stove(m: Compartment) {
   for (const a of [-1, 1]) handle(m, -7.155, y + 1.032, -1.018 + a * 0.11, a, 0.081)
   // Sink lip and swan neck
   for (const a of [-1, 1]) {
-    m.box(c.nickel, [-6.32 + a * 0.248, y + 0.881, -0.9], [0.016, 0.027, 0.425])
-    m.box(c.nickel, [-6.32, y + 0.881, -0.9 + a * 0.204], [0.506, 0.027, 0.016])
+    m.box(c.nickel, [-6.31 + a * 0.248, y + 0.865, -0.9], [0.016, 0.027, 0.425])
+    m.box(c.nickel, [-6.31, y + 0.865, -0.9 + a * 0.204], [0.506, 0.027, 0.016])
   }
   run(
     m,
@@ -129,7 +144,29 @@ export function stove(m: Compartment) {
     [-6.39, y + 1.173, -0.971],
     [-6.39, y + 1.093, -0.971],
   )
+  // Oven lands, pot restraints, utensils suspended beneath the store shelf.
+  for (const a of [-1, 1]) {
+    m.axial(c.iron, [-6.943 + a * 0.196, y + 0.184, -0.439], 0.019, 0.107)
+    m.post(c.nickel, -6.944 + a * 0.345, y + 0.855, -0.603, 0.137, 0.014)
+    m.post(c.brass, -6.39 + a * 0.046, y + 0.903, -1.182, 0.055, 0.016)
+    m.axial(c.iron, [-6.39 + a * 0.046, y + 0.96, -1.182], 0.009, 0.064)
+  }
+  m.axial(c.nickel, [-6.944, y + 0.982, -0.603], 0.012, 0.685)
+  m.axial(c.brass, [-6.902, y + 1.427, -1.219], 0.013, 0.736)
+  for (const x of [-7.243, -6.565]) m.post(c.brass, x, y + 1.422, -1.219, 0.09, 0.014)
+  for (const x of [-6.96, -6.838, -6.716]) {
+    m.rim(c.nickel, [x, y + 1.419, -1.219], 0.021, 0.004)
+    m.post(c.nickel, x, y + 1.204, -1.219, 0.201, 0.009)
+    m.add(c.nickel, new T.SphereGeometry(0.049, 20, 12).scale(0.84, 1.36, 0.32), [
+      x,
+      y + 1.187,
+      -1.219,
+    ])
+  }
   m.post(c.casing, -6.19, y + 1.164, -1.127, 0.337, 0.126)
+  for (const h of [1.169, 1.456]) m.post(c.nickel, -6.19, y + h, -1.127, 0.024, 0.131)
+  m.post(c.nickel, -6.19, y + 1.076, -1.127, 0.09, 0.031)
+  m.rod(c.brass, [-6.19, y + 1.102, -1.13], [-6.19, y + 1.102, -0.997], 0.016)
   m.ring(c.nickel, [-6.19, y + 1.22, -1.127], 0.127, 0.01)
   m.round(c.trim, [-6.663, y + 1.674, -0.985], [1.259, 0.053, 0.489])
   for (let j = 0; j < 5; j++) {

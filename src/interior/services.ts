@@ -12,10 +12,14 @@ export function services(m: Compartment, j: number) {
     b = ends[j + 1] - 0.099,
     count = Math.ceil((b - a) / 0.97)
   for (const s of [-1, 1]) {
+    // Cable trays run outboard of the duct over narrow accommodation.
+    const tray = j === 2 || j === 4 ? 1 : -1
     const point = (i: number, offset = 0, inset = 0.309): [number, number, number] => {
       const x = a + (i * (b - a)) / count,
         { centerY, radius } = pressureSection(x)!
-      const angle = (j === 5 ? 0.56 : 0.525) + offset
+      // Clear the diesel board, motor meters, pantry shelf, radio
+      // partitions and the two suspended forward beams respectively.
+      const angle = [0.313, 0.436, 0.247, 0.435, 0.207, 0.444][j] + offset
       return [
         x,
         centerY + (radius - inset) * Math.cos(angle),
@@ -30,20 +34,20 @@ export function services(m: Compartment, j: number) {
         for (let k = 0; k < 4; k++)
           m.rod(
             k === 3 ? c.copper : c.insulation,
-            point(i, -0.096 - k * 0.022),
-            point(i + 1, -0.096 - k * 0.022),
+            point(i, tray * (0.092 + k * 0.022)),
+            point(i + 1, tray * (0.092 + k * 0.022)),
             k === 3 ? 0.018 : 0.014,
           )
       }
       m.axial(c.iron, p, 0.111, 0.048)
       m.rod(c.rib, point(i, 0, 0.04), point(i, 0, 0.326), 0.033)
-      m.rod(c.nickel, point(i, -0.185, 0.334), point(i, -0.069, 0.334), 0.016)
-      m.rod(c.iron, point(i, -0.146, 0.334), point(i, -0.146, 0.054), 0.012)
+      m.rod(c.nickel, point(i, tray * 0.185, 0.334), point(i, tray * 0.069, 0.334), 0.016)
+      m.rod(c.iron, point(i, tray * 0.146, 0.334), point(i, tray * 0.146, 0.054), 0.012)
       if (i === 0 || i === count) {
-        const [x, y, z] = point(i, -0.056)
+        const [x, y, z] = point(i, tray * 0.056)
         m.round(c.casing, [x, y, z], [0.177, 0.246, 0.392])
         for (const u of [-1, 1]) m.axial(c.brass, [x, y + 0.071 * u, z], 0.017, 0.193)
-      } else if (i % 3 === 1) {
+      } else if (i % 3 === 1 && j < 3) {
         const [x, y, z] = p
         m.post(c.casing, x, y - 0.138, z, 0.089, 0.086)
         for (let k = 0; k < 4; k++)
@@ -69,8 +73,8 @@ export function doorTrim(m: Compartment) {
             p.pin(c.nickel, u * 0.331, h, 0.081, 0.114, 0.016, 6)
           }
       for (const k of [-1, 1])
-        m.post(c.rib, d.x + s * 0.078, floor(d.x), d.z + k * 0.732, 1.807, 0.035)
-      const y = floor(d.x)
+        m.post(c.rib, d.x + s * 0.078, floor(d.x + s * 0.078), d.z + k * 0.732, 1.807, 0.035)
+      const y = floor(d.x + s * 0.29)
       m.box(c.iron, [d.x + s * 0.29, y + 0.024, 0], [0.36, 0.029, 1.02])
       for (let k = -9; k <= 9; k++)
         m.box(c.nickel, [d.x + s * 0.29, y + 0.042, k * 0.052], [0.343, 0.014, 0.021])

@@ -1,3 +1,4 @@
+import { cabinOcclusion } from './shading.ts'
 import { services, lampGuard, doorTrim } from './services.ts'
 import * as T from 'three'
 import { Compartment, c } from './Compartment.ts'
@@ -47,15 +48,50 @@ export function createInterior() {
     lampGuard(m, bulb, x, y, z)
     lamps.push(new T.Vector3(x, y - 0.24, z))
   }
-  for (const x of [
-    -21.35, -18.91, -16.47, -13.44, -11, -8.56, -6.55, -4.29, -2.46, 0.26, 2.06, 4.47, 6.43, 8.26,
-    10.09, 11.92, 14.36, 16.8, 19.24, 20.46,
+  // Stagger task lights above the working sides, keep the aft/forward
+  // beams and both hatch axes free. Positions are estimated from P10–32.
+  for (const [x, z] of [
+    [-21.13, -0.16],
+    [-18.18, 0.15],
+    [-16.13, -0.21],
+    [-13.54, 0.227],
+    [-11.15, -0.24],
+    [-8.43, 0.05],
+    [-6.52, 0],
+    [-4.64, 0],
+    [-2.643, 0],
+    [-0.44, 0.215],
+    [0.48, -0.32],
+    [3.087, 0.245],
+    [4.56, 0.266],
+    [6.52, 0],
+    [8.11, 0],
+    [9.96, 0],
+    [11.81, 0],
+    [14.32, 0],
+    [17.27, 0],
+    [19.98, 0],
   ]) {
     const { centerY, radius } = pressureSection(x)!
-    const z = x === 2.06 ? -0.63 : 0
-    lamp(x, centerY + Math.sqrt((radius - 0.056) ** 2 - z * z), z)
+    const top = centerY + Math.sqrt((radius - 0.022) ** 2 - z * z)
+    const neck = x > 13 ? 0.075 : x < -7.75 ? 0.14 : 0.111
+    m.post(c.iron, x, top - neck, z, neck, 0.049)
+    lamp(x, top - neck, z)
   }
-  lamp(2.14, 3.028, -0.474)
+  lamp(2.06, 2.995, -0.465)
+  // Hooded local lights on the chart rail and the two receiving benches.
+  for (const [x, y, z] of [
+    [2.52, -0.402, -1.578],
+    [6.61, -0.381, 0.968],
+    [7.996, -0.381, 0.968],
+  ]) {
+    const s = Math.sign(z)
+    if (s > 0) m.post(c.iron, x, y, z + 0.221, 0.11, 0.018)
+    m.rod(c.iron, [x, y, z], [x, y, z + s * (s < 0 ? 0.142 : 0.221)], 0.018)
+    m.axial(c.casing, [x, y, z], 0.062, 0.279)
+    glass[roomAt(x)].axial(c.lamp, [x, y - 0.038, z], 0.035, 0.241)
+    lamps.push(new T.Vector3(x, y - 0.116, z - s * 0.053))
+  }
   const lenses = glass.map((parts) => {
     const batch = parts.batch()
     group.add(batch)
@@ -70,8 +106,10 @@ export function createInterior() {
     else dimmed.add(id)
     lenses[id].emissiveIntensity = dimmed.has(id) ? 0.045 : 1
   }
-  const lights = Array.from({ length: 5 }, () => new T.PointLight(0xffe1b1, 2.46, 3.85, 1.65))
-  group.add(m.batch(), new T.HemisphereLight(0xfff9ea, 0x7a7470, 0.86), ...lights)
+  const lights = Array.from({ length: 5 }, () => new T.PointLight(0xffe1b1, 2.46, 3.35, 2.04))
+  const shellBatch = m.batch()
+  group.userData.mask = cabinOcclusion([shellBatch, ...rooms])
+  group.add(shellBatch, new T.HemisphereLight(0xdce6ed, 0x958576, 0.403), ...lights)
   group.traverse((o) => o.layers.set(1))
   function illuminate(eye: T.Vector3) {
     const here = roomAt(eye.x)
@@ -84,12 +122,20 @@ export function createInterior() {
     lights.forEach((light, i) => {
       const { position, area } = bulbs[i]
       light.position.copy(position)
+      const task = position.y < -0.474
+      light.distance = task ? 1.32 : 3.35
       light.color.setHex(
-        [0xffedd5, 0xffe9cf, 0xffcd91, 0xffecca, 0xffd49e, 0xffe0b0, 0xffe3b7][area],
+        [0xffe7ca, 0xffeacd, 0xffd69e, 0xffe3bd, 0xffd7aa, 0xffe0b7, 0xffdeb7][area],
       )
       light.intensity =
-        (dimmed.has(area) ? 0.21 : [3.2, 3.55, 2.25, 3.18, 2.68, 2.92, 1.64][area]) *
-        (1 - T.MathUtils.smoothstep(eye.distanceTo(position), 3.2, 4.6))
+        (dimmed.has(area)
+          ? task
+            ? 0.038
+            : 0.33
+          : task
+            ? 0.38
+            : [2.85, 3.55, 1.83, 2.54, 1.96, 2.03, 1.21][area]) *
+        (1 - T.MathUtils.smoothstep(eye.distanceTo(position), 2.65, 3.52))
     })
   }
   return { group, doors, upper, lower, blocks: m.blocks, illuminate, toggleLight }

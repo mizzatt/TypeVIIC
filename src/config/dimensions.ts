@@ -225,11 +225,11 @@ export function section(x: number) {
 // Pressure frames and estimated local X of each opening. See docs/interior.md.
 // Positive Z is starboard. Door centres in the dished plates favour port.
 export const divisions = [
-  { frame: 16.5, x: -15.05, z: 0, dish: 0 },
-  { frame: 29, x: -7.48, z: 0, dish: 0 },
-  { frame: 39, x: -1.46, z: -0.32, dish: -0.32 },
-  { frame: 50.5, x: 5.43, z: -0.32, dish: 0.32 },
-  { frame: 63, x: 13.08, z: 0, dish: 0 },
+  { frame: 16.5, x: -15.1, z: 0, dish: 0 },
+  { frame: 29, x: -7.75, z: 0, dish: 0 },
+  { frame: 39, x: -1.65, z: -0.32, dish: -0.41 },
+  { frame: 50.5, x: 5.4, z: -0.32, dish: 0.42 },
+  { frame: 63, x: 13.2, z: 0, dish: 0 },
 ]
 export const passage = {
   round: 31.75 * 0.0254,
@@ -238,3 +238,20 @@ export const passage = {
   towerFloor: 0.62,
   skirt: 1.65,
 }
+
+// A 01015. See docs/phase-51/registration.md. Section guides are scaled
+// estimates, with the existing exterior as an upper bound on each radius.
+export const cabinSections = [
+  [-25.9, 1.18],
+  [-21.4, 1.68],
+  [-16.6, 2.01],
+  [-10.75, 2.19],
+  [-1.9, 2.35],
+  [5.7, 2.35],
+  [8.4, 2.245],
+  [17.35, 1.88],
+  [24.6, 1.48],
+]
+export const flats = [-2.29, -2.25, -1.96, -1.96, -1.89, -2.22]
+export const frames = { pitch: 23.5 * 0.0254, depth: 7.75 * 0.0254, bulb: 2.375 * 0.0254 }
+export const towerRadii = { side: 2.26, nose: 0.575, plate: 0.032 }

@@ -4,9 +4,11 @@ Original German engineering records govern the design in all phases. Check actua
 
 Follow a moving early wartime Type VIIC from the surface into deep water. Choose any of four operating modes, watch the boat change trim and orbit it throughout the passage. The 67.10 m exterior draws on 1941 U-570 evidence. The [historical record](HISTORICAL_REFERENCES.md) explains the reconstruction and its limits. Choose **Explore** to walk through the submarine or climb to the bridge. Press **L** inside to dim or restore the lights in your compartment. Instruments and machinery are static. Audio and scenarios remain future work.
 
-[Phase 5 reconstruction and historical evidence](docs/interior-reconstruction.md) · [22 before and after views](docs/phase-5/review.html) · [Phase 4 layout](docs/interior.md)
+**Phase 5.1 is awaiting visual review.** See the [interior audit](docs/phase-51/audit.md), [drawing overlays](docs/phase-51/overlay.html) and [39 comparisons and 21 visitor views](docs/phase-51/review.html). Open the HTML files locally after downloading the repository. The simulation and comparison viewer work offline. The overlay accepts original plan JPEGs or can request them from the archive.
 
-![View forward from the control room](docs/phase-5/after-start.jpg)
+[Phase 5 baseline](docs/interior-reconstruction.md) · [22 before and after views](docs/phase-5/review.html) · [Phase 4 layout](docs/interior.md)
+
+![View forward from the control room](docs/phase-51/after-start.jpg)
 
 ![Side and plan views with estimated pressure envelope and compartment divisions](docs/dimensions.svg)
 

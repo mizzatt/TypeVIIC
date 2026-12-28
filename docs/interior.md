@@ -1,5 +1,7 @@
 # Phase 4 · Walking through U 570
 
+> Historical snapshot. The [Phase 5.1 registration](phase-51/registration.md) and [audit](phase-51/audit.md) supersede the original stations, floor profile, tower curves and receiver order.
+
 [Open the 26-view gallery](phase-4/review.html) · [Dimension drawing](dimensions.svg) · [Controls](../README.md#explore) · [Camera settings](phase-4/views.json)
 
 ![Longitudinal section through the reconstructed rooms](phase-4/layout.jpg)

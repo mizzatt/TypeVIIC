@@ -1,11 +1,12 @@
+import { printed } from './print.ts'
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { Parts, type Point } from '../submarine/parts.ts'
 import type { Block, Level } from './layout.ts'
 
 export const c = {
-  enamel: 0xcccbb8,
-  rib: 0x92988b,
+  enamel: 0xb7b49e,
+  rib: 0x83867b,
   sage: 0x677c74,
   casing: 0x485f5b,
   iron: 0x343e40,
@@ -13,13 +14,13 @@ export const c = {
   nickel: 0xa6aaa2,
   brass: 0xb99859,
   deck: 0x737b78,
-  oak: 0x885738,
+  oak: 0x70432a,
   trim: 0x503526,
-  planks: 0x986c47,
+  planks: 0x885934,
   canvas: 0x99917e,
   linen: 0xd5cfb6,
   leather: 0x57372d,
-  lamp: 0xffe7bb,
+  lamp: 0xffdaa2,
   edge: 0xd9deb2,
   face: 0xe2ddc5,
   copper: 0xb1734e,
@@ -27,7 +28,11 @@ export const c = {
   rubber: 0x191917,
   glass: 0x243839,
   wool: 0x666a61,
-  red: 0x8b4133,
+  red: 0x813326,
+  casting: 0x43514d,
+  zinc: 0x747c79,
+  paper: 0xc6b995,
+  dial: 0xede1cb,
 }
 
 // Bake a small contact mask once from the same footprints that constrain walking.
@@ -55,10 +60,11 @@ function contacts(blocks: Block[]) {
 
 // Grain follows the local joinery. Keep sea fog and exterior shaders off this layer.
 function finish(color: number, mask?: T.DataTexture) {
-  const metal = [c.nickel, c.brass, c.deck, c.iron, c.copper].includes(color)
+  const metal = [c.nickel, c.brass, c.deck, c.iron, c.copper, c.zinc].includes(color)
   const timber = [c.oak, c.trim, c.planks].includes(color)
   const mat = new T.MeshStandardMaterial({
-    color,
+    color: color === c.dial || color === c.paper ? 0xffffff : color,
+    map: color === c.dial || color === c.paper ? printed(color === c.dial) : null,
     fog: false,
     side: T.DoubleSide,
     roughness:
@@ -71,9 +77,10 @@ function finish(color: number, mask?: T.DataTexture) {
             : [c.canvas, c.linen, c.wool].includes(color)
               ? 0.95
               : 0.625,
-    metalness: metal ? 0.46 : 0.08,
+    metalness: metal ? 0.54 : color === c.casting ? 0.27 : 0.035,
     emissive: color === c.lamp ? c.lamp : color === c.edge ? 0x393e26 : 0,
   })
+  if (mat.map) mat.addEventListener('dispose', () => mat.map?.dispose())
   const grain = timber
     ? `
     float a=p.z*96.+p.y*121.+sin(p.x*3.+p.y*11.)*1.67+sin(p.z*30.+p.x*4.)*.78;
@@ -96,22 +103,91 @@ function finish(color: number, mask?: T.DataTexture) {
     ? `float occlusion=texture2D(footprints,p.xz/vec2(51.2,4.8)+.5).r;
     diffuseColor.rgb*=mix(occlusion,1.,smoothstep(-1.87,-1.26,p.y));`
     : ''
-  mat.customProgramCacheKey = () => grain + shadow
+  const steel = [c.enamel, c.rib, c.casing, c.sage, c.casting, c.zinc, c.deck].includes(color)
+  const cloth = [c.wool, c.linen, c.canvas].includes(color)
+  const finishNoise = timber
+    ? `
+    float rings=sin(178.*(p.z+p.y)+4.*sin(p.x*1.7+p.z*11.)+sin(28.*p.y+p.x*7.));
+    relief+=.64*rings;
+    diffuseColor.rgb*=.915+.094*rings+.072*cloud;
+  `
+    : cloth
+      ? `
+    relief+=.5*cos(430.*p.x)*sin(520.*(p.z+p.y));
+    diffuseColor.rgb*=.91+.085*cloud;
+  `
+      : steel
+        ? `
+    float streak=cloud*.49+valueNoise(p.xz*31.+p.y*2.1)*.51;
+    diffuseColor.rgb*=.84+.15*streak+.075*grainFine;
+    relief*= ${color === c.casting ? '1.45' : '.63'};
+  `
+        : metal
+          ? `
+    diffuseColor.rgb*=.86+.17*cloud+.14*grainFine;
+    relief*=.36;
+  `
+          : 'relief*=.12;'
+  mat.customProgramCacheKey = () => grain + shadow + finishNoise + Boolean(mat.userData.field)
   mat.onBeforeCompile = (s) => {
     s.vertexShader =
       'varying vec3 p;\n' +
       s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\np=position;')
     if (mask) s.uniforms.footprints = { value: mask }
+    const field = mat.userData.field
+    if (field) s.uniforms.habitat = { value: field }
+    const shade = field
+      ? `
+      vec3 facing=normalize(localN)*(gl_FrontFacing?1.:-1.);
+      vec3 fieldUV=(p+vec3(26.,4.8,2.5)+.106*facing)/vec3(51.,8.,5.);
+      float occlusion3=texture(habitat,fieldUV).r;
+      diffuseColor.rgb*=mix(1.06,.32,smoothstep(.065,.58,occlusion3));
+    `
+      : ''
+    s.vertexShader =
+      'varying vec3 localN;\n' + s.vertexShader.replace('p=position;', 'p=position; localN=normal;')
     s.fragmentShader =
-      'uniform sampler2D footprints; varying vec3 p;\n' +
+      `uniform sampler2D footprints; varying vec3 p; varying vec3 localN;
+      uniform highp sampler3D habitat;
+      float hash21(vec2 p){
+        vec3 q=fract(p.xyx*vec3(.1031,.103,.0973));
+        q+=dot(q,q.yzx+33.33);
+        return fract((q.x+q.y)*q.z);
+      }
+      float valueNoise(vec2 uv){
+        vec2 a=floor(uv),b=fract(uv); b=b*b*(3.-2.*b);
+        return mix(mix(hash21(a),hash21(a+vec2(1,0)),b.x),mix(hash21(a+vec2(0,1)),hash21(a+1.),b.x),b.y);
+      }
+      ` +
       s.fragmentShader.replace(
         '#include <color_fragment>',
         `#include <color_fragment>
-      diffuseColor.rgb*=.96+.065*fract(sin(dot(floor(p*490.),vec3(.172,4.25,1.77)))*1635.);
+      vec2 uvFinish=p.xy+vec2(.62,-.87)*p.z;
+      float cloud=valueNoise(uvFinish*5.)*.65+valueNoise(uvFinish*24.)*.35;
+      float grainFine=valueNoise(uvFinish*264.);
+      float relief=grainFine+.52*valueNoise(uvFinish*74.);
+      ${finishNoise}
+      ${shade}
       float patina=sin(9.*p.x+4.*sin(p.z*9.))*cos(12.*p.y+sin(24.*p.z));
       diffuseColor.rgb*=.965+.045*patina;
       ${shadow}
       ${grain}`,
+      )
+    s.fragmentShader = s.fragmentShader
+      .replace(
+        '#include <roughnessmap_fragment>',
+        `
+      #include <roughnessmap_fragment>
+      roughnessFactor=clamp(roughnessFactor+.14*(cloud-.5)+.12*(grainFine-.5),.12,.98);
+    `,
+      )
+      .replace(
+        '#include <normal_fragment_maps>',
+        `
+      #include <normal_fragment_maps>
+      vec3 slope=vec3(dFdx(relief),dFdy(relief),0.);
+      normal=normalize(normal-.076*(slope-dot(normal,slope)*normal));
+    `,
       )
   }
   return mat
@@ -126,10 +202,14 @@ export class Compartment extends Parts {
     this.add(color, new RoundedBoxGeometry(...size, 1, r), at)
   }
   axial(color: number, at: Point, r: number, length: number) {
-    this.add(color, new T.CylinderGeometry(r, r, length, 32).rotateZ(Math.PI / 2), at)
+    this.add(
+      color,
+      new T.CylinderGeometry(r, r, length, r > 0.2 ? 56 : 28).rotateZ(Math.PI / 2),
+      at,
+    )
   }
   rim(color: number, at: Point, r: number, tube: number) {
-    this.add(color, new T.TorusGeometry(r, tube, 8, 40).rotateY(Math.PI / 2), at)
+    this.add(color, new T.TorusGeometry(r, tube, 10, 56).rotateY(Math.PI / 2), at)
   }
   batch() {
     const map = this.blocks.length ? contacts(this.blocks) : undefined

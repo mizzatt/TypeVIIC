@@ -1,0 +1,338 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>U 570 • Interior review</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:2vh 4vw;max-width:1220px;background:#10191c;color:#ede9de;font:16px/1.5 system-ui}header,nav,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}b,output{color:#e8bc77;font:600 13px monospace;letter-spacing:.14em}button,select{border:1px solid #496063;border-radius:6px;padding:.56em;background:#19292d;color:inherit;font:inherit;cursor:pointer;max-width:100%}button:hover{background:#345158}h2{font:normal 1.7em Georgia;margin:.55em 0}p{margin:.45em 0;color:#c4cfcf}figure{margin:0;aspect-ratio:16/9;position:relative;background:#050709;overflow:hidden}img{position:absolute;width:100%;height:100%;object-fit:contain}i{position:absolute;height:100%;width:2px;background:white;left:50%}input{flex:1;accent-color:#efbd75;cursor:ew-resize}footer{margin-top:12px}small{color:#93b6b3}nav{gap:6px}section{max-width:calc(140vh - 300px);margin:auto;min-width:min(100%,600px)}
+</style>
+<header><b>U 570 &nbsp; / &nbsp; INTERIOR REVIEW</b><nav><button onclick="show(index-1)" aria-label="Previous view">←</button><select aria-label="View" id="menu" onchange="show(this.selectedIndex)"></select><button onclick="show(index+1)" aria-label="Next view">→</button></nav></header>
+<section><h2></h2><figure><img id="newer" alt="Phase 5.1"><img id="older" alt="Phase 5"><i></i></figure>
+<footer><button onclick="split(100)">Phase 5</button><input aria-label="Comparison divider" type=range oninput="split(value)"><button onclick="split(0)">Phase 5.1</button></footer>
+<p></p><output></output> <small> &nbsp; 39 matched comparisons · 21 walkthrough views · Use ← and → to browse</small></section>
+<script>
+const rows=[
+  [
+    "start",
+    "Control room",
+    "P17–22 · View forward around the after periscope well."
+  ],
+  [
+    "panel",
+    "Hydroplane panel",
+    "P19 and Graph · Two wheels with stepped bosses beneath separate instrument groups. Gauge scales are illustrative."
+  ],
+  [
+    "chart",
+    "Chart surface",
+    "Graph chart watch · Working light, storage, rule and original illustrative chart."
+  ],
+  [
+    "door",
+    "Forward round hatch",
+    "US inspection II.B · Circular throat and reinforced return to the shell."
+  ],
+  [
+    "ladder",
+    "Lower transfer",
+    "G and P17 · The ladder runs up the starboard edge of the trunk."
+  ],
+  [
+    "rim",
+    "Up the trunk",
+    "M A.II · Look past the coaming to the closed upper face. The rung pitch is estimated."
+  ],
+  [
+    "tower-aft",
+    "Tower station",
+    "P7 and P9 · The seat and aft optical station share the small rear curve."
+  ],
+  [
+    "tower-up",
+    "Upper hatch",
+    "M A.II and P9 · The forward dial bank sits beyond the ladder."
+  ],
+  [
+    "captain",
+    "Captain’s desk",
+    "P16 · Single transom, drawers and overhead lockers. Loose objects are inferred."
+  ],
+  [
+    "radio",
+    "Wireless bench",
+    "G Funk and British wireless survey · Corrected to the after booth. The precise equipment faces are unresolved."
+  ],
+  [
+    "wireless",
+    "Listening bench",
+    "G Horch and frame 55 · The second booth is forward. No operational equipment."
+  ],
+  [
+    "wardroom",
+    "Wardroom",
+    "P15 · Day seat opposite a two-tier berth."
+  ],
+  [
+    "chiefs",
+    "Chiefs’ space",
+    "P14 · Compare the short partitions and bundled bedding with the three-tier arrangement aft."
+  ],
+  [
+    "forward",
+    "Bow room",
+    "G frame 70 and P10 · Compare the height of the flat with the two closed pairs."
+  ],
+  [
+    "end",
+    "Closed bow housings",
+    "G and US inspection · The lower rims now clear the timber flat. Details of the locking bars are inferred."
+  ],
+  [
+    "passage",
+    "After passage",
+    "G · Port offset and visible sill beneath the shut control hatch."
+  ],
+  [
+    "bunks",
+    "Petty officers",
+    "P23–24 · Three tiers beneath the ductwork."
+  ],
+  [
+    "galley",
+    "Galley",
+    "M Hot Plates and P23–24 · Three hotplates, boiler and utensils across from the sanitary partition."
+  ],
+  [
+    "sink",
+    "Worktop",
+    "The sink is recessed into a split counter. The exact tap and utensils are estimates."
+  ],
+  [
+    "engines",
+    "Diesel aisle",
+    "P25–29 · Six heads per bank, individual castings, external lines and grates."
+  ],
+  [
+    "board",
+    "Diesel instruments",
+    "P26 · One high board across the front of the room."
+  ],
+  [
+    "blower",
+    "Clutch end",
+    "P28 · Closed lobed housing, elbow and coupling. Casting profile is provisional."
+  ],
+  [
+    "motors",
+    "Electric room",
+    "G 14 and Graph · Compare the low armatures and the overhanging curved covers."
+  ],
+  [
+    "stern",
+    "Main switches",
+    "Graph motor controls · Insulated grips and shield straps replace a rectangular grid."
+  ],
+  [
+    "aft",
+    "Aft auxiliaries",
+    "G frame 6 and P30–33 · Opposed assembly to starboard, stowed wheel to port."
+  ],
+  [
+    "eyecontrol",
+    "Control room · High",
+    "P17–22 · Fixed Phase 5 eye coordinates. Select the walkthrough views for current floor-relative heights."
+  ],
+  [
+    "lowcontrol",
+    "Control room · Low",
+    "P17–22 · Fixed Phase 5 eye coordinates. Select the walkthrough views for current floor-relative heights."
+  ],
+  [
+    "eyeupper",
+    "Enclosed tower · High",
+    "P7, P9 · Fixed Phase 5 eye coordinates. Select the walkthrough views for current floor-relative heights."
+  ],
+  [
+    "lowupper",
+    "Enclosed tower · Low",
+    "P7, P9 · Fixed Phase 5 eye coordinates. Select the walkthrough views for current floor-relative heights."
+  ],
+  [
+    "eyeward",
+    "Forward quarters · High",
+    "P14–16 · Fixed Phase 5 eye coordinates. Select the walkthrough views for current floor-relative heights."
+  ],
+  [
+    "lowward",
+    "Forward quarters · Low",
+    "P14–16 · Fixed Phase 5 eye coordinates. Select the walkthrough views for current floor-relative heights."
+  ],
+  [
+    "eyefore",
+    "Bow · High",
+    "P10 · Fixed Phase 5 eye coordinates. Select the walkthrough views for current floor-relative heights."
+  ],
+  [
+    "lowfore",
+    "Bow · Low",
+    "P10 · Fixed Phase 5 eye coordinates. Select the walkthrough views for current floor-relative heights."
+  ],
+  [
+    "eyeaftberth",
+    "Aft berths · High",
+    "P23–24 · Fixed Phase 5 eye coordinates. Select the walkthrough views for current floor-relative heights."
+  ],
+  [
+    "lowaftberth",
+    "Aft berths · Low",
+    "P23–24 · Fixed Phase 5 eye coordinates. Select the walkthrough views for current floor-relative heights."
+  ],
+  [
+    "eyeengine",
+    "Diesels · High",
+    "P25–29 · Fixed Phase 5 eye coordinates. Select the walkthrough views for current floor-relative heights."
+  ],
+  [
+    "lowengine",
+    "Diesels · Low",
+    "P25–29 · Fixed Phase 5 eye coordinates. Select the walkthrough views for current floor-relative heights."
+  ],
+  [
+    "eyeelectric",
+    "Motors · High",
+    "P30–33 · Fixed Phase 5 eye coordinates. Select the walkthrough views for current floor-relative heights."
+  ],
+  [
+    "lowelectric",
+    "Motors · Low",
+    "P30–33 · Fixed Phase 5 eye coordinates. Select the walkthrough views for current floor-relative heights."
+  ],
+  [
+    "walk-welcome",
+    "Starting position",
+    "Application camera · Phase 5.1 only. Sampled during browser traversal or depth testing."
+  ],
+  [
+    "walk-dim",
+    "Lights dimmed",
+    "Application camera · Phase 5.1 only. Sampled during browser traversal or depth testing."
+  ],
+  [
+    "walk-enclosed",
+    "Tower landing",
+    "Application camera · Phase 5.1 only. Sampled during browser traversal or depth testing."
+  ],
+  [
+    "walk-bridge",
+    "Open bridge",
+    "Application camera · Phase 5.1 only. Sampled during browser traversal or depth testing."
+  ],
+  [
+    "walk-deck",
+    "Main deck",
+    "Application camera · Phase 5.1 only. Sampled during browser traversal or depth testing."
+  ],
+  [
+    "walk-submerged",
+    "Submerged",
+    "Application camera · Phase 5.1 only. Sampled during browser traversal or depth testing."
+  ],
+  [
+    "walk-attack",
+    "Tower observation",
+    "Application camera · Phase 5.1 only. Sampled during browser traversal or depth testing."
+  ],
+  [
+    "walk-search",
+    "Control observation",
+    "Application camera · Phase 5.1 only. Sampled during browser traversal or depth testing."
+  ],
+  [
+    "walk-door",
+    "At the round hatch",
+    "Application camera · Phase 5.1 only. Sampled during browser traversal or depth testing."
+  ],
+  [
+    "walk-ward",
+    "Forward quarters",
+    "Application camera · Phase 5.1 only. Sampled during browser traversal or depth testing."
+  ],
+  [
+    "walk-wardlow",
+    "Forward quarters · low",
+    "Application camera · Phase 5.1 only. Sampled during browser traversal or depth testing."
+  ],
+  [
+    "walk-bow",
+    "Forward room",
+    "Application camera · Phase 5.1 only. Sampled during browser traversal or depth testing."
+  ],
+  [
+    "walk-bowlow",
+    "Forward room · low",
+    "Application camera · Phase 5.1 only. Sampled during browser traversal or depth testing."
+  ],
+  [
+    "walk-housings",
+    "Limit of travel",
+    "Application camera · Phase 5.1 only. Sampled during browser traversal or depth testing."
+  ],
+  [
+    "walk-walk0",
+    "Aft quarters",
+    "Application camera · Phase 5.1 only. Sampled during browser traversal or depth testing."
+  ],
+  [
+    "walk-low0",
+    "Aft quarters · low",
+    "Application camera · Phase 5.1 only. Sampled during browser traversal or depth testing."
+  ],
+  [
+    "walk-walk1",
+    "Engine room",
+    "Application camera · Phase 5.1 only. Sampled during browser traversal or depth testing."
+  ],
+  [
+    "walk-low1",
+    "Engine room · low",
+    "Application camera · Phase 5.1 only. Sampled during browser traversal or depth testing."
+  ],
+  [
+    "walk-walk2",
+    "Motor room",
+    "Application camera · Phase 5.1 only. Sampled during browser traversal or depth testing."
+  ],
+  [
+    "walk-low2",
+    "Motor room · low",
+    "Application camera · Phase 5.1 only. Sampled during browser traversal or depth testing."
+  ],
+  [
+    "walk-deep",
+    "Deep running",
+    "Application camera · Phase 5.1 only. Sampled during browser traversal or depth testing."
+  ]
+]
+const files={}
+const path=k=>files[k+'.jpg']||k+'.jpg'
+let index=0
+const bar=document.querySelector('input'),rule=document.querySelector('i')
+rows.forEach(([k,n],i)=>menu.add(new Option(String(i+1).padStart(2,'0')+'   '+n)))
+function split(v){
+ bar.value=v
+ rule.style.left=v+'%'
+ older.style.clipPath='inset(0 '+(100-v)+'% 0 0)'
+}
+function show(i){
+ index=(i+rows.length)%rows.length
+ const [key,name,note]=rows[index],single=key.startsWith('walk-')
+ menu.selectedIndex=index
+ document.querySelector('h2').textContent=name
+ document.querySelector('p').textContent=note
+ document.querySelector('output').textContent=(index+1)+' / '+rows.length
+ document.querySelector('footer').style.display=single?'none':'flex'
+ newer.src=path(single?key:'after-'+key)
+ older.hidden=rule.hidden=single
+ if(!single)older.src=path('before-'+key)
+ split(50)
+}
+onkeydown=e=>{if(e.target.matches('select,input'))return;if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1)}
+show(0)
+</script></html>
