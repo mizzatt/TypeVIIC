@@ -79,12 +79,13 @@ See [Phase 3 evidence and limitations](docs/phase-3.md). Check frame times on de
 - [x] Implement climbing and descent on both sides, including a crouched transfer under the top rail. Check camera paths on both sides. Keep actual reach, hinges and clearances provisional.
 - [x] Add a basic observation camera tied to the scope head and preserve the visitor's position when returning to the interior.
 
-## Phase 5 · Detailed interior modelling and equipment interaction — next
+## Phase 5 · Detailed interior modelling and equipment interaction — first reconstruction implemented
 
-- [ ] Verify floor breaks, frame spacing, coamings, hinge directions, accommodation lining and cabin boundaries before refining each room. Preserve both ladder transfers and the five clear passages.
-
-- [ ] Refine individual compartments, furnishings, equipment and lighting from documented references.
-- [ ] Provide interactive hatches, ladders, lights and equipment throughout the connected interior.
+- [x] Refine all six rooms and enclosed tower using the [compartment evidence review](docs/interior-reconstruction.md). Compare the [22 paired views](docs/phase-5/review.html).
+- [x] Add guarded lights, local dimming, differentiated finishes, services, furnishings, closed equipment and static machinery. Retain doors, ladders, optics and camera handoffs.
+- [x] Separate body and eye height. Check access with the provisional 1.7272 m visitor, crouch and forward headroom.
+- [ ] Seek German medical criteria, yard installation dimensions, cabin linings, watch-state photos, radio faces and paint schedules. Resolve door handing, coamings, frame stations and the 60/63 discrepancy.
+- [ ] Revisit ordinary storage and furnishing interactions once travel and clearances are established. Profile real GPUs with all doors open. Keep military equipment inert.
 
 ## Phase 6 · Audio, machinery animation and atmosphere
 

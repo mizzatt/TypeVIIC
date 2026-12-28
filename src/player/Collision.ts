@@ -1,3 +1,4 @@
+import { firstPerson } from '../config/settings.ts'
 import { boat, section } from '../config/dimensions.ts'
 import { type Block, type Level, floor, openings, pressureSection } from '../interior/layout.ts'
 
@@ -56,7 +57,8 @@ export class Collision {
       if (x < -21.69 || x > 20.735) return false
       const s = pressureSection(x)!
       if (side > Math.min(1.54, s.radius - 0.53)) return false
-      const dy = floor(x) + (crouched ? 1.19 : 1.712) - s.centerY
+      const dy =
+        floor(x) + (crouched ? firstPerson.crouchedHeight : firstPerson.standingHeight) - s.centerY
       if (Math.hypot(side + radius, dy) > s.radius - 0.18) return false
       for (const [i, d] of openings.entries()) {
         const dx = x - d.x,

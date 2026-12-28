@@ -2,11 +2,11 @@
 
 Original German engineering records govern the design in all phases. Check actual construction against dated U 570 evidence. Apply the [permanent evidence order](HISTORICAL_REFERENCES.md#permanent-evidence-order) and [revisit earlier decisions](docs/evidence-review.md) as stronger sources emerge.
 
-Follow a moving early wartime Type VIIC from the surface into deep water. Choose any of four operating modes, watch the boat change trim and orbit it throughout the passage. The 67.10 m exterior draws on 1941 U-570 evidence. The [historical record](HISTORICAL_REFERENCES.md) explains the reconstruction and its limits. Choose **Explore** to walk through the submarine or climb to the bridge. Audio, scenarios and detailed equipment remain future work.
+Follow a moving early wartime Type VIIC from the surface into deep water. Choose any of four operating modes, watch the boat change trim and orbit it throughout the passage. The 67.10 m exterior draws on 1941 U-570 evidence. The [historical record](HISTORICAL_REFERENCES.md) explains the reconstruction and its limits. Choose **Explore** to walk through the submarine or climb to the bridge. Press **L** inside to dim or restore the lights in your compartment. Instruments and machinery are static. Audio and scenarios remain future work.
 
-[See the Phase 4 interior study and walkthrough](docs/interior.md) · [Open the screenshot gallery](docs/phase-4/review.html)
+[Phase 5 reconstruction and historical evidence](docs/interior-reconstruction.md) · [22 before and after views](docs/phase-5/review.html) · [Phase 4 layout](docs/interior.md)
 
-![View forward from the control room](docs/phase-4/start.jpg)
+![View forward from the control room](docs/phase-5/after-start.jpg)
 
 ![Side and plan views with estimated pressure envelope and compartment divisions](docs/dimensions.svg)
 
@@ -43,6 +43,7 @@ Open the local URL printed by Vite, usually <http://localhost:5173>. Leave the t
 | --- | --- |
 | Enter or leave first person | Explore / Orbit button or V. Your position is saved during the session. |
 | Walk and look | WASD, then click the scene for mouse look. Escape releases the mouse. Drag to look if capture is unavailable. |
+| Dim or restore local lighting | L inside the boat. The enclosed tower has its own setting. |
 | Crouch or stand | Tap Ctrl or C. Release Ctrl before pressing W to avoid the browser shortcut. |
 | Use a door, climb or use a raised scope | E at the prompt |
 | Orbit | Drag with the left mouse button |
@@ -89,6 +90,8 @@ Tests use Node's built-in runner on Node 24. They include propeller rotation, ae
 For a single offline file, run `npm run portable` and open `dist/TypeVIIC.html` in the browser. This version includes the compiled script, styles and licence notices inline.
 
 ### Browser checklist
+
+- Dim control, enter the tower and return. Check that only control stays dim until L is pressed again. Walk under the bow beams standing and crouched. Check that opening each door reveals the next space without any missing furnishings.
 
 - Try both routes above, each round door standing and crouched, the ladder in both directions, both sides of the deck, and switching cameras midway. Verify the visitor stays aboard at depth, the scene stays dry and either response to the return prompt works.
 - Try E at each station with the matching scope raised and with it lowered. Verify the view returns to the same location.

@@ -50,6 +50,8 @@ export const firstPerson = {
   sensitivity: 0.00235,
   walkSpeed: 1.64,
   crouchSpeed: 0.91,
+  standingHeight: 1.7272,
+  crouchedHeight: 1.19,
   standingEye: 1.562,
   crouchedEye: 1.078,
 }

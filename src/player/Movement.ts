@@ -59,6 +59,10 @@ export class Movement {
     const door = openings[nearOpening(this.pose, 0.52)]
     if (door && !door.round && Math.abs(z - door.z) < 0.48)
       h = Math.min(h, 1.28 + 0.29 * smooth((Math.abs(door.x - x) - 0.235) / 0.285))
+    // Beneath the forward overhead gear allow for the caged lamps,
+    // the slight rise of the covers and the falling crown near the bow.
+    if (level === 'hull' && x > 13.35)
+      h = Math.min(h, settings.standingEye - 0.143 * smooth((x - 13.35) / 0.65))
     const y = floor(x, level) + h
     this.eye.set(x, MathUtils.damp(this.eye.y, y, 21, dt), z)
   }
