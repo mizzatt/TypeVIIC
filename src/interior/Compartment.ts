@@ -142,7 +142,9 @@ function finish(color: number, mask?: T.DataTexture) {
   `
     : cloth
       ? `
-    relief+=.5*cos(430.*p.x)*sin(520.*(p.z+p.y));
+    float weave=cos(430.*p.x)*sin(520.*(p.z+p.y));
+    relief+=.5*weave;
+    if(p.x>5.4) diffuseColor.rgb*=.98+.074*weave+.08*(grainFine-.5);
     diffuseColor.rgb*=.91+.085*cloud;
   `
       : steel

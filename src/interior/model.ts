@@ -88,6 +88,15 @@ export function createInterior() {
     lamp(x, -0.647, z)
   }
   lamp(2.06, 2.995, -0.465)
+  function hood(x: number, y: number, z: number, length: number) {
+    const shade = new T.CylinderGeometry(0.054, 0.054, length, 24, 1, true, -0.27, Math.PI + 0.54)
+    m.add(c.casting, shade.rotateZ(Math.PI / 2), [x, y, z])
+    for (const t of [-1, 1]) {
+      m.axial(c.iron, [x + t * (length / 2 - 0.005), y, z], 0.055, 0.012)
+      m.axial(c.brass, [x + t * (length / 2 + 0.002), y, z], 0.016, 0.005)
+    }
+    glass[4].axial(c.lamp, [x, y - 0.017, z], 0.032, length - 0.018)
+  }
   // Hooded local lights on the chart rail and the two receiving benches.
   for (const [x, y, z] of [
     [2.52, -0.402, -1.578],
@@ -95,10 +104,13 @@ export function createInterior() {
     [7.928, -0.42, 0.749],
   ]) {
     const s = Math.sign(z)
-    if (s > 0) m.post(c.iron, x, y, z + 0.221, 0.11, 0.018)
+    if (s > 0) m.post(c.iron, x, y, z + 0.221, 0.105, 0.018)
     m.rod(c.iron, [x, y, z], [x, y, z + s * (s < 0 ? 0.142 : 0.221)], 0.018)
-    m.axial(c.casing, [x, y, z], 0.062, 0.279)
-    glass[roomAt(x)].axial(c.lamp, [x, y - 0.038, z], 0.035, 0.241)
+    if (s > 0) hood(x, y, z, 0.279)
+    else {
+      m.axial(c.casing, [x, y, z], 0.062, 0.279)
+      glass[roomAt(x)].axial(c.lamp, [x, y - 0.038, z], 0.035, 0.241)
+    }
     lamps.push(new T.Vector3(x, y - 0.116, z - s * 0.053))
   }
   for (const [x, z] of [
@@ -107,10 +119,9 @@ export function createInterior() {
     [11.56, -0.874],
     [12.801, 0.03],
   ]) {
-    const y = z > 0 ? -0.215 : -0.425
-    m.post(c.iron, x, y, z, z > 0 ? 0.355 : 0.188, 0.016)
-    m.axial(c.casting, [x, y, z], 0.051, 0.231)
-    glass[4].axial(c.lamp, [x, y - 0.033, z], 0.034, 0.211)
+    const y = z > 0 ? -0.125 : -0.425
+    m.post(c.iron, x, y, z, z > 0 ? 0.265 : 0.188, 0.016)
+    hood(x, y, z, 0.231)
     lamps.push(new T.Vector3(x, y - 0.135, z))
   }
   const lenses = glass.map((parts) => {
@@ -140,6 +151,8 @@ export function createInterior() {
     while (forward < doors.length && doors[forward].rotation.y !== 0) forward++
     rooms.forEach((room, i) => (room.visible = i >= aft && i <= forward))
     bulbs.sort((a, b) => a.position.distanceToSquared(eye) - b.position.distanceToSquared(eye))
+    // Ease distant forward lamps out before the nearest-five budget swaps them.
+    const cutoff = eye.distanceTo(bulbs[lights.length].position)
     lights.forEach((light, i) => {
       const { position, area } = bulbs[i]
       light.position.copy(position)
@@ -168,7 +181,10 @@ export function createInterior() {
                 position.x > 20 ? 2.96 : position.x > 17 ? 1.86 : 2.34,
                 1.21,
               ][area]) *
-        (1 - T.MathUtils.smoothstep(eye.distanceTo(position), 2.65, 3.52))
+        (1 - T.MathUtils.smoothstep(eye.distanceTo(position), 2.65, 3.52)) *
+        (area === 4 || area === 5
+          ? T.MathUtils.smoothstep(cutoff - eye.distanceTo(position), 0, 0.23)
+          : 1)
     })
   }
   return { group, doors, upper, lower, blocks: m.blocks, illuminate, toggleLight }

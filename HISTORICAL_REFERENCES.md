@@ -194,3 +194,7 @@ Use the [registration measurements](docs/phase-51/registration.md), [assembly ev
 ### Phase 5.1B · Forward accommodation and communications
 
 [Registration and discrepancies](docs/phase-51b/registration.md) · [Component register and photographic comparisons](docs/phase-51b/audit.md) · [Plan overlay](docs/phase-51b/overlay.html). Use A 01015, section 55, German manual A.II and A.V and the British compartments table for boundaries and identity. US photos 14–16 govern visible furniture. Compare W/T and underwater equipment inventories separately. The close receiver photograph is labelled E 381 H. The shipboard E 381 S photographs and the U 505 comparative instrument are different evidence. Do not promote those comparisons to exact U 570 installations.
+
+### Phase 5.1C · Forward fitting clearances
+
+[Component review and uncertainties](docs/phase-51c/audit.md) · [Matched views](docs/phase-51c/review.html). Keep the [room 5 registration](docs/phase-51b/registration.md) and [bow registration](docs/phase-51a/registration.md). German A 01015 locates the port sanitary bay and separate provision store. The manual supports the pump and toilet. Neither establishes this privacy treatment. Carry the entrance rail, gathered cloth, lamp apertures, pipe branches and packing as reconstructions. No new external assets.

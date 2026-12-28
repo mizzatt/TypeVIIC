@@ -54,7 +54,7 @@ export function crate(m: Compartment, x: number, y: number, z: number, contents:
   } else if (contents === 1) {
     m.box(c.trim, [x, y + 0.076, z], [0.38, 0.107, 0.322])
     for (let j = -1; j <= 1; j++)
-      for (let k = -1; k <= 1; k++) tin(m, x + 0.119 * j, y + 0.129, z + 0.117 * k, j + 4 + k)
+      for (let k = -1; k <= 1; k++) tin(m, x + 0.116 * j, y + 0.129, z + 0.108 * k, j + 4 + k)
   } else {
     for (let j = 0; j < 3; j++)
       for (let k = 0; k < 3; k++)
@@ -63,13 +63,13 @@ export function crate(m: Compartment, x: number, y: number, z: number, contents:
           m.add(
             n % 3 ? c.skin : c.straw,
             new T.IcosahedronGeometry(0.052, 1)
-              .scale(1.24, 1, 1.03)
+              .scale(1.096, 1, 1.01)
               .rotateY(n)
               .rotateX(0.37 * n),
             [
-              x + (j - 1) * 0.135 + 0.009 * Math.sin(n),
-              y + 0.079 + a * 0.097 + 0.009 * Math.cos(n * 1.5),
-              z + (k - 1) * 0.119,
+              x + (j - 1) * 0.128 + 0.003 * Math.sin(n),
+              y + 0.076 + a * 0.101 + 0.002 * Math.cos(n * 1.5),
+              z + (k - 1) * 0.109,
             ],
           )
         }
@@ -146,9 +146,10 @@ export function provisions(m: Compartment) {
         m.post(c.iron, x + a * 0.221, -2.395, z - s * 0.196, 0.202, 0.023)
         m.post(c.iron, x + a * 0.221, -2.236, z + s * 0.194, 0.044, 0.023)
       }
-      const top = x < 14 ? -1.645 : -1.912
+      const pitch = 0.272 // top of binding on closed crate
+      const top = -2.174 + (x < 14 ? 2 : 1) * pitch
       crate(m, x, -2.174, z, 0)
-      if (x < 14) crate(m, x, -1.907, z, 0)
+      if (x < 14) crate(m, x, -2.174 + pitch, z, 0)
       crate(m, x, top, z, s > 0 ? 2 : 1)
       for (const a of sides) {
         m.post(c.casing, x + a * 0.263, -2.195, z - s * 0.232, top + 2.542, 0.016)
@@ -159,7 +160,7 @@ export function provisions(m: Compartment) {
       for (let k = 0; k < 4; k++)
         cured(m, 13.572 + k * 0.119, s * 0.898, 0.364 + 0.067 * Math.cos(2 * k), k)
     // Stowed tins on a tray behind the inboard edge of the lower tier.
-    for (const x of s < 0 ? [14.61, 18.557] : [16.671, 19.32]) {
+    for (const x of s < 0 ? [14.717, 18.557] : [16.671, 19.28]) {
       m.box(c.oak, [x, -2.217, s * 0.865], [0.722, 0.035, 0.394])
       for (const a of sides) m.post(c.casing, x + a * 0.299, -2.336, s * 0.88, 0.128, 0.021)
       for (let i = 0; i < 5; i++) tin(m, x + (i - 2) * 0.13, -2.199, s * 0.769, i)

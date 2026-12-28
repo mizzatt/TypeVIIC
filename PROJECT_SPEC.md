@@ -146,3 +146,7 @@ A clean checkout must install, type-check, test and build. Follow the README bro
 ### Historical acceptance for the whole vessel
 
 Apply the existing evidence hierarchy retrospectively and in every future phase. Suitable original German construction drawings govern visible geometry. Equipment and installation sheets govern shape, scale, placement and mounts. Register sections and plans to the vessel datum before modelling. Audit inherited dimensions, including prototype values. Correct existing work where better evidence contradicts it. Keep a record of measured dimensions, scaled readings, overlays, discrepancies and the resulting changes. Inspect matching close and visitor views. Citations and passing tests alone cannot demonstrate compliance. Use assumptions only after a reasonable search for suitable evidence. Record every significant uncertainty, inaccessible source and unresolved visual issue. Resolve correctable historical errors and visible defects before declaring completion. Phase 5 remains incomplete pending the owner's visual acceptance.
+
+### Phase 5.1C · Forward review
+
+Keep the [forward interior review](docs/phase-51c/audit.md) with the two compartment registrations. Preserve full privacy coverage in the developed cloth, the offset round-hatch approach, the forward door swing and the separate store. Treat the curtain and equipment details as static reconstructions. Await the owner's review of both spaces before starting the central control room.

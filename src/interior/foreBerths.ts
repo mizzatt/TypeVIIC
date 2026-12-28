@@ -1,5 +1,4 @@
 import * as T from 'three'
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { foreRoom as f } from '../config/dimensions.ts'
 import type { Point } from '../submarine/parts.ts'
 import { Compartment, c } from './Compartment.ts'
@@ -12,23 +11,48 @@ const sides = [-1, 1]
 // seam direction deterministically so that returning to a berth is stable.
 export function pad(m: Compartment, color: number, at: Point, size: Point, seed: number) {
   const [l, h, w] = size
-  const g = new RoundedBoxGeometry(l, h, w, 4, Math.min(0.053, h * 0.47))
-  const p = g.attributes.position
+  const pillow = l < 0.41 && h > 0.11
+  // Even sampling across the face as well as the turn at the sewn edge.
+  const n = Math.ceil(14 * l) + 8
+  const g = new T.BoxGeometry(l, h, w, n, 4, 12)
+  const p = g.attributes.position,
+    r = Math.min(0.045, h * 0.45)
+  const point = new T.Vector3(),
+    inside = new T.Vector3()
+  const limit = new T.Vector3(l / 2 - r, h / 2 - r, w / 2 - r)
+  const low = limit.clone().negate()
   for (let i = 0; i < p.count; i++) {
-    const x = p.getX(i),
-      y = p.getY(i),
-      z = p.getZ(i)
-    const fold = 0.012 * Math.sin(27 * x + seed + 9 * z) + 0.006 * Math.sin(76 * z + seed + 5 * x)
-    const top = Math.max(0, (2 * y) / h)
+    point.fromBufferAttribute(p, i)
+    inside.copy(point).clamp(low, limit)
+    point.sub(inside).setLength(r).add(inside)
+    const { x, y, z } = point,
+      u = (2 * x) / l,
+      v = (2 * z) / w,
+      t = 0.5 + y / h
+    const crown = (1 - u ** 4) * (1 - v ** 4)
+    const crease = Math.sin(24 * x + seed + 6 * z) + 0.51 * Math.sin(44 * z + 11 * x - seed)
     p.setXYZ(
       i,
-      x + 0.009 * Math.cos(18 * z + seed),
-      y + top * (fold + 0.043 * h * Math.cos(11 * x)),
-      z + 0.006 * Math.sin(x * 24 + seed),
+      x + 0.004 * Math.cos(18 * z + seed),
+      y +
+        t *
+          ((pillow ? 0.028 : 0.004) * crown +
+            (pillow ? 0.009 : 0.004) * crease -
+            (pillow ? 0.039 : 0.005) * (1 - crown)),
+      z + 0.005 * Math.sin(x * 24 + seed),
     )
   }
   g.computeVertexNormals()
   m.add(color, g, at)
+  const edge = Array.from({ length: n + 1 }, (_, i) => {
+    const x = (i / n - 0.5) * (l - 2 * r)
+    return new T.Vector3(
+      x,
+      pillow ? -0.018 : 0,
+      Math.sign(at[2]) * (-w / 2) + 0.005 * Math.sin(x * 24 + seed),
+    )
+  })
+  m.add(color, new T.TubeGeometry(new T.CatmullRomCurve3(edge), n, 0.0027, 5, false), at)
 }
 
 // Quilt spilling over the inner rail. Follow a rounded cloth section
@@ -43,17 +67,17 @@ function cover(m: Compartment, x: number, y: number, s: number, k: number) {
       t = 0.5 - p.getY(j)
     const v = Math.max(0, t - 0.64) / 0.36,
       fold = 0.023 * Math.sin(29 * u + 1.5 * Math.sin(t * 6 + k)) + 0.014 * Math.sin(53 * u + k)
-    const w = t < 0.64 ? 0.557 - t * 0.833 : 0.024 - 0.115 * Math.sin(Math.min(1, v * 2) * 1.571)
+    const w = t < 0.64 ? 0.538 - t * 0.803 : 0.024 - 0.115 * Math.sin(Math.min(1, v * 2) * 1.571)
     const b = Math.min(1, v * 2)
     const h =
-      0.147 -
-      0.058 * Math.pow(2 * u, 12) -
+      0.155 -
+      0.031 * Math.pow(2 * u, 12) -
       down * v +
       0.017 * Math.cos(11 * u + k) * v +
-      fold * (1 - b)
+      fold * (1 - b) * 0.84
     p.setXYZ(
       j,
-      u * (0.922 + 0.086 * (k % 4)) + 0.033 * Math.sin(t * 7 + k),
+      u * (0.922 + 0.064 * (k % 4)) + 0.033 * Math.sin(t * 7 + k),
       h,
       s * (w + edge - fold * b * 0.55),
     )
@@ -84,7 +108,7 @@ export function bag(m: Compartment, x: number, y: number, z: number, k: number) 
   for (let j = 0; j < p.count; j++) {
     const a = Math.atan2(p.getX(j), p.getZ(j)),
       d = p.getY(j)
-    const r = 1 + (0.044 + 0.066 * d) * Math.sin(11 * a + 7 * d + k)
+    const r = 1 + (d > length - 0.13 ? 0.085 : 0.021) * Math.sin(11 * a + 7 * d + k)
     p.setXYZ(j, p.getX(j) * r, d, p.getZ(j) * r * 0.87)
   }
   g.computeVertexNormals()
@@ -92,7 +116,7 @@ export function bag(m: Compartment, x: number, y: number, z: number, k: number) 
   for (const dx of [-0.131, 0.088]) {
     m.add(
       c.leather,
-      new T.TorusGeometry(dx < 0 ? 0.141 : 0.133, 0.012, 8, 36)
+      new T.TorusGeometry(dx < 0 ? 0.141 : 0.138, 0.012, 8, 36)
         .scale(0.87, 1, 1)
         .rotateY(Math.PI / 2),
       [x + dx, y + 0.139, z],
@@ -119,15 +143,15 @@ function berth(m: Compartment, x: number, s: number, tier: number, k: number) {
   m.axial(c.chalk, [x, y - 0.012, edge], 0.025, 1.858)
   for (const a of sides) {
     const u = x + a * 0.878
-    m.rod(c.iron, [u, y - 0.053, edge], [u, y - 0.053, s * 1.318], 0.019)
+    m.rod(c.iron, [u, y - 0.053, edge], [u, y - 0.053, s * 1.353], 0.019)
     m.post(c.chalk, u, y - 0.039, edge, 0.221, 0.016)
     m.post(c.bronze, u, y + 0.162, edge, 0.024, 0.023)
     m.axial(c.casing, [u, y - 0.014, edge], 0.037, 0.058)
-    m.rod(c.casting, [u, y - 0.066, edge], [u, y - 0.272, s * 1.291], 0.019)
+    m.rod(c.casting, [u, y - 0.066, edge], [u, y - 0.272, s * 1.35], 0.019)
   }
-  pad(m, k % 3 ? c.ticking : c.canvas, [x, y + 0.052, z], [1.779, 0.113, 0.593], k)
+  pad(m, k % 3 ? c.ticking : c.canvas, [x, y + 0.052, z], [1.779, 0.12, 0.565], k)
   const head = [1, 6, 8, 10].includes(k) ? -1 : 1
-  pad(m, k % 4 ? c.linen : c.sack, [x + 0.66 * head, y + 0.169, z], [0.39, 0.132, 0.47], k + 3)
+  pad(m, k % 4 ? c.linen : c.sack, [x + 0.64 * head, y + 0.169, z], [0.39, 0.132, 0.47], k + 3)
   if (k % 3 !== 0) cover(m, x - 0.18 * head, y, s, k)
   else {
     pad(m, c.blanket, [x - 0.55 * head, y + 0.151, z], [0.46, 0.09, 0.536], k)
@@ -138,15 +162,15 @@ function berth(m: Compartment, x: number, s: number, tier: number, k: number) {
   if (k % 3 === 0 || tier === 1)
     bag(
       m,
-      x + (k % 3 === 0 ? 0.069 : -0.315 * head),
-      y + (k % 3 === 0 ? 0.112 : 0.154),
+      x + (k % 3 === 0 ? 0.045 * head : -0.315 * head),
+      y + (k % 3 === 0 ? 0.116 : 0.152),
       z + s * 0.029,
       k,
     )
   // Canvas end restraints and short retaining bars, leaving access amidships.
   for (const a of sides) {
-    const u = x + a * 0.85
-    m.rod(c.chalk, [u, y + 0.157, edge], [u, y + 0.157, s * 1.302], 0.012)
+    const u = x + a * 0.878
+    m.rod(c.chalk, [u, y + 0.157, edge], [u, y + 0.157, s * 1.346], 0.012)
     m.axial(c.iron, [u, y + 0.145, edge], 0.014, 0.087)
   }
 }
@@ -156,26 +180,27 @@ function lining(m: Compartment, s: number) {
   // between the bunks (US II.B.14 and frames 70 and 54).
   for (let i = 0; i < 9; i++) {
     const x = 14.485 + i * 0.636
-    m.box(i % 2 ? c.rib : c.sage, [x, -1.608, s * 1.32], [0.633, 1.208, 0.044])
+    m.box(i % 2 ? c.rib : c.sage, [x, -1.608, s * 1.378], [0.633, 1.208, 0.044])
     for (const y of [-1.61, -0.997]) {
-      m.round(c.trim, [x, y, s * 1.281], [0.606, 0.311, 0.046])
-      m.round(c.board, [x, y, s * 1.256], [0.566, 0.268, 0.023])
-      face(m, [x, y - 0.045, s * 1.243], s < 0 ? Math.PI : 0).pin(c.bronze, 0, 0, 0, 0.023, 0.016)
+      m.round(c.trim, [x, y, s * 1.339], [0.606, 0.311, 0.046])
+      m.round(c.board, [x, y, s * 1.314], [0.566, 0.268, 0.023])
+      face(m, [x, y - 0.045, s * 1.301], s < 0 ? Math.PI : 0).pin(c.bronze, 0, 0, 0, 0.023, 0.016)
       for (const a of sides)
-        m.box(c.zinc, [x + a * 0.199, y + 0.121, s * 1.234], [0.045, 0.024, 0.013])
+        m.box(c.zinc, [x + a * 0.199, y + 0.121, s * 1.292], [0.045, 0.024, 0.013])
     }
   }
   for (const x of [14.19, 16.085, 17.995, 19.887]) {
-    m.post(c.casing, x, -2.22, s * 1.282, 1.317, 0.031)
-    m.round(c.iron, [x, -2.203, s * 1.28], [0.152, 0.034, 0.148])
+    m.post(c.casing, x, -2.22, s * 1.332, 1.317, 0.031)
+    m.round(c.iron, [x, -2.203, s * 1.332], [0.152, 0.034, 0.148])
+    const sec = pressureSection(x)!
     m.rod(
       c.casting,
-      [x, -1.467, s * 1.286],
-      [x, -1.467, s * (pressureSection(x)!.radius - 0.122)],
+      [x, -1.467, s * 1.332],
+      [x, -1.467, s * Math.sqrt((sec.radius - 0.022) ** 2 - (sec.centerY + 1.467) ** 2)],
       0.042,
     )
     for (const y of f.tiers)
-      m.rod(c.rib, [x, y - 0.034, s * 0.646], [x, y - 0.034, s * 1.28], 0.024)
+      m.rod(c.rib, [x, y - 0.034, s * 0.646], [x, y - 0.034, s * 1.332], 0.024)
   }
   m.block(17.04, s * 0.947, 5.796, 0.724)
 }
