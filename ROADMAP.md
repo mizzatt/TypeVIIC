@@ -94,6 +94,12 @@ See [Phase 3 evidence and limitations](docs/phase-3.md). Check frame times on de
 - [ ] Resolve remaining equipment and installation details against original sheets, especially the receiving equipment, tower, end supports, pipe cards and steering gear. Repeat close inspection with doors open.
 - [ ] Obtain the owner’s visual acceptance of historical fit, clipping, materials, lighting and density. Phase 5 stays open until then. Do not start Phase 6 on the strength of automated checks.
 
+### Phase 5.1A · Forward compartment only
+
+- [x] Register the forward envelope and frame 70. Rebuild the stepped sole, stowage, closures, berths, overhead gear and patrol stores. Record [evidence and limitations](docs/phase-51a/audit.md).
+- [x] Compare [19 fixed cameras and eight walking views](docs/phase-51a/review.html) with the [plan and section overlay](docs/phase-51a/overlay.html).
+- [ ] Owner review of the forward room is required before starting another compartment. Revisit installation sheets, packing, visual clearance and hardware rendering cost.
+
 ## Phase 6 · Audio, machinery animation and atmosphere
 
 - [ ] Add surface ambience, diesel and electric machinery audio and synchronised machinery animation.

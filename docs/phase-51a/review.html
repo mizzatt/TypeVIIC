@@ -1,0 +1,173 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>U 570 • Forward room review</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:2vh 4vw;max-width:1220px;background:#10191c;color:#ede9de;font:16px/1.5 system-ui}header,nav,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}b,output{color:#e8bc77;font:600 13px monospace;letter-spacing:.14em}button,select{border:1px solid #496063;border-radius:6px;padding:.56em;background:#19292d;color:inherit;font:inherit;cursor:pointer;max-width:100%}button:hover{background:#345158}h2{font:normal 1.7em Georgia;margin:.55em 0}p{margin:.45em 0;color:#c4cfcf}figure{margin:0;aspect-ratio:16/9;position:relative;background:#050709;overflow:hidden}img{position:absolute;width:100%;height:100%;object-fit:contain}i{position:absolute;height:100%;width:2px;background:white;left:50%}input{flex:1;accent-color:#efbd75;cursor:ew-resize}footer{margin-top:12px}small{color:#93b6b3}nav{gap:6px}section{max-width:calc(140vh - 300px);margin:auto;min-width:min(100%,600px)}
+</style>
+<header><b>U 570 &nbsp; / &nbsp; FORWARD ROOM</b><nav><button onclick="show(index-1)" aria-label="Previous view">←</button><select aria-label="View" id="menu" onchange="show(this.selectedIndex)"></select><button onclick="show(index+1)" aria-label="Next view">→</button></nav></header>
+<section><h2></h2><figure><img id="newer" alt="Phase 5.1A"><img id="older" alt="Phase 5.1"><i></i></figure>
+<footer><button onclick="split(100)">Phase 5.1</button><input aria-label="Comparison divider" type=range oninput="split(value)"><button onclick="split(0)">Phase 5.1A</button></footer>
+<p></p><output></output> <small> &nbsp; 19 matched comparisons · 8 walkthrough views · Use ← and → to browse</small></section>
+<script>
+const rows=[
+  [
+    "entry",
+    "From the doorway",
+    "Compare the fore-and-aft beams and hanging gear with inspection photo 10. The raised boards leave less headroom."
+  ],
+  [
+    "reverse",
+    "From the forward end",
+    "The deck between the twelve berths now sits level with the lower bedding. See frame 70 and photo 10."
+  ],
+  [
+    "low",
+    "Along the berth fronts",
+    "The hull taper is retained. Both rows start farther forward, with more separation between tiers."
+  ],
+  [
+    "port",
+    "Port berths",
+    "Sheathing behind the berths follows the inspection report. The coverings and locker fronts are estimates."
+  ],
+  [
+    "stores",
+    "Starboard personal effects",
+    "Rye-coloured canvas, folds and fastenings are illustrative. Compare hanging effects in the 1942 Graph meal image."
+  ],
+  [
+    "flat",
+    "Temporary boards",
+    "The steel margin and centre trench replace the single flat. The timber panels and their widths are inferred."
+  ],
+  [
+    "overhead",
+    "Under the strongbacks",
+    "Transverse supports carry the two beams. Guarded lamps alternate along the crown."
+  ],
+  [
+    "end",
+    "Four closed faces",
+    "Photos 11–12 show small dark controls, outer hinges and a pale field. Compare the former dial stack."
+  ],
+  [
+    "lower",
+    "Port lower closure",
+    "The forward flat leaves room under the lower rims. View down into the supply bay."
+  ],
+  [
+    "door",
+    "Looking aft at frame 63",
+    "The existing clear door dimensions remain. The port gauge position is an estimate."
+  ],
+  [
+    "wall",
+    "Forward starboard bay",
+    "The overhead duct ends above the crate bay. Hangers and cable routes are reconstructed."
+  ],
+  [
+    "foot",
+    "At the foot of the bunks",
+    "The upper pair of reserves is visible between the bedding and the walking boards."
+  ],
+  [
+    "across",
+    "Two tiers",
+    "The section and the US count support twelve berths. Bag positions and blanket colours are conjectural."
+  ],
+  [
+    "approach",
+    "Approach to the forward end",
+    "The faces sit ahead of the bunk run, with the central view kept clear of stores."
+  ],
+  [
+    "tins",
+    "Port provisions and gauge",
+    "The U 93 account supports food classes. U 570 carried provisions for about four weeks. Exact packing is unknown."
+  ],
+  [
+    "cargo",
+    "Forward supply bay",
+    "Open slatted boxes on restrained shelves. Locations and potatoes in this particular box are inferred."
+  ],
+  [
+    "noses",
+    "Inspection at board level",
+    "Diagnostic camera below crouching height. Both upper profiles are visible beside the support web. The lower four remain covered."
+  ],
+  [
+    "loading",
+    "Overhead loading hatch",
+    "Closed inner face near the aft division. Its rake, handles and bolts are provisional."
+  ],
+  [
+    "reserves",
+    "Looking down from the forward flat",
+    "Photo 10 and the British survey place two reserves on chocks above the other four. The removable boards stop short of the ends."
+  ],
+  [
+    "walk-entry",
+    "Through the doorway · crouched",
+    "Application camera • 5.1A only. Sampled during the walk with both forward doors open."
+  ],
+  [
+    "walk-mess",
+    "Port supply bay · crouched",
+    "Application camera • 5.1A only. Sampled during the walk with both forward doors open."
+  ],
+  [
+    "walk-bow",
+    "Midway · standing with automatic stoop",
+    "Application camera • 5.1A only. Sampled during the walk with both forward doors open."
+  ],
+  [
+    "walk-bowlow",
+    "Midway · crouched",
+    "Application camera • 5.1A only. Sampled during the walk with both forward doors open."
+  ],
+  [
+    "walk-bags",
+    "Port bedding · standing",
+    "Application camera • 5.1A only. Sampled during the walk with both forward doors open."
+  ],
+  [
+    "walk-housings",
+    "Below the upper pair · crouched",
+    "Application camera • 5.1A only. Sampled during the walk with both forward doors open."
+  ],
+  [
+    "walk-reserve",
+    "Looking down and aft · crouched",
+    "Application camera • 5.1A only. Sampled during the walk with both forward doors open."
+  ],
+  [
+    "walk-aftview",
+    "Looking aft · standing",
+    "Application camera • 5.1A only. Sampled during the walk with both forward doors open."
+  ]
+]
+const files={}
+const path=k=>files[k+'.jpg']||k+'.jpg'
+let index=0
+const bar=document.querySelector('input'),rule=document.querySelector('i')
+rows.forEach(([k,n],i)=>menu.add(new Option(String(i+1).padStart(2,'0')+'   '+n)))
+function split(v){
+ bar.value=v
+ rule.style.left=v+'%'
+ older.style.clipPath='inset(0 '+(100-v)+'% 0 0)'
+}
+function show(i){
+ index=(i+rows.length)%rows.length
+ const [key,name,note]=rows[index],single=key.startsWith('walk-')
+ menu.selectedIndex=index
+ document.querySelector('h2').textContent=name
+ document.querySelector('p').textContent=note
+ document.querySelector('output').textContent=(index+1)+' / '+rows.length
+ document.querySelector('footer').style.display=single?'none':'flex'
+ newer.src=path(single?key:'after-'+key)
+ older.hidden=rule.hidden=single
+ if(!single)older.src=path('before-'+key)
+ split(50)
+}
+onkeydown=e=>{if(e.target.matches('select,input'))return;if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1)}
+show(0)
+</script></html>

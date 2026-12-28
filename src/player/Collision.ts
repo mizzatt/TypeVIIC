@@ -1,5 +1,5 @@
 import { firstPerson } from '../config/settings.ts'
-import { boat, section } from '../config/dimensions.ts'
+import { foreRoom, boat, section } from '../config/dimensions.ts'
 import { type Block, type Level, floor, openings, pressureSection } from '../interior/layout.ts'
 
 export type Pose = { level: Level; x: number; z: number }
@@ -54,7 +54,8 @@ export class Collision {
     if (level === 'tower') {
       if (((x - 2.09) / 1.193) ** 2 + (side / 0.675) ** 2 >= 1) return false
     } else {
-      if (x < -21.69 || x > 20.735) return false
+      if (x < -21.69 || x > foreRoom.limit) return false
+      if (x >= foreRoom.boardAft && x <= foreRoom.boardFore && side > 0.177) return false
       const s = pressureSection(x)!
       if (side > Math.min(1.54, s.radius - 0.53)) return false
       const dy =

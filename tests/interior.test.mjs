@@ -4,7 +4,7 @@ import { Group, Vector3 } from 'three'
 import { Movement } from '../src/player/Movement.ts'
 import { FirstPerson } from '../src/camera/FirstPerson.ts'
 import { createInterior } from '../src/interior/model.ts'
-import { openings, pressureSection, floor } from '../src/interior/layout.ts'
+import { openings, pressureSection, floor, walkingFloor } from '../src/interior/layout.ts'
 import { DiveController } from '../src/simulation/DiveController.ts'
 import { instruments, pressureAft, pressureForward } from '../src/config/dimensions.ts'
 
@@ -245,13 +245,15 @@ test('standing visitor stoops under the forward lamp guards and can still crouch
   const w = visit()
   const settle = () => {
     for (let i = 0; i < 20; i++) w.update(0, 0, 0.05)
-    return w.eye.y - floor(w.pose.x)
+    return w.eye.y - walkingFloor(w.pose.x)
   }
   const normal = settle()
   w.pose.x = 19.24
   w.pose.z = 0
   const lowered = settle()
+  assert.equal(walkingFloor(19.24), -1.842)
   assert.ok(lowered < normal - 0.1)
+  assert.ok(w.eye.y < -0.54 && w.eye.y > -0.69)
   w.toggleCrouch()
   assert.ok(settle() < lowered)
   w.toggleCrouch()
@@ -339,5 +341,63 @@ test('the motor flat ends at the steel lip on each side of the visitor', async (
   for (const s of [-1, 1]) {
     assert.ok(!w.collision.clear({ level: 'hull', x: -17.18, z: s * 0.5 }, true))
     assert.ok(w.collision.clear({ level: 'hull', x: -17.18, z: s * 0.2 }, false))
+  }
+})
+
+test('forward stowage has two full profiles above the trench and four below the plate', async () => {
+  const { foreRoom: f } = await import('../src/config/dimensions.ts')
+  const { Compartment, c } = await import('../src/interior/Compartment.ts')
+  const { bowRoom } = await import('../src/interior/forward.ts')
+  const room = new Compartment(),
+    rounds = []
+  const add = room.add.bind(room)
+  room.add = (color, g, at) => {
+    if (g.type === 'LatheGeometry' && (color === c.shell || color === c.iron))
+      rounds.push({ color, g, at })
+    add(color, g, at)
+  }
+  bowRoom(room)
+  assert.equal(rounds.length, 6)
+  assert.equal(rounds.filter((r) => r.color === c.shell).length, 2)
+  for (const {
+    g,
+    at: [x, y, z],
+    color,
+  } of rounds) {
+    g.computeBoundingBox()
+    const box = g.boundingBox
+    assert.ok(Math.abs(box.max.x - box.min.x - 6.96) < 0.002)
+    assert.ok(x >= 13.5 && box.max.x <= 20.55)
+    assert.ok(Math.abs(box.max.y - box.min.y - 0.532) < 0.002)
+    const a = g.attributes.position
+    for (let i = 0; i < a.count; i++) {
+      const h = a.getY(i),
+        u = Math.abs(a.getZ(i))
+      const plate = f.trench + 0.24 * Math.min(1, Math.max(0, (u - 0.574) / 0.589))
+      if (color === c.shell) assert.ok(h > plate && h < f.boards - 0.037 && u < f.front)
+      else assert.ok(h < plate)
+    }
+    for (const other of rounds) {
+      const [, v, w] = other.at
+      if (v !== y || w !== z) assert.ok(Math.hypot(v - y, w - z) > 0.532)
+    }
+  }
+})
+
+test('visitor crosses both steps and the central boards in either posture', () => {
+  for (const crouched of [true, false]) {
+    const w = visit()
+    w.crouched = crouched
+    Object.assign(w.pose, { level: 'hull', x: 12.73, z: 0 })
+    use(w, 'Open door')
+    walk(w, 8.5)
+    assert.ok(w.pose.x > 20.69 && w.pose.x <= 20.735)
+    assert.equal(walkingFloor(20.46), -2.033)
+    assert.equal(walkingFloor(13.38), -2.033)
+    assert.equal(walkingFloor(20.7), floor(20.7))
+    for (const z of [-0.23, 0.23])
+      assert.ok(!w.collision.clear({ level: 'hull', x: 16, z }, crouched))
+    walk(w, -8)
+    assert.ok(w.pose.x < 12.85)
   }
 })

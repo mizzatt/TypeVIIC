@@ -1,6 +1,7 @@
 import {
   boat,
   divisions,
+  foreRoom,
   cabinSections,
   flats,
   passage,
@@ -55,6 +56,15 @@ export function floor(x: number, level: Level = 'hull') {
   // Each flat ends at a sill, with camera damping during a step.
   const i = divisions.findIndex((d) => x < d.x)
   return flats[i < 0 ? flats.length - 1 : i]
+}
+// Footing on the removable boards is above the permanent side flat.
+export function walkingFloor(x: number, level: Level = 'hull') {
+  if (level === 'hull') {
+    if (x >= foreRoom.boardAft && x <= foreRoom.boardFore) return foreRoom.boards
+    if ((x >= 13.274 && x < foreRoom.boardAft) || (x > foreRoom.boardFore && x < 20.55))
+      return -2.033
+  }
+  return floor(x, level)
 }
 export function location(x: number, level: Level) {
   if (level === 'deck') return x > 5 ? 'Foredeck' : x < -2 ? 'Afterdeck' : 'Main deck'

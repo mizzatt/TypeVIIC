@@ -24,7 +24,7 @@ export function createInterior() {
   const rooms = [motors, diesels, aftQuarters, control, forwardQuarters, bowRoom].map(
     (build, index) => {
       const fittings = new Compartment()
-      services(fittings, index)
+      if (index !== 5) services(fittings, index)
       build(fittings)
       m.blocks.push(...fittings.blocks)
       const room = fittings.batch()
@@ -68,15 +68,24 @@ export function createInterior() {
     [8.11, 0],
     [9.96, 0],
     [11.81, 0],
-    [14.32, 0],
-    [17.27, 0],
-    [19.98, 0],
+    [14.67, -0.157],
+    [16.594, 0.184],
+    [18.793, -0.153],
+    [20.39, 0.069],
   ]) {
     const { centerY, radius } = pressureSection(x)!
     const top = centerY + Math.sqrt((radius - 0.022) ** 2 - z * z)
-    const neck = x > 13 ? 0.075 : x < -7.75 ? 0.14 : 0.111
+    const neck = x > 13 ? 0.123 : x < -7.75 ? 0.14 : 0.111
     m.post(c.iron, x, top - neck, z, neck, 0.049)
     lamp(x, top - neck, z)
+  }
+  for (const side of [-1, 1]) {
+    const x = 20.64,
+      z = side * 0.832,
+      section = pressureSection(x)!
+    const top = section.centerY + Math.sqrt((section.radius - 0.021) ** 2 - z * z)
+    m.post(c.casing, x, -0.658, z, top + 0.658, 0.028)
+    lamp(x, -0.647, z)
   }
   lamp(2.06, 2.995, -0.465)
   // Hooded local lights on the chart rail and the two receiving benches.
@@ -123,7 +132,7 @@ export function createInterior() {
       const { position, area } = bulbs[i]
       light.position.copy(position)
       const task = position.y < -0.474
-      light.distance = task ? 1.32 : 3.35
+      light.distance = area === 5 ? 2.45 : task ? 1.32 : 3.35
       light.color.setHex(
         [0xffe7ca, 0xffeacd, 0xffd69e, 0xffe3bd, 0xffd7aa, 0xffe0b7, 0xffdeb7][area],
       )
@@ -133,8 +142,18 @@ export function createInterior() {
             ? 0.038
             : 0.33
           : task
-            ? 0.38
-            : [2.85, 3.55, 1.83, 2.54, 1.96, 2.03, 1.21][area]) *
+            ? area === 5
+              ? 0.98
+              : 0.38
+            : [
+                2.85,
+                3.55,
+                1.83,
+                2.54,
+                1.96,
+                position.x > 20 ? 2.96 : position.x > 17 ? 1.86 : 2.34,
+                1.21,
+              ][area]) *
         (1 - T.MathUtils.smoothstep(eye.distanceTo(position), 2.65, 3.52))
     })
   }

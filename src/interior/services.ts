@@ -74,6 +74,7 @@ export function doorTrim(m: Compartment) {
           }
       for (const k of [-1, 1])
         m.post(c.rib, d.x + s * 0.078, floor(d.x + s * 0.078), d.z + k * 0.732, 1.807, 0.035)
+      if (d.frame === 63 && s > 0) continue
       const y = floor(d.x + s * 0.29)
       m.box(c.iron, [d.x + s * 0.29, y + 0.024, 0], [0.36, 0.029, 1.02])
       for (let k = -9; k <= 9; k++)

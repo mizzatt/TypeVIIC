@@ -1,7 +1,7 @@
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { LatheGeometry, Vector2 } from 'three'
 import { desk, receiver, stove } from './cabins.ts'
-import { handle, face, run } from './fittings.ts'
+import { handle, face } from './fittings.ts'
 import { Compartment, c } from './Compartment.ts'
 import { floor, pressureSection } from './layout.ts'
 const sides = [-1, 1]
@@ -199,79 +199,7 @@ export function forwardQuarters(m: Compartment) {
     cupboard(m, 12.72, s * 0.83, 0.29, 1.48, 0.71)
   }
 }
-export function bowRoom(m: Compartment) {
-  const y = floor(17)
-  // P10, centre support, connections and small indicators between the closed pairs.
-  m.block(21.21, 0, 0.55, 0.241)
-  m.round(c.casing, [21.18, y + 0.761, 0], [0.313, 1.531, 0.199])
-  for (const h of [0.437, 0.917, 1.29]) face(m, [21.025, y + h, 0], Math.PI / 2).dial(0.093, true)
-  for (const s of sides) {
-    m.post(c.brass, 21.05, y + 0.034, s * 0.106, 1.42, 0.016)
-    m.rod(c.sage, [21.197, y + 1.28, 0], [21.197, y + 1.28, s * 0.724], 0.052)
-    m.post(c.sage, 21.197, y + 0.93, s * 0.622, 0.35, 0.052)
-  }
-  for (const x of [15.1, 17.48, 19.86]) {
-    m.box(c.trim, [x, y + 0.009, 0], [1.312, 0.019, 0.829])
-    m.box(c.planks, [x, y + 0.019, 0], [1.287, 0.013, 0.805])
-    for (const a of sides) {
-      m.box(c.iron, [x + a * 0.49, y + 0.026, 0], [0.119, 0.009, 0.087])
-      m.axial(c.nickel, [x + a * 0.49, y + 0.032, 0], 0.009, 0.095)
-    }
-  }
-  for (const s of sides) {
-    for (const x of [14.75, 16.73, 18.71]) bunk(m, x, s * 0.893, 2)
-    for (const x of [14.75, 16.73, 18.71]) {
-      m.round(c.trim, [x, y + 1.362, s * 0.849], [1.85, 0.309, 0.282])
-      for (const a of [-1, 0, 1]) {
-        m.round(c.oak, [x + 0.609 * a, y + 1.364, s * 0.707], [0.58, 0.293, 0.034])
-        handle(m, x + 0.609 * a, y + 1.362, s * 0.691, -s)
-        for (const dx of [-0.226, 0.226])
-          m.box(c.brass, [x + 0.609 * a + dx, y + 1.239, s * 0.685], [0.063, 0.051, 0.018])
-      }
-      for (const a of sides) {
-        m.rod(
-          c.iron,
-          [x + a * 0.9, y + 1.204, s * 0.694],
-          [x + a * 0.9, y + 1.204, s * 1.094],
-          0.024,
-        )
-        m.post(c.iron, x + a * 0.9, y + 1.12, s * 0.799, 0.101, 0.022)
-        m.rod(c.iron, [x + a * 0.9, y + 1.12, s * 0.603], [x + a * 0.9, y + 1.12, s * 0.917], 0.019)
-      }
-    }
-    m.box(c.iron, [16.79, y + 1.811, s * 0.359], [6.29, 0.076, 0.075])
-    m.box(c.rib, [16.79, y + 1.761, s * 0.359], [6.29, 0.024, 0.145])
-    for (const x of [14.12, 15.94, 17.8, 19.83]) {
-      const end = pressureSection(x)!
-      const h = end.centerY - y + Math.sqrt((end.radius - 0.035) ** 2 - 0.359 ** 2)
-      m.post(c.casing, x, y + 1.819, s * 0.359, h - 1.819, 0.026)
-    }
-    for (const h of bowHeights) breech(m, 21.12, h, s * 0.49, 1)
-    for (const x of [21.33, 22.52]) {
-      m.round(c.casting, [x, y + 0.077, s * 0.49], [0.19, 0.154, 0.571])
-      m.rim(c.iron, [x, -1.775, s * 0.49], 0.347, 0.022)
-      m.rim(c.iron, [x, -0.855, s * 0.49], 0.347, 0.022)
-      for (const a of sides) {
-        const z = s * 0.49 + a * 0.197
-        m.post(c.casting, x, y + 0.136, z, 0.037, 0.045)
-        m.post(c.casting, x, -1.496, z, 0.36, 0.041)
-      }
-    }
-    run(
-      m,
-      c.brass,
-      0.021,
-      [21.25, -0.584, s * 0.49],
-      [21.25, -0.341, s * 0.49],
-      [21.25, -0.341, s * 0.162],
-      [21.25, -0.799, s * 0.162],
-      [21.25, -0.799, 0],
-    )
-    m.rod(c.casting, [19.882, y + 1.809, s * 0.36], [20.38, y + 1.809, s * 0.36], 0.042)
-    m.rod(c.iron, [20.38, y + 1.809, s * 0.36], [20.38, y + 1.809, s * 0.557], 0.042)
-  }
-}
-export const bowHeights = [-0.855, -1.775]
+export { bowRoom, bowHeights } from './forward.ts'
 export function breech(m: Compartment, x: number, y: number, z: number, dir: number) {
   // Only the sealed room-side housings. No bore or internal mechanisms.
   m.axial(c.casing, [x + dir * 1.28, y, z], 0.343, 2.55)
