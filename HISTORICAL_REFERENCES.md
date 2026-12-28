@@ -186,3 +186,7 @@ Use the [registration measurements](docs/phase-51/registration.md), [assembly ev
 - A 01015 lower plan and B W/T place Funk against control, Horch immediately forward. The former booth captions were reversed. U II.B.2 gives 23½ inch frame spacing, 7¾ inch depth and 2⅜ inch bulb breadth.
 - Check [Graph photographs](https://www.destinationsjourney.com/historical-military-photographs/hms-graph-type-viic-u-boat/) “Main motor switches” and “Motor Control Room” with G 14 and P30–33. Compare “The Trimming panel and hydroplane control” and “The blowing panels” with P19–21. These captured-boat views support visible form only where compatible with the German arrangement.
 - The [review queue](docs/evidence-review.md) remains active. The comparison viewer contains original model renders only.
+
+### Phase 5.1A · Forward compartment
+
+[Component evidence, sources and open questions](docs/phase-51a/audit.md) · [Native scan readings](docs/phase-51a/registration.md) · [Overlay](docs/phase-51a/overlay.html). These supersede the 5.1 single forward flat and bunk spacing. Use A 01015 frame 70 for section geometry and US photo 10 together with both surveys for the exceptional six-reserve fit. U 93 supplies food categories only. British Graph photographs give limited comparative evidence for soft goods. No external media have been bundled.

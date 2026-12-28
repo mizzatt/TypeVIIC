@@ -5,6 +5,19 @@ import { Parts, type Point } from '../submarine/parts.ts'
 import type { Block, Level } from './layout.ts'
 
 export const c = {
+  sack: 0xb89563,
+  blanket: 0x495660,
+  ticking: 0xb0a492,
+  navy: 0x31404a,
+  rope: 0xc4aa78,
+  cured: 0x73372b,
+  skin: 0xb38148,
+  tin: 0x889193,
+  straw: 0xd3b178,
+  board: 0x926641,
+  bronze: 0x9e7844,
+  shell: 0x516062,
+  chalk: 0xc8c9bb,
   enamel: 0xb7b49e,
   rib: 0x83867b,
   sage: 0x677c74,
@@ -60,8 +73,18 @@ function contacts(blocks: Block[]) {
 
 // Grain follows the local joinery. Keep sea fog and exterior shaders off this layer.
 function finish(color: number, mask?: T.DataTexture) {
-  const metal = [c.nickel, c.brass, c.deck, c.iron, c.copper, c.zinc].includes(color)
-  const timber = [c.oak, c.trim, c.planks].includes(color)
+  const metal = [
+    c.nickel,
+    c.brass,
+    c.deck,
+    c.iron,
+    c.copper,
+    c.zinc,
+    c.tin,
+    c.bronze,
+    c.shell,
+  ].includes(color)
+  const timber = [c.oak, c.trim, c.planks, c.board].includes(color)
   const mat = new T.MeshStandardMaterial({
     color: color === c.dial || color === c.paper ? 0xffffff : color,
     map: color === c.dial || color === c.paper ? printed(color === c.dial) : null,
@@ -74,7 +97,9 @@ function finish(color: number, mask?: T.DataTexture) {
           ? 0.355
           : timber
             ? 0.49
-            : [c.canvas, c.linen, c.wool].includes(color)
+            : [c.canvas, c.linen, c.wool, c.sack, c.ticking, c.blanket, c.navy, c.rope].includes(
+                  color,
+                )
               ? 0.95
               : 0.625,
     metalness: metal ? 0.54 : color === c.casting ? 0.27 : 0.035,
@@ -103,8 +128,12 @@ function finish(color: number, mask?: T.DataTexture) {
     ? `float occlusion=texture2D(footprints,p.xz/vec2(51.2,4.8)+.5).r;
     diffuseColor.rgb*=mix(occlusion,1.,smoothstep(-1.87,-1.26,p.y));`
     : ''
-  const steel = [c.enamel, c.rib, c.casing, c.sage, c.casting, c.zinc, c.deck].includes(color)
-  const cloth = [c.wool, c.linen, c.canvas].includes(color)
+  const steel = [c.enamel, c.rib, c.casing, c.sage, c.casting, c.zinc, c.deck, c.chalk].includes(
+    color,
+  )
+  const cloth = [c.wool, c.linen, c.canvas, c.sack, c.ticking, c.blanket, c.navy, c.rope].includes(
+    color,
+  )
   const finishNoise = timber
     ? `
     float rings=sin(178.*(p.z+p.y)+4.*sin(p.x*1.7+p.z*11.)+sin(28.*p.y+p.x*7.));
@@ -128,7 +157,25 @@ function finish(color: number, mask?: T.DataTexture) {
     relief*=.36;
   `
           : 'relief*=.12;'
-  mat.customProgramCacheKey = () => grain + shadow + finishNoise + Boolean(mat.userData.field)
+  const accent =
+    color === c.board
+      ? `
+     float track=1.-smoothstep(.08,.31,abs(p.z));
+     float fibre=sin(425.*p.z+11.*sin(1.3*p.x+24.*p.z)+cloud*2.);
+     diffuseColor.rgb*=.79+track*.18+.088*fibre+.18*cloud;
+     relief+=fibre*.39;
+  `
+      : color === c.ticking
+        ? `
+     diffuseColor.rgb*=.78+.22*smoothstep(.04,.11,abs(fract(p.z*32.+.15*cloud)-.5));
+  `
+        : color === c.shell
+          ? `
+     diffuseColor.rgb*=.79+.21*cloud+.062*sin(p.x*412.);
+  `
+          : ''
+  mat.customProgramCacheKey = () =>
+    grain + shadow + finishNoise + accent + Boolean(mat.userData.field)
   mat.onBeforeCompile = (s) => {
     s.vertexShader =
       'varying vec3 p;\n' +
@@ -167,6 +214,7 @@ function finish(color: number, mask?: T.DataTexture) {
       float grainFine=valueNoise(uvFinish*264.);
       float relief=grainFine+.52*valueNoise(uvFinish*74.);
       ${finishNoise}
+      ${accent}
       ${shade}
       float patina=sin(9.*p.x+4.*sin(p.z*9.))*cos(12.*p.y+sin(24.*p.z));
       diffuseColor.rgb*=.965+.045*patina;

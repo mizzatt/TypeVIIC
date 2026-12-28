@@ -1,7 +1,14 @@
 import { firstPerson as settings } from '../config/settings.ts'
 import { Vector3, MathUtils } from 'three'
-import { boat, instruments, type ScopeId } from '../config/dimensions.ts'
-import { floor, location, openings, type Level, type Block } from '../interior/layout.ts'
+import { foreRoom, boat, instruments, type ScopeId } from '../config/dimensions.ts'
+import {
+  floor,
+  walkingFloor,
+  location,
+  openings,
+  type Level,
+  type Block,
+} from '../interior/layout.ts'
 import { Collision, nearOpening, type Pose } from './Collision.ts'
 
 const start: Pose = { x: -0.07, z: -0.66, level: 'hull' }
@@ -59,11 +66,17 @@ export class Movement {
     const door = openings[nearOpening(this.pose, 0.52)]
     if (door && !door.round && Math.abs(z - door.z) < 0.48)
       h = Math.min(h, 1.28 + 0.29 * smooth((Math.abs(door.x - x) - 0.235) / 0.285))
-    // Beneath the forward overhead gear allow for the caged lamps,
-    // the slight rise of the covers and the falling crown near the bow.
-    if (level === 'hull' && x > 13.35)
-      h = Math.min(h, settings.standingEye - 0.143 * smooth((x - 13.35) / 0.65))
-    const y = floor(x, level) + h
+    // P10: temporary boards over the upper pair, with a step down
+    // to the closure faces. Stooping is independent of voluntary crouch.
+    const footing = walkingFloor(x, level)
+    if (level === 'hull' && x > foreRoom.aft) {
+      const rise =
+        smooth((x - foreRoom.boardAft + 0.16) / 0.32) *
+        smooth((foreRoom.boardFore + 0.25 - x) / 0.37)
+
+      h = Math.min(h, this.crouched ? 1.078 - 0.107 * rise : 1.419 - 0.171 * rise)
+    }
+    const y = footing + h
     this.eye.set(x, MathUtils.damp(this.eye.y, y, 21, dt), z)
   }
   update(forward: number, right: number, dt: number) {

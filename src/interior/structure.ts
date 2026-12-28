@@ -55,7 +55,7 @@ export function shell(m: Compartment) {
     )
   }
   // End each run at the division. Carry the margins out to the curved shell.
-  const edges = [-23.7, ...openings.map((d) => d.x), 22.72]
+  const edges = [-23.7, ...openings.map((d) => d.x)]
   for (let j = 1; j < edges.length; j++) {
     const a = edges[j - 1],
       b = edges[j],

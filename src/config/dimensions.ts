@@ -255,3 +255,30 @@ export const cabinSections = [
 export const flats = [-2.29, -2.25, -1.96, -1.96, -1.89, -2.22]
 export const frames = { pitch: 23.5 * 0.0254, depth: 7.75 * 0.0254, bulb: 2.375 * 0.0254 }
 export const towerRadii = { side: 2.26, nose: 0.575, plate: 0.032 }
+
+// Forward accommodation. See docs/phase-51a/registration.md. The structural
+// margin, sunken trench cover and temporary walking boards are distinct.
+export const foreRoom = {
+  aft: divisions[4].x,
+  face: 21.12,
+  limit: 20.735,
+  tiers: [-1.947, -1.246],
+  bays: [15.13, 17.04, 18.95],
+  front: 0.646,
+  back: 1.291,
+  trench: -2.46,
+  boards: -1.842,
+  boardAft: 13.53,
+  boardFore: 20.39,
+  reloadAft: 13.51,
+  reloadLength: 6.96,
+  radius: 0.266,
+  upperZ: 0.287,
+  upperY: -2.161,
+  lower: [
+    [0.283, -2.793],
+    [0.847, -2.682],
+  ],
+  tubeZ: 0.49,
+  tubeY: [-0.855, -1.775],
+}
