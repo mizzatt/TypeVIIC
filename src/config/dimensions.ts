@@ -282,3 +282,21 @@ export const foreRoom = {
   tubeZ: 0.49,
   tubeY: [-0.855, -1.775],
 }
+
+// G A 01015, room 5. See docs/phase-51b/registration.md.
+export const accommodation = {
+  throat: divisions[3].x,
+  end: divisions[4].x,
+  radio: 5.63,
+  listening: 7.21,
+  captain: 6.45,
+  ward: 8.44,
+  opposite: 8.65,
+  chiefs: 10.57,
+  stores: 12.47,
+  front: 0.335,
+  back: 1.515,
+  top: -0.174,
+  lower: -1.544,
+  upper: -0.94,
+}

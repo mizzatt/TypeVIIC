@@ -10,7 +10,7 @@ const sides = [-1, 1]
 
 // Rolled-edge cloth and compressed mattresses. Vary the gathered end and
 // seam direction deterministically so that returning to a berth is stable.
-function pad(m: Compartment, color: number, at: Point, size: Point, seed: number) {
+export function pad(m: Compartment, color: number, at: Point, size: Point, seed: number) {
   const [l, h, w] = size
   const g = new RoundedBoxGeometry(l, h, w, 4, Math.min(0.053, h * 0.47))
   const p = g.attributes.position
@@ -62,7 +62,7 @@ function cover(m: Compartment, x: number, y: number, s: number, k: number) {
   m.add([c.wool, c.blanket, c.canvas, c.navy][k % 4], cloth, [x, y, 0])
 }
 
-function bag(m: Compartment, x: number, y: number, z: number, k: number) {
+export function bag(m: Compartment, x: number, y: number, z: number, k: number) {
   const col = [c.navy, c.sack, c.canvas][k % 3]
   const length = 0.52 + 0.03 * (k % 3)
   const g = new T.LatheGeometry(

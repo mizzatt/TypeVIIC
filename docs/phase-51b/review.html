@@ -1,0 +1,223 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>U 570 • Forward accommodation</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:2vh 4vw;max-width:1220px;background:#10191c;color:#ede9de;font:16px/1.5 system-ui}header,nav,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}b,output{color:#e8bc77;font:600 13px monospace;letter-spacing:.14em}button,select{border:1px solid #496063;border-radius:6px;padding:.56em;background:#19292d;color:inherit;font:inherit;cursor:pointer;max-width:100%}button:hover{background:#345158}h2{font:normal 1.7em Georgia;margin:.55em 0}p{margin:.45em 0;color:#c4cfcf}figure{margin:0;aspect-ratio:16/9;position:relative;background:#050709;overflow:hidden}img{position:absolute;width:100%;height:100%;object-fit:contain}i{position:absolute;height:100%;width:2px;background:white;left:50%}input{flex:1;accent-color:#efbd75;cursor:ew-resize}footer{margin-top:12px}small{color:#93b6b3}nav{gap:6px}section{max-width:calc(140vh - 300px);margin:auto;min-width:min(100%,600px)}
+</style>
+<header><b>U 570 &nbsp; / &nbsp; ROOM 5</b><nav><button onclick="show(index-1)" aria-label="Previous view">←</button><select aria-label="View" id="menu" onchange="show(this.selectedIndex)"></select><button onclick="show(index+1)" aria-label="Next view">→</button></nav></header>
+<section><h2></h2><figure><img id="newer" alt="Phase 5.1B"><img id="older" alt="Phase 5.1A"><i></i></figure>
+<footer><button onclick="split(100)">Phase 5.1A</button><input aria-label="Comparison divider" type=range oninput="split(value)"><button onclick="split(0)">Phase 5.1B</button></footer>
+<p></p><output></output> <small> &nbsp; 25 matched comparisons · 12 walkthrough views · Use ← and → to browse</small></section>
+<script>
+const rows=[
+  [
+    "passage",
+    "From the control hatch",
+    "Section 55 • The timber returns flank the narrow aisle. The raised boards farther forward belong to the next compartment."
+  ],
+  [
+    "captain",
+    "Privacy at the entrance",
+    "The aft partition now obscures the berth from this angle. View 21 looks forward from inside the bay as in inspection photo 16."
+  ],
+  [
+    "writing",
+    "Looking aft past the stool",
+    "The desk has moved to the forward partition. The transom is upholstered and carries bedding."
+  ],
+  [
+    "berth",
+    "Captain’s transom",
+    "G plan and P16 • The single berth is outboard. Coat, bedroll, books and curtain folds are estimates."
+  ],
+  [
+    "radio",
+    "Wireless office",
+    "British W/T inventory • The station beside control has transmitter faces, a striped scale, inset meters and a writing ledge."
+  ],
+  [
+    "set",
+    "Receiver bench",
+    "Compare Seefunknetz photographs 2–4. The semicircular scale, adjacent meter and black knobs are comparative details."
+  ],
+  [
+    "listen",
+    "Listening station",
+    "Manual A.V • A bearing scale and a hood based on E 381 S and H references replace the duplicate radio bank. The bearing case is inferred."
+  ],
+  [
+    "phones",
+    "Looking down into the second booth",
+    "A separate instrument strip is fixed to the return. The headset hangs outside the bench footprint."
+  ],
+  [
+    "ward",
+    "Officers’ mess",
+    "P15 identifies a single port transom. A port table with raised edges leaves the aisle clear."
+  ],
+  [
+    "table",
+    "Wardroom tabletop",
+    "The sea bag on the port bunk follows P15. The journal, cups and books are illustrative."
+  ],
+  [
+    "officers",
+    "Officers’ double berth",
+    "The pair opposite the port transom completes the three wardroom bunks in the US count."
+  ],
+  [
+    "senior",
+    "Chiefs’ accommodation",
+    "Two double berths separated by a short passage. Compare G and the rail on the starboard side of P14."
+  ],
+  [
+    "mess",
+    "Chiefs’ port berth",
+    "A towel, folded kit and a loose blanket break up the two-high arrangement. Exact colours are unknown."
+  ],
+  [
+    "lockers",
+    "Chiefs’ starboard storage",
+    "End lockers alternate with lower chests. The shallow ceiling follows the taper above the guard."
+  ],
+  [
+    "wc",
+    "Forward washroom",
+    "G identifies the port washroom. The manual lists a pump toilet and hand wash-water pump. The fittings are reconstructed."
+  ],
+  [
+    "stores",
+    "Provision store",
+    "The opposite bay now holds restrained boxes, tins, bottles and parcels. The shelving pattern is an estimate."
+  ],
+  [
+    "bow",
+    "Forward division",
+    "The flat rectangular opening retains the inspected width and height. The supply and sanitary bays flank the approach."
+  ],
+  [
+    "return",
+    "Looking aft",
+    "The staggered joins reflect different boundaries on opposite sides of the passage."
+  ],
+  [
+    "hatch",
+    "Control-room entrance",
+    "The offset coaming remains clear of the captain’s partition and the receiver space."
+  ],
+  [
+    "crown",
+    "Overhead detail",
+    "The paired trunks and smaller conductors run above the lining. The exact routes are provisional."
+  ],
+  [
+    "desk",
+    "Looking forward at the desk",
+    "Compare P16. Twin cabinet leaves and a pinned notice above the writing surface, berth to port."
+  ],
+  [
+    "hook",
+    "Headband and cable",
+    "Both earpieces now hang from the spring on a fixed hook, away from the dials. The cord returns to the panel."
+  ],
+  [
+    "bench",
+    "Inside the wireless entrance",
+    "A timber return gives the operator some separation from the passage. The exact door arrangement remains uncertain."
+  ],
+  [
+    "heads",
+    "Basin and pedestal",
+    "Close inspection through the washroom opening. The basin is bracketed to the partition. The toilet remains clear of stores."
+  ],
+  [
+    "locker",
+    "Lower berth and case",
+    "A strapped kit bag against the lining, light rail above and blanket over the lower bunk."
+  ],
+  [
+    "walk-threshold",
+    "Entry · crouched",
+    "Application camera • 5.1B only. Sampled while traversing the connected interior."
+  ],
+  [
+    "walk-radio",
+    "Wireless · crouched",
+    "Application camera • 5.1B only. Sampled while traversing the connected interior."
+  ],
+  [
+    "walk-desk",
+    "Captain’s desk · crouched",
+    "Application camera • 5.1B only. Sampled while traversing the connected interior."
+  ],
+  [
+    "walk-listen",
+    "Listening · crouched",
+    "Application camera • 5.1B only. Sampled while traversing the connected interior."
+  ],
+  [
+    "walk-aisle",
+    "Passage · standing",
+    "Application camera • 5.1B only. Sampled while traversing the connected interior."
+  ],
+  [
+    "walk-mess",
+    "Wardroom · standing",
+    "Application camera • 5.1B only. Sampled while traversing the connected interior."
+  ],
+  [
+    "walk-chief",
+    "Chiefs · standing",
+    "Application camera • 5.1B only. Sampled while traversing the connected interior."
+  ],
+  [
+    "walk-wash",
+    "Washroom · crouched",
+    "Application camera • 5.1B only. Sampled while traversing the connected interior."
+  ],
+  [
+    "walk-store",
+    "Store · crouched",
+    "Application camera • 5.1B only. Sampled while traversing the connected interior."
+  ],
+  [
+    "walk-aft",
+    "From the torpedo room",
+    "Application camera • 5.1B only. Sampled while traversing the connected interior."
+  ],
+  [
+    "walk-forward",
+    "Facing the bow beyond the doorway",
+    "Application camera • 5.1B only. Sampled while traversing the connected interior."
+  ],
+  [
+    "walk-hatch",
+    "Return to control",
+    "Application camera • 5.1B only. Sampled while traversing the connected interior."
+  ]
+]
+const files={}
+const path=k=>files[k+'.jpg']||k+'.jpg'
+let index=0
+const bar=document.querySelector('input'),rule=document.querySelector('i')
+rows.forEach(([k,n],i)=>menu.add(new Option(String(i+1).padStart(2,'0')+'   '+n)))
+function split(v){
+ bar.value=v
+ rule.style.left=v+'%'
+ older.style.clipPath='inset(0 '+(100-v)+'% 0 0)'
+}
+function show(i){
+ index=(i+rows.length)%rows.length
+ const [key,name,note]=rows[index],single=key.startsWith('walk-')
+ menu.selectedIndex=index
+ document.querySelector('h2').textContent=name
+ document.querySelector('p').textContent=note
+ document.querySelector('output').textContent=(index+1)+' / '+rows.length
+ document.querySelector('footer').style.display=single?'none':'flex'
+ newer.src=path(single?key:'after-'+key)
+ older.hidden=rule.hidden=single
+ if(!single)older.src=path('before-'+key)
+ split(50)
+}
+onkeydown=e=>{if(e.target.matches('select,input'))return;if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1)}
+show(0)
+</script></html>

@@ -1,5 +1,5 @@
 import { firstPerson } from '../config/settings.ts'
-import { foreRoom, boat, section } from '../config/dimensions.ts'
+import { accommodation, foreRoom, boat, section } from '../config/dimensions.ts'
 import { type Block, type Level, floor, openings, pressureSection } from '../interior/layout.ts'
 
 export type Pose = { level: Level; x: number; z: number }
@@ -111,13 +111,17 @@ export class Collision {
       // Help shoulders line up as the visitor walks towards an open coaming.
       const j = nearOpening(p, 1.34),
         d = openings[j]
+      // Approaching the port-offset throat from the wardroom, stay
+      // in the passage until the captain's jamb is behind the shoulder.
+      const guide = d?.frame === 50.5 && p.x > accommodation.captain - 0.19 ? -0.118 : d?.z
       if (
         d &&
-        Math.abs(d.z - z) < 0.53 &&
+        guide !== undefined &&
+        Math.abs(guide - z) < 0.53 &&
         (d.x - p.x) * dx > 0 &&
         Math.abs(dz) < Math.abs(dx) * 0.45
       )
-        z += Math.sign(d.z - z) * Math.min((Math.abs(dx) * 1.4) / n, Math.abs(d.z - z))
+        z += Math.sign(guide - z) * Math.min((Math.abs(dx) * 1.4) / n, Math.abs(guide - z))
       if (
         d?.round &&
         Math.abs(p.x - d.x) < 0.64 &&

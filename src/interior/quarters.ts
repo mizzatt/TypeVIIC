@@ -1,6 +1,6 @@
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { LatheGeometry, Vector2 } from 'three'
-import { desk, receiver, stove } from './cabins.ts'
+import { stove } from './cabins.ts'
 import { handle, face } from './fittings.ts'
 import { Compartment, c } from './Compartment.ts'
 import { floor, pressureSection } from './layout.ts'
@@ -109,12 +109,6 @@ function cupboard(m: Compartment, x: number, z: number, l: number, height = 1.5,
     )
   }
 }
-function table(m: Compartment, x: number, z: number, length: number) {
-  const y = floor(x)
-  m.block(x, z, length, 0.48)
-  for (const a of sides) m.post(c.casing, x + a * length * 0.34, y, z, 0.72, 0.036)
-  m.round(c.planks, [x, y + 0.74, z], [length, 0.063, 0.48])
-}
 function partition(m: Compartment, x: number, z: number, l: number, w: number) {
   const y = floor(x)
   m.block(x, z, l, w)
@@ -156,49 +150,7 @@ export function aftQuarters(m: Compartment) {
   }
 }
 
-export function forwardQuarters(m: Compartment) {
-  // Port captain and wardroom opposite the listening and radio recesses.
-  desk(m, 7.19, -0.71, 1.02)
-  desk(m, 9.59, -0.6, 1.45)
-  bunk(m, 7.39, -1.25, 1)
-  table(m, 7.19, -0.71, 1.02)
-  for (const x of [5.973, 7.257, 8.73]) partition(m, x, 0.997, 0.04, 1.157)
-  for (const x of [6.61, 7.996]) {
-    table(m, x, 1.25, 1.22)
-    receiver(m, x, x < 7)
-    const y = floor(x)
-    m.round(c.oak, [x, y + 1.615, 1.32], [1.23, 0.059, 0.413])
-    for (const u of [x - 0.594, x + 0.594]) {
-      m.post(c.trim, u, y + 0.755, 1.164, 0.868, 0.025)
-      m.post(c.trim, u, y + 0.755, 1.43, 0.868, 0.025)
-    }
-    m.round(c.trim, [x + 0.46, y + 1.278, 0.404], [0.291, 0.68, 0.026])
-    m.round(c.oak, [x + 0.46, y + 1.278, 0.388], [0.252, 0.636, 0.023])
-    handle(m, x + 0.46, y + 1.136, 0.377, -1)
-    partition(m, x + 0.46, 0.43, 0.37, 0.046)
-  }
-  // Upper lockers rest on the panelled backs of the transoms.
-  for (const x of [7.39, 9.54]) {
-    const y = floor(x)
-    m.box(c.trim, [x, y + 1.329, -1.369], [1.834, 0.237, 0.319])
-    for (const a of [-1, 0, 1]) {
-      const u = x + a * 0.599
-      m.round(c.oak, [u, y + 1.327, -1.205], [0.585, 0.202, 0.026])
-      face(m, [u, y + 1.291, -1.19], Math.PI).pin(c.brass, 0, 0, 0, 0.027, 0.019)
-      for (const dx of [-0.228, 0.228])
-        m.box(c.brass, [u + dx, y + 1.412, -1.185], [0.053, 0.026, 0.014])
-    }
-  }
-  partition(m, 8.49, -0.97, 0.05, 1.17)
-  bunk(m, 9.54, -1.18, 1)
-  table(m, 9.59, -0.6, 1.45)
-  bunk(m, 9.75, 1.04, 2)
-  for (const s of sides) {
-    partition(m, 10.75, s * 0.96, 0.057, 1.11)
-    bunk(m, 11.69, s * 0.92, 2, 1.8)
-    cupboard(m, 12.72, s * 0.83, 0.29, 1.48, 0.71)
-  }
-}
+export { forwardQuarters } from './accommodation.ts'
 export { bowRoom, bowHeights } from './forward.ts'
 export function breech(m: Compartment, x: number, y: number, z: number, dir: number) {
   // Only the sealed room-side housings. No bore or internal mechanisms.
