@@ -22,6 +22,11 @@ export const c = {
   lamp: 0xffe7bb,
   edge: 0xd9deb2,
   face: 0xe2ddc5,
+  copper: 0xb1734e,
+  insulation: 0x292a25,
+  rubber: 0x191917,
+  glass: 0x243839,
+  wool: 0x666a61,
   red: 0x8b4133,
 }
 
@@ -50,27 +55,43 @@ function contacts(blocks: Block[]) {
 
 // Grain follows the local joinery. Keep sea fog and exterior shaders off this layer.
 function finish(color: number, mask?: T.DataTexture) {
-  const metal = [c.nickel, c.brass, c.deck, c.iron].includes(color)
+  const metal = [c.nickel, c.brass, c.deck, c.iron, c.copper].includes(color)
   const timber = [c.oak, c.trim, c.planks].includes(color)
   const mat = new T.MeshStandardMaterial({
     color,
     fog: false,
     side: T.DoubleSide,
-    roughness: metal ? 0.43 : timber ? 0.53 : 0.71,
+    roughness:
+      color === c.glass
+        ? 0.16
+        : metal
+          ? 0.355
+          : timber
+            ? 0.49
+            : [c.canvas, c.linen, c.wool].includes(color)
+              ? 0.95
+              : 0.625,
     metalness: metal ? 0.46 : 0.08,
     emissive: color === c.lamp ? c.lamp : color === c.edge ? 0x393e26 : 0,
   })
   const grain = timber
     ? `
-    float a=p.z*91.+p.y*78.+sin(p.x*3.+p.y*11.)*.85;
+    float a=p.z*96.+p.y*121.+sin(p.x*3.+p.y*11.)*1.67+sin(p.z*30.+p.x*4.)*.78;
     diffuseColor.rgb*=.93+.047*sin(a)+.075*sin(a*3.1+sin(a*.31));
   `
-    : color === c.deck
+    : [c.wool, c.canvas, c.linen].includes(color)
       ? `
+        diffuseColor.rgb*=.92+.045*sin(260.*p.x)*cos(320.*(p.y+p.z))+.045*sin(p.x*20.+sin(p.z*21.)+p.y*36.);
+      `
+      : color === c.deck
+        ? `
     vec2 grid=abs(fract(vec2(p.x+p.z,p.x-p.z)*18.)-.5);
-    diffuseColor.rgb*=1.-.22*step(grid.x,.12)*step(grid.y,.33);
+    float mark=step(grid.x,.12)*step(grid.y,.33);
+    float wear=(1.-smoothstep(.04,.72,abs(p.z)))*.14;
+    float oil=step(p.x,-7.5)*smoothstep(.23,.48,abs(p.z))*(.12+.09*sin(p.z*31.+sin(7.*p.x)));
+    diffuseColor.rgb*=.91-.26*mark+wear-oil;
   `
-      : ''
+        : ''
   const shadow = mask
     ? `float occlusion=texture2D(footprints,p.xz/vec2(51.2,4.8)+.5).r;
     diffuseColor.rgb*=mix(occlusion,1.,smoothstep(-1.87,-1.26,p.y));`
@@ -87,6 +108,8 @@ function finish(color: number, mask?: T.DataTexture) {
         '#include <color_fragment>',
         `#include <color_fragment>
       diffuseColor.rgb*=.96+.065*fract(sin(dot(floor(p*490.),vec3(.172,4.25,1.77)))*1635.);
+      float patina=sin(9.*p.x+4.*sin(p.z*9.))*cos(12.*p.y+sin(24.*p.z));
+      diffuseColor.rgb*=.965+.045*patina;
       ${shadow}
       ${grain}`,
       )

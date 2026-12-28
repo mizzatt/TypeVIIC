@@ -11,6 +11,7 @@ export class Input {
     readonly sim: DiveController,
     camera: FirstPerson,
     canvas: HTMLCanvasElement,
+    dim: () => void,
   ) {
     const options = { signal: this.events.signal }
     const clear = () => this.keys.clear()
@@ -24,6 +25,7 @@ export class Input {
         if (!this.active || e.metaKey || e.altKey || document.querySelector('dialog[open]')) return
         if (!e.repeat) {
           if (e.key === 'Control' || e.code === 'KeyC') visitor.toggleCrouch()
+          if (e.code === 'KeyL' && visitor.insideView && !visitor.climb) dim()
           if (e.code === 'KeyE') this.action()?.use()
         }
         if (!e.ctrlKey) this.keys.add(e.code)

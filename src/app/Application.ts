@@ -15,7 +15,9 @@ export function start(canvas: HTMLCanvasElement) {
   const first = new FirstPerson()
   const sim = new DiveController()
   const visitor = new Movement(world.interior.blocks)
-  const input = new Input(visitor, sim, first, canvas)
+  const input = new Input(visitor, sim, first, canvas, () =>
+    world.interior.toggleLight(visitor.eye),
+  )
   let quality: Quality = 'Medium'
   function resize() {
     renderer.resize(innerWidth, innerHeight, quality)

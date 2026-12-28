@@ -56,7 +56,7 @@ For every significant modelling or rendering change, capture matching overview a
 
 Follow the [verification steps](AGENTS.md#every-significant-modelling-or-rendering-change). Report the comparison views, reference findings, measured performance across Low, Medium and High, remaining inaccuracies, visual limitations and checks that could not be completed. Automated tests establish only the properties they check. Claims of historical accuracy or photorealism require sufficient historical and visual evidence.
 
-## Implemented through Phase 4
+## Implemented through Phase 5
 
 - One procedural exterior in an animated ocean, with sunlight, sky, fog, wave motion, underwater colour and lighting. Maintain a full-viewport scene and compact controls for modes, state, depth, help, reset, fullscreen and three quality levels.
 - A damped external camera with bounded zoom, resize handling and a shared vessel model. Four selectable destinations share a controller. Submerging and Surfacing are temporary states with conflicting requests locked out.
@@ -104,6 +104,10 @@ The four forward and single aft exterior shutters stay closed and follow the ski
 ### Historical interior and first person · Phase 4
 
 Keep the [connected foundation](docs/interior.md) in the vessel frame. Preserve six rooms, dished control-room divisions, lighter flat bulkheads elsewhere, and the constrained paths between major fittings. Keep both periscope stations distinct. Support the surface deck, bridge, ladder transfers, return-before-dive choice and interior exploration at every depth. Scope views use the raised optical windows and preserve position. Movement is a visitor aid. Equipment remains inert.
+
+### Detailed interior · Phase 5
+
+Use the [compartment study](docs/interior-reconstruction.md) and its camera pairs for future work. Preserve the separate listening and wireless benches, accommodation by rank, galley opposite the heads, optical stations, enclosed motor boards, twin G.W. engine banks and closed end housings. Recheck fittings against normal underway evidence before adding labels or concealed parts. Retain room lighting control and a dry cabin at every depth. Keep total standing height provisionally at 1.7272 m and eye height at 1.562 m. This visitor choice establishes no historical recruitment limit.
 
 ## Confirmed future requirements
 

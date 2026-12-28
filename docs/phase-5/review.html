@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Type VIIC · Inside U 570</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #0b1821;
+      color: #eef0e9;
+      font:
+        16px/1.5 system-ui,
+        sans-serif;
+    }
+    main {
+      width: min(1100px, 94%);
+      margin: 3vh auto;
+    }
+    header,
+    nav,
+    section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    header {
+      margin-bottom: 16px;
+    }
+    small {
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #e7c389;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    h1 {
+      font:
+        normal clamp(24px, 4vw, 42px) Georgia,
+        serif;
+      margin: 5px 0;
+    }
+    button,
+    select {
+      color: inherit;
+      border: 1px solid #4e606b;
+      border-radius: 6px;
+      padding: 0.62em 0.89em;
+      background: #132935;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    select {
+      max-width: 54%;
+    }
+    button:hover,
+    button[aria-pressed='true'] {
+      background: #e7c389;
+      color: #132935;
+    }
+    figure {
+      position: relative;
+      margin: 0;
+      background: #122431;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: min(56vw, 61vh);
+      object-fit: contain;
+    }
+    section {
+      margin-top: 18px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: 0.01em;
+    }
+    p {
+      color: #bacad0;
+      margin: 6px 0 18px;
+    }
+    #count {
+      font-variant-numeric: tabular-nums;
+    }
+    #context {
+      font-size: 13px;
+      color: #9ab0ba;
+      border-top: 1px solid #334753;
+      padding-top: 14px;
+      margin-top: 18px;
+    }
+    @media (max-width: 700px) {
+      header {
+        display: block;
+      }
+      select {
+        max-width: 100%;
+        width: 100%;
+      }
+      h2 {
+        font-size: 17px;
+      }
+      img {
+        height: 54vw;
+      }
+      button {
+        font-size: 13px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div>
+        <small>Type VIIC &nbsp; / &nbsp; Phase 5</small>
+        <h1>Inside U 570</h1>
+      </div>
+      <select aria-label="Choose a view" id="choice"></select>
+    </header>
+    <figure><img id="frame" alt="" /></figure>
+    <section>
+      <h2 id="name"></h2>
+      <button id="compare" hidden>Show before</button>
+    </section>
+    <p id="note"></p>
+    <nav>
+      <button id="prev">← Previous</button><small id="count"></small
+      ><button id="next">Next →</button>
+    </nav>
+    <p id="context">
+      August 1941 reconstruction · Compare the same camera in Phase 4 and Phase 5. Use ← and → to change rooms. The final two pairs follow the visitor. Equipment placement, finishes and clearances remain estimates.
+    </p>
+  </main>
+  <script>
+    const views = [
+    [
+        "start",
+        "Control room",
+        "Look past the aft trunk toward the forward optics. The lamp guards and service brackets follow the curved overhead."
+    ],
+    [
+        "panel",
+        "Starboard instruments",
+        "Separate scales, wheels and gauges draw on US photos 18–21. The dial readings have no operating meaning."
+    ],
+    [
+        "ladder",
+        "Overhead and access",
+        "The trunk and ladder must share a tight space with cables and the forward instrument bank."
+    ],
+    [
+        "tower-aft",
+        "Inside the tower",
+        "The seated station is aft. The optical head, handles and lines retain the separate tower position."
+    ],
+    [
+        "tower-up",
+        "Upper hatch",
+        "Look up from beside the ladder. The upper lid rests closed above the forward instrument faces."
+    ],
+    [
+        "captain",
+        "Captain’s space",
+        "The timber facing and writing surface are reconstructed. The seat represents the berth made up for daytime use."
+    ],
+    [
+        "radio",
+        "Listening room",
+        "A headset on its stand and a stool face the smaller listening bench. Cabinet faces are indicative."
+    ],
+    [
+        "wireless",
+        "Wireless room",
+        "Compare the taller receiver on the opposite side of the bench. The partition leaves the booth visible."
+    ],
+    [
+        "wardroom",
+        "Wardroom",
+        "The transom seat and table stand opposite a two-tier berth. The finish and paper are illustrative."
+    ],
+    [
+        "chiefs",
+        "Chiefs’ quarters",
+        "Two tiers with bedding and storage contrast with the tighter three tiers aft."
+    ],
+    [
+        "forward",
+        "Forward room",
+        "Compare the high lockers, overhead beams and closed floor covers with photo 10. The lower pair of housings is partly concealed."
+    ],
+    [
+        "end",
+        "Closed bow housings",
+        "The raised timber flat obscures part of the lower pair. The number plates and centre fittings are inferred."
+    ],
+    [
+        "passage",
+        "Aft passage",
+        "The door remains offset to port. Ducts turn into boxes on either side of the bulkhead."
+    ],
+    [
+        "bunks",
+        "Petty officers’ quarters",
+        "Look between the three tiers of berths toward the galley. The stripes and bedding colours are inferred."
+    ],
+    [
+        "galley",
+        "Port galley",
+        "The manual specifies three hotplates, an oven and a boiler. The precise arrangement and stores are illustrative."
+    ],
+    [
+        "engines",
+        "Diesels",
+        "The two engine banks flank a grated passage. Look for the individual heads, handrails and inspection plates."
+    ],
+    [
+        "board",
+        "Engine gauge board",
+        "Look up and aft as in photo 26. Two groups flank a common gauge above the wheel."
+    ],
+    [
+        "motors",
+        "Main motors",
+        "Enclosed switchboards over banded motor casings replace the plain grille faces."
+    ],
+    [
+        "stern",
+        "Starboard switchboard",
+        "Meters, insulated handles and cable loops are exterior representations only."
+    ],
+    [
+        "aft",
+        "Aft auxiliaries",
+        "Separate instrument and wheel silhouettes lead back to a single closed housing."
+    ],
+    [
+        "welcome",
+        "Surface walk",
+        "Normal standing height in the running application at the control-room starting point."
+    ],
+    [
+        "submerged",
+        "Submerged walk",
+        "Same visitor position after returning from the deck. The sea and exterior lighting remain outside."
+    ]
+]
+    const el = (id) => document.getElementById(id)
+    let i = 0,
+      before = false
+    const paired = () => true
+    function show(n) {
+      i = (n + views.length) % views.length
+      const [key, title, note] = views[i]
+      el('choice').value = i
+      el('frame').src = (paired() ? (before ? 'before-' : 'after-') : '') + key + '.jpg'
+      el('frame').alt = title
+      el('name').textContent = title + (paired() ? (before ? ' · Before' : ' · After') : '')
+      el('note').textContent = note
+      el('count').textContent = i + 1 + ' / ' + views.length
+      el('compare').hidden = !paired()
+      el('compare').textContent = before ? 'Show after' : 'Show before'
+      el('compare').setAttribute('aria-pressed', before)
+    }
+    views.forEach((v, j) => el('choice').add(new Option(j + 1 + '   ' + v[1], j)))
+    el('choice').onchange = (e) => show(Number(e.target.value))
+    el('prev').onclick = () => show(i - 1)
+    el('next').onclick = () => show(i + 1)
+    el('compare').onclick = () => {
+      before = !before
+      show(i)
+    }
+    addEventListener('keydown', (e) => {
+      if (e.target === el('choice')) return
+      if (e.key === 'ArrowLeft') show(i - 1)
+      if (e.key === 'ArrowRight') show(i + 1)
+    })
+    show(0)
+  </script>
+</html>

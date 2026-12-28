@@ -181,3 +181,80 @@ test('interior batches use the cabin layer and fit the pressure envelope below t
     }
   })
 })
+
+test('visitor stature stays separate from eye height and seated equipment blocks the floor', async () => {
+  const { firstPerson: size } = await import('../src/config/settings.ts')
+  assert.equal(size.standingHeight, 1.7272)
+  assert.ok(size.standingEye < size.standingHeight && size.crouchedEye < size.crouchedHeight)
+  const w = visit()
+  for (const [x, z] of [
+    [6.7, 0.772],
+    [8.05, 0.772],
+    [-19.635, -0.981],
+    [-6.94, -0.7],
+    [3, -1.33],
+  ]) {
+    assert.equal(w.collision.clear({ x, z, level: 'hull' }, true), false)
+  }
+  for (const x of [-18, -11, -4, 7, 11.7, 17]) {
+    assert.ok(w.collision.clear({ x, z: 0, level: 'hull' }, false))
+  }
+})
+
+test('light state is local, reversible and distinct in the enclosed tower', () => {
+  const eye = new Vector3(2.1, -0.4, -0.61)
+  function sample(y) {
+    eye.y = y
+    interior.illuminate(eye)
+    const lamps = interior.group.children.filter((o) => o.isPointLight)
+    return lamps.reduce((nearest, lamp) =>
+      lamp.position.distanceTo(eye) < nearest.position.distanceTo(eye) ? lamp : nearest,
+    ).intensity
+  }
+  const full = sample(-0.4)
+  interior.toggleLight(eye)
+  const dim = sample(-0.4)
+  assert.ok(full > dim && dim > 0)
+  assert.ok(sample(2.15) > dim)
+  assert.equal(sample(-0.4), dim)
+  interior.toggleLight(eye)
+  assert.equal(sample(-0.4), full)
+})
+
+test('opening a bulkhead reveals the next room and closing it hides the furnishings', () => {
+  function triangles() {
+    interior.illuminate(new Vector3(1, -0.45, 0.7))
+    let count = 0
+    interior.group.traverseVisible((o) => {
+      if (o.isMesh) count += o.geometry.index.count / 3
+    })
+    return count
+  }
+  const initial = triangles()
+  interior.doors[3].rotation.y = -0.1
+  const through = triangles()
+  assert.ok(through > initial)
+  interior.doors[4].rotation.y = -1.57
+  assert.ok(triangles() > through)
+  interior.doors[3].rotation.y = 0
+  assert.equal(triangles(), initial)
+  interior.doors[4].rotation.y = 0
+})
+
+test('standing visitor stoops under the forward lamp guards and can still crouch', () => {
+  const w = visit()
+  const settle = () => {
+    for (let i = 0; i < 20; i++) w.update(0, 0, 0.05)
+    return w.eye.y - floor(w.pose.x)
+  }
+  const normal = settle()
+  w.pose.x = 19.24
+  w.pose.z = 0
+  const lowered = settle()
+  assert.ok(lowered < normal - 0.1)
+  w.toggleCrouch()
+  assert.ok(settle() < lowered)
+  w.toggleCrouch()
+  w.pose.x = 12
+  assert.ok(Math.abs(settle() - normal) < 0.001)
+})
