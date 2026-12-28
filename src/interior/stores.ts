@@ -3,7 +3,7 @@ import { Compartment, c } from './Compartment.ts'
 import { face, run } from './fittings.ts'
 
 const sides = [-1, 1]
-function tin(m: Compartment, x: number, y: number, z: number, i: number) {
+export function tin(m: Compartment, x: number, y: number, z: number, i: number) {
   const r = 0.052,
     h = i % 3 === 1 ? 0.124 : 0.144
   m.post(c.tin, x, y, z, h, r, r, 24)
@@ -23,7 +23,7 @@ function tin(m: Compartment, x: number, y: number, z: number, i: number) {
 
 // US inspection, British salvage narrative and contemporary U 93 food
 // account establish the cargo classes. Packaging and lashings are inferred.
-function crate(m: Compartment, x: number, y: number, z: number, contents: number) {
+export function crate(m: Compartment, x: number, y: number, z: number, contents: number) {
   const s = Math.sign(z)
   m.round(c.trim, [x, y + 0.012, z], [0.513, 0.024, 0.432], 0.004)
   for (const a of sides) {

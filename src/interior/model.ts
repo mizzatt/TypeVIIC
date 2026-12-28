@@ -24,7 +24,7 @@ export function createInterior() {
   const rooms = [motors, diesels, aftQuarters, control, forwardQuarters, bowRoom].map(
     (build, index) => {
       const fittings = new Compartment()
-      if (index !== 5) services(fittings, index)
+      if (index < 4) services(fittings, index)
       build(fittings)
       m.blocks.push(...fittings.blocks)
       const room = fittings.batch()
@@ -91,8 +91,8 @@ export function createInterior() {
   // Hooded local lights on the chart rail and the two receiving benches.
   for (const [x, y, z] of [
     [2.52, -0.402, -1.578],
-    [6.61, -0.381, 0.968],
-    [7.996, -0.381, 0.968],
+    [6.51, -0.42, 0.749],
+    [7.928, -0.42, 0.749],
   ]) {
     const s = Math.sign(z)
     if (s > 0) m.post(c.iron, x, y, z + 0.221, 0.11, 0.018)
@@ -100,6 +100,18 @@ export function createInterior() {
     m.axial(c.casing, [x, y, z], 0.062, 0.279)
     glass[roomAt(x)].axial(c.lamp, [x, y - 0.038, z], 0.035, 0.241)
     lamps.push(new T.Vector3(x, y - 0.116, z - s * 0.053))
+  }
+  for (const [x, z] of [
+    [7.963, -0.685],
+    [9.598, -0.816],
+    [11.56, -0.874],
+    [12.801, 0.03],
+  ]) {
+    const y = z > 0 ? -0.215 : -0.425
+    m.post(c.iron, x, y, z, z > 0 ? 0.355 : 0.188, 0.016)
+    m.axial(c.casting, [x, y, z], 0.051, 0.231)
+    glass[4].axial(c.lamp, [x, y - 0.033, z], 0.034, 0.211)
+    lamps.push(new T.Vector3(x, y - 0.135, z))
   }
   const lenses = glass.map((parts) => {
     const batch = parts.batch()
@@ -132,7 +144,7 @@ export function createInterior() {
       const { position, area } = bulbs[i]
       light.position.copy(position)
       const task = position.y < -0.474
-      light.distance = area === 5 ? 2.45 : task ? 1.32 : 3.35
+      light.distance = area === 4 ? (task ? 1.68 : 2.75) : area === 5 ? 2.45 : task ? 1.32 : 3.35
       light.color.setHex(
         [0xffe7ca, 0xffeacd, 0xffd69e, 0xffe3bd, 0xffd7aa, 0xffe0b7, 0xffdeb7][area],
       )
@@ -144,13 +156,15 @@ export function createInterior() {
           : task
             ? area === 5
               ? 0.98
-              : 0.38
+              : area === 4
+                ? 0.571
+                : 0.38
             : [
                 2.85,
                 3.55,
                 1.83,
                 2.54,
-                1.96,
+                1.68,
                 position.x > 20 ? 2.96 : position.x > 17 ? 1.86 : 2.34,
                 1.21,
               ][area]) *

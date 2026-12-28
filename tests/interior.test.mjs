@@ -401,3 +401,68 @@ test('visitor crosses both steps and the central boards in either posture', () =
     assert.ok(w.pose.x < 12.85)
   }
 })
+
+test('room 5 keeps the registered taper, split bays and usable centre passage', async () => {
+  const { accommodation: a } = await import('../src/config/dimensions.ts')
+  const { location } = await import('../src/interior/layout.ts')
+  assert.equal(a.throat, 5.4)
+  assert.equal(a.end, 13.2)
+  assert.ok(Math.abs(pressureSection(8.5).radius * 2 - 214 / 47.5) < 0.05)
+  for (const [x, pixel] of [
+    [a.captain, 1988],
+    [a.listening, 2024],
+    [a.ward, 2083],
+    [a.opposite, 2093],
+    [a.chiefs, 2184],
+    [a.stores, 2274],
+  ]) {
+    assert.ok(Math.abs(1682 + x * 47.5 - pixel) < 3)
+  }
+  for (const [x, name] of [
+    [6.5, 'Radio'],
+    [7.91, 'Listening'],
+    [9.49, 'Wardroom'],
+    [11.34, 'Chiefs'],
+    [12.738, 'Washroom'],
+  ]) {
+    assert.ok(location(x, 'hull').includes(name))
+  }
+  const w = visit()
+  for (let x = 6.25; x < 12.75; x += 0.025) {
+    assert.ok(w.collision.clear({ level: 'hull', x, z: 0 }, false), 'aisle at ' + x)
+  }
+  for (const [x, z] of [
+    [7.56, -0.6],
+    [8.13, -0.46],
+    [9.45, -0.53],
+    [12.76, -1.1],
+    [12.76, 0.93],
+    [7, 0.245],
+    [8.44, 0.245],
+  ]) {
+    assert.ok(!w.collision.clear({ level: 'hull', x, z }, true), 'fitting at ' + x)
+  }
+})
+test('forward accommodation has two single transoms and three pairs of berths', async () => {
+  const { Compartment, c } = await import('../src/interior/Compartment.ts')
+  const { forwardQuarters } = await import('../src/interior/accommodation.ts')
+  const m = new Compartment()
+  forwardQuarters(m)
+  const p = m.batch().children.find((o) => o.material.color.getHex() === c.ticking).geometry
+    .attributes.position
+  const pairs = new Set()
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i),
+      z = p.getZ(i)
+    assert.ok(x > 8.65 && x < 12.47)
+    pairs.add(
+      [x < 10.57 ? 'ward' : 'chiefs', Math.sign(z), p.getY(i) < -1.21 ? 'lower' : 'upper'].join(
+        ' ',
+      ),
+    )
+  }
+  assert.equal(pairs.size, 6)
+  const bunks = m.blocks.filter((b) => b.length > 1.72 && b.width > 0.57 && b.width < 0.61)
+  assert.equal(bunks.length, 5)
+  assert.equal(bunks.filter((b) => b.x < 10.57 && b.z < 0).length, 2)
+})

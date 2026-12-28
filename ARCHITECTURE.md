@@ -149,3 +149,9 @@ Regenerate the general schematic with `node scripts/dimensions.mjs` and the [ove
 The forward batch now owns its services. `forward.ts` builds the recessed sole, static reserves and closures, `foreBerths.ts` the lining, soft goods and overhead structure, and `stores.ts` the supply bays and personal effects. The shared lighting pool still follows the eye. `foreRoom` supplies the common dimensions. Use `floor` for the structural margin, `walkingFloor` for the two steps and boards. The earlier camera drop description is superseded here by automatic stooping relative to the boards. Leave the deck and tower levels independent.
 
 Run `node scripts/forward-overlay.mjs` to refresh the [forward diagram](docs/phase-51a/overlay.html). Keep the old camera coordinates in [views.json](docs/phase-51a/views.json) for direct comparison. Actual walking views must follow the current footing.
+
+## Phase 5.1B · Room 5
+
+The existing forward quarters batch delegates to `interior/accommodation.ts`. It owns the berths, sanitary bay and provision store. `joinery.ts` uses one section for the sloping liner and screen edges. `signals.ts` builds the two nonfunctional workstations. These replace the provisional desk and receiver builders. Both forward batches supply their own services. The torpedo room exports its existing fabric and provision builders unchanged. No runtime resources were added.
+
+Use `accommodation` for the staggered boundaries. The trigger for aligning to the offset control hatch now accounts for the captain’s post on the way aft. The shared character dimensions and light pool are unchanged. Regenerate the [overlay](docs/phase-51b/overlay.html) with `node scripts/accommodation-overlay.mjs`. Keep the recorded [eyes and targets](docs/phase-51b/views.json) separate from moving camera checks.

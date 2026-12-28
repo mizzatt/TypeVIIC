@@ -107,7 +107,7 @@ Keep the [connected foundation](docs/interior.md) in the vessel frame. Preserve 
 
 ### Detailed interior · Phase 5
 
-Review the interior one compartment at a time. Start with the [forward room under patrol conditions](docs/phase-51a/audit.md). Preserve the distinction between the permanent flat, four trench reserves and two extra reserves under temporary boards. Require owner visual review before moving to the next compartment.
+Review the interior one compartment at a time. Retain the [forward room under patrol conditions](docs/phase-51a/audit.md). The [forward accommodation record](docs/phase-51b/audit.md) supersedes earlier provisional room 5 layouts. Keep its communications equipment static and its provision store separate from the port washroom. Preserve the distinction between the permanent flat, four trench reserves and two extra reserves under temporary boards. Require owner visual review before moving to the next compartment.
 
 Use the [registered arrangement](docs/phase-51/registration.md), [assembly audit](docs/phase-51/audit.md) and [matched camera pairs](docs/phase-51/review.html) for future work. They supersede conflicting prototype stations, sloping floors and booth labels in the [earlier study](docs/interior-reconstruction.md). Preserve the separate listening and wireless benches, accommodation by rank, galley opposite the heads, optical stations, enclosed motor boards, twin G.W. engine banks and closed end housings. Recheck fittings against normal underway evidence before adding labels or concealed parts. Retain room lighting control and a dry cabin at every depth. Keep total standing height provisionally at 1.7272 m and eye height at 1.562 m. This visitor choice establishes no historical recruitment limit.
 

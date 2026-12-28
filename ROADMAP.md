@@ -98,7 +98,13 @@ See [Phase 3 evidence and limitations](docs/phase-3.md). Check frame times on de
 
 - [x] Register the forward envelope and frame 70. Rebuild the stepped sole, stowage, closures, berths, overhead gear and patrol stores. Record [evidence and limitations](docs/phase-51a/audit.md).
 - [x] Compare [19 fixed cameras and eight walking views](docs/phase-51a/review.html) with the [plan and section overlay](docs/phase-51a/overlay.html).
-- [ ] Owner review of the forward room is required before starting another compartment. Revisit installation sheets, packing, visual clearance and hardware rendering cost.
+- [x] Owner reviewed the forward room and requested progression to the accommodation. Retain the open installation, packing and rendering questions in its audit.
+
+### Phase 5.1B · Forward accommodation and communications
+
+- [x] Compare frames 50½–63 against [G and the surveys](docs/phase-51b/registration.md). Reconstruct the captain’s berth, wardroom, chiefs’ quarters, wireless and listening spaces, port washroom and starboard store.
+- [x] Check [matching views and traversal](docs/phase-51b/review.html) and [overlay the section](docs/phase-51b/overlay.html).
+- [ ] Obtain owner review before proceeding. Check the [remaining installation uncertainties and rendering cost](docs/phase-51b/audit.md) when better evidence or hardware is available.
 
 ## Phase 6 · Audio, machinery animation and atmosphere
 

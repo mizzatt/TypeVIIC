@@ -1,4 +1,5 @@
 import {
+  accommodation,
   boat,
   divisions,
   foreRoom,
@@ -75,7 +76,15 @@ export function location(x: number, level: Level) {
   if (x < after.x) return x < -5.9 ? 'Galley' : 'Petty officers’ quarters'
   if (x < fore.x) return 'Control room'
   if (x < bow.x)
-    return x < 8.62 ? 'Radio & listening rooms' : x < 10.7 ? 'Wardroom' : 'Chiefs’ quarters'
+    return x < accommodation.listening
+      ? 'Radio office · Captain'
+      : x < accommodation.opposite
+        ? 'Listening room · Captain'
+        : x < accommodation.chiefs
+          ? 'Wardroom'
+          : x < accommodation.stores
+            ? 'Chiefs’ quarters'
+            : 'Washroom · Store'
   return 'Forward compartment'
 }
 
