@@ -4,7 +4,7 @@ import { Compartment, c } from './Compartment.ts'
 import { face, run, handle } from './fittings.ts'
 import { bag, pad } from './foreBerths.ts'
 import { tin, crate } from './stores.ts'
-import { ledger, books, curtain, locker, signs, sole, stool, lining } from './joinery.ts'
+import { ledger, books, locker, signs, sole, stool, lining } from './joinery.ts'
 import { signals } from './signals.ts'
 
 // Port transoms are single. Opposite the wardroom and on both sides of
@@ -134,7 +134,7 @@ function captain(m: Compartment) {
   books(m, 6.792, -0.907, -1.002, 8)
   m.box(c.oak, [6.902, -0.926, -1.018], [0.49, 0.041, 0.244])
   handle(m, 6.902, -0.926, -0.899, 1, 0.385)
-  // A coat hanging on the aft screen, inside the curtain.
+  // A coat hanging on the aft screen.
   const u = 6.556
   m.axial(c.brass, [6.522, -0.506, -0.656], 0.012, 0.124)
   m.rim(c.leather, [u, -0.532, -0.656], 0.034, 0.006)
@@ -169,10 +169,6 @@ function captain(m: Compartment) {
     )
   for (let i = 0; i < 5; i++) m.axial(c.iron, [u + 0.049, -0.708 - 0.084 * i, -0.659], 0.009, 0.013)
   m.block(u, -0.656, 0.268, 0.397)
-  // Gather at the ends so the narrow opening and desk remain visible.
-  for (const u of [6.505, 8.389]) m.rod(c.iron, [u, -0.243, -0.351], [u, -0.164, -0.356], 0.011)
-  m.axial(c.brass, [7.446, -0.243, -0.351], 0.012, 1.962)
-  for (const u of [6.672, 8.221]) curtain(m, u, -0.351, 0.27, -0.243, 1.49, c.wool, 8)
 }
 
 function wardroom(m: Compartment) {
@@ -219,10 +215,6 @@ function chiefs(m: Compartment) {
     const x = s < 0 ? 10.87 : 12.196
     locker(m, x, -1.223, s * 0.385, 0.422, 1.322, 0.302, 1)
     locker(m, s < 0 ? 12.206 : 10.841, -1.629, s * 0.391, 0.392, 0.518, 0.296, 1)
-    const u = s < 0 ? 11.599 : 11.461
-    m.axial(c.brass, [u, -0.387, s * 0.658], 0.012, 0.652)
-    for (const t of signs) m.post(c.iron, u + t * 0.31, -0.398, s * 0.658, 0.166, 0.012)
-    curtain(m, u, s * 0.658, 0.275, -0.387, s < 0 ? 0.466 : 0.347, s < 0 ? c.canvas : c.navy)
   }
   // Selected personal kit on top of a locker, inside the rail.
   pad(m, c.navy, [12.194, -1.324, -0.548], [0.345, 0.103, 0.267], 1)
@@ -321,13 +313,7 @@ function washroom(m: Compartment) {
   m.axial(c.casting, [12.984, -0.845, -0.732], 0.083, 0.164)
   m.rod(c.brass, [12.894, -0.845, -0.735], [12.894, -0.748, -0.534], 0.013)
   m.axial(c.black, [12.854, -0.748, -0.534], 0.02, 0.108)
-  // Gather to the aft jamb, outside the basin and pump envelope.
-  for (const u of [12.543, 13.082]) {
-    m.rod(c.iron, [u, -0.323, -0.5], [u, -0.323, -0.413], 0.011)
-    m.axial(c.bronze, [u, -0.323, -0.413], 0.019, 0.028)
-  }
-  m.axial(c.brass, [12.8125, -0.323, -0.413], 0.01, 0.579)
-  curtain(m, 12.65, -0.413, 0.163, -0.323, 1.478, c.linen)
+  m.block(12.997, -0.674, 0.4, 0.335)
 }
 
 function provisionStore(m: Compartment) {

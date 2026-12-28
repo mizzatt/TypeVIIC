@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { Vector3 } from 'three'
 import { Compartment, c } from '../src/interior/Compartment.ts'
 import { forwardQuarters, bowRoom } from '../src/interior/quarters.ts'
+import { accommodationLights } from '../src/interior/accommodationLights.ts'
 import { Movement } from '../src/player/Movement.ts'
 import { foreRoom } from '../src/config/dimensions.ts'
 
@@ -28,47 +29,47 @@ function capture(build) {
 }
 const room = capture(forwardQuarters),
   bow = capture(bowRoom)
-const panels = room.parts.filter((p) => p.g.type === 'PlaneGeometry' && p.size.y > 1.4)
-function minWidth({ g }) {
-  const stride = g.parameters.widthSegments + 1,
-    p = g.attributes.position
-  let min = Infinity
-  for (let j = 0; j < p.count; j += stride) {
-    let width = 0
-    for (let i = j + 1; i < j + stride; i++)
-      width += Math.hypot(p.getX(i) - p.getX(i - 1), p.getZ(i) - p.getZ(i - 1))
-    min = Math.min(width, min)
+
+test('forward screens have no speculative drapes or retained curtain footprints', () => {
+  const visitor = new Movement(room.blocks)
+  for (const { g, box } of room.parts) {
+    if (g.type === 'PlaneGeometry') assert.ok(box.max.y < -1.25, 'hanging panel')
   }
-  return min
-}
-test('gathered panels retain cloth across the full opening at every height', () => {
-  assert.equal(panels.length, 3)
-  const wc = panels.find((p) => p.mid.x > 12)
-  const jambs = room.parts
-    .filter(
-      (p) =>
-        p.color === c.trim && p.mid.x > 12.5 && Math.abs(p.mid.z + 0.515) < 0.001 && p.size.y > 1.6,
+  for (const [x, z] of [
+    [6.672, -0.351],
+    [8.2, -0.157],
+    [11.599, -0.658],
+    [11.461, 0.658],
+    [12.65, -0.413],
+  ]) {
+    assert.ok(
+      !room.blocks.some((b) => Math.abs(x - b.x) < b.length / 2 && Math.abs(z - b.z) < b.width / 2),
+      'stale footprint at ' + x,
     )
-    .sort((a, b) => a.mid.x - b.mid.x)
-  assert.equal(jambs.length, 2)
-  const gap = jambs[1].box.min.x - jambs[0].box.max.x
-  assert.ok(minWidth(wc) > gap + 0.06)
-  assert.ok(wc.box.min.y > -1.89 && wc.box.min.y < -1.8 && wc.box.max.y > -0.36)
-  assert.ok(wc.box.min.z > jambs[0].box.max.z && wc.box.max.z < -0.36)
-  assert.ok(panels.filter((p) => p !== wc).reduce((a, p) => a + minWidth(p), 0) > 1.99)
-  for (const panel of panels) {
-    const neighbours = room.parts.filter(
-      (p) => p.color !== panel.color && p.color !== c.brass && p.box.intersectsBox(panel.box),
+  }
+  assert.ok(visitor.collision.clear({ ...visitor.pose, x: 6.672, z: -0.157 }, true))
+  assert.ok(!visitor.collision.clear({ ...visitor.pose, x: 12.86, z: -0.54 }, true))
+})
+test('local lamps seat flush against the sloped boards and keep glass clear of furniture', () => {
+  const fittings = capture((m) => accommodationLights(m, m)).parts
+  const plates = fittings.filter((p) => p.color === c.casting)
+  assert.equal(plates.length, 4)
+  for (const plate of plates) {
+    const { g, mid } = plate,
+      p = g.attributes.position
+    const lens = fittings.find(
+      (f) => f.color === c.lamp && Math.abs(f.mid.x - mid.x) < 0.001 && f.mid.z * mid.z > 0,
     )
-    assert.deepEqual(
-      neighbours.map((p) => p.mid.toArray()),
-      [],
-    )
-    const v = new Movement(room.blocks)
-    assert.ok(!v.collision.clear({ ...v.pose, x: panel.mid.x, z: panel.mid.z }, true))
-    assert.ok(v.collision.clear({ ...v.pose, x: panel.mid.x, z: 0 }, true))
-    if (panel.mid.x < 9)
-      assert.ok(v.collision.clear({ ...v.pose, x: panel.mid.x, z: -0.157 }, true))
+    assert.ok(lens)
+    const slope = 0.171 / 0.695
+    const offset = []
+    for (let i = 0; i < p.count; i++) {
+      const panel = -0.174 - slope * (Math.abs(p.getZ(i)) - 0.335) - 0.01 * Math.hypot(1, slope)
+      offset.push(p.getY(i) - panel)
+    }
+    assert.ok(Math.max(...offset) > 0 && Math.max(...offset) < 0.004)
+    assert.ok(Math.abs(mid.z) > 0.7 && Math.abs(mid.z) < 0.99)
+    assert.ok(!room.parts.some((f) => lens.box.intersectsBox(f.box)))
   }
 })
 test('six individual berth posts and a clear partition at the listening room', () => {

@@ -109,7 +109,8 @@ See [Phase 3 evidence and limitations](docs/phase-3.md). Check frame times on de
 ### Phase 5.1C · Forward interior refinement
 
 - [x] Check both forward sections together. Correct curtain coverage, stowage, bedding, cable and pipe routing, lighting and passage clearance. See the [review record](docs/phase-51c/audit.md).
-- [ ] Owner to review [the paired cameras and continuous route samples](docs/phase-51c/review.html) before central control room reconstruction. Confirm the privacy fitting against a dated installation view if one becomes available.
+- [x] Revisit room 5 after owner feedback. Remove speculative curtains and their rails, fit covered lamps to the lining and check overhead clearances. See the [follow-up audit](docs/phase-51c/lighting/audit.md).
+- [ ] Await owner review of the [revised accommodation](docs/phase-51c/lighting/review.html) before central control room reconstruction.
 
 ## Phase 6 · Audio, machinery animation and atmosphere
 

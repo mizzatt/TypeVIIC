@@ -7,6 +7,7 @@ import { aftQuarters, bowRoom, forwardQuarters } from './quarters.ts'
 import { diesels, motors } from './machinery.ts'
 import { openings, pressureSection } from './layout.ts'
 import { shell, bulkhead, towerShell, lid } from './structure.ts'
+import { accommodationLights } from './accommodationLights.ts'
 import { boat, passage } from '../config/dimensions.ts'
 
 export function createInterior() {
@@ -64,10 +65,11 @@ export function createInterior() {
     [0.48, -0.32],
     [3.087, 0.245],
     [4.56, 0.266],
-    [6.52, 0],
-    [8.11, 0],
-    [9.96, 0],
-    [11.81, 0],
+    // Seat each passage fitting in a clear interval between pressure frames.
+    [6.39, 0],
+    [8.18, 0],
+    [9.97, 0],
+    [12.35, 0],
     [14.67, -0.157],
     [16.594, 0.184],
     [18.793, -0.153],
@@ -88,42 +90,17 @@ export function createInterior() {
     lamp(x, -0.647, z)
   }
   lamp(2.06, 2.995, -0.465)
-  function hood(x: number, y: number, z: number, length: number) {
-    const shade = new T.CylinderGeometry(0.054, 0.054, length, 24, 1, true, -0.27, Math.PI + 0.54)
-    m.add(c.casting, shade.rotateZ(Math.PI / 2), [x, y, z])
-    for (const t of [-1, 1]) {
-      m.axial(c.iron, [x + t * (length / 2 - 0.005), y, z], 0.055, 0.012)
-      m.axial(c.brass, [x + t * (length / 2 + 0.002), y, z], 0.016, 0.005)
-    }
-    glass[4].axial(c.lamp, [x, y - 0.017, z], 0.032, length - 0.018)
+  // Existing chart rail light in control.
+  {
+    const x = 2.52,
+      y = -0.402,
+      z = -1.578
+    m.rod(c.iron, [x, y, z], [x, y, z - 0.142], 0.018)
+    m.axial(c.casing, [x, y, z], 0.062, 0.279)
+    glass[roomAt(x)].axial(c.lamp, [x, y - 0.038, z], 0.035, 0.241)
+    lamps.push(new T.Vector3(x, y - 0.116, z + 0.053))
   }
-  // Hooded local lights on the chart rail and the two receiving benches.
-  for (const [x, y, z] of [
-    [2.52, -0.402, -1.578],
-    [6.51, -0.42, 0.749],
-    [7.928, -0.42, 0.749],
-  ]) {
-    const s = Math.sign(z)
-    if (s > 0) m.post(c.iron, x, y, z + 0.221, 0.105, 0.018)
-    m.rod(c.iron, [x, y, z], [x, y, z + s * (s < 0 ? 0.142 : 0.221)], 0.018)
-    if (s > 0) hood(x, y, z, 0.279)
-    else {
-      m.axial(c.casing, [x, y, z], 0.062, 0.279)
-      glass[roomAt(x)].axial(c.lamp, [x, y - 0.038, z], 0.035, 0.241)
-    }
-    lamps.push(new T.Vector3(x, y - 0.116, z - s * 0.053))
-  }
-  for (const [x, z] of [
-    [7.963, -0.685],
-    [9.598, -0.816],
-    [11.56, -0.874],
-    [12.801, 0.03],
-  ]) {
-    const y = z > 0 ? -0.125 : -0.425
-    m.post(c.iron, x, y, z, z > 0 ? 0.265 : 0.188, 0.016)
-    hood(x, y, z, 0.231)
-    lamps.push(new T.Vector3(x, y - 0.135, z))
-  }
+  lamps.push(...accommodationLights(m, glass[4]))
   const lenses = glass.map((parts) => {
     const batch = parts.batch()
     group.add(batch)

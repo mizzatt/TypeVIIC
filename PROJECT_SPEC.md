@@ -149,4 +149,4 @@ Apply the existing evidence hierarchy retrospectively and in every future phase.
 
 ### Phase 5.1C · Forward review
 
-Keep the [forward interior review](docs/phase-51c/audit.md) with the two compartment registrations. Preserve full privacy coverage in the developed cloth, the offset round-hatch approach, the forward door swing and the separate store. Treat the curtain and equipment details as static reconstructions. Await the owner's review of both spaces before starting the central control room.
+Keep the [forward interior review](docs/phase-51c/audit.md) with the two compartment registrations. Preserve the offset round-hatch approach, the forward door swing and the separate store. Leave speculative curtains and their rails out of the accommodation and washroom. Require location-specific evidence before rebuilding any privacy fitting. See the [lighting and fabric review](docs/phase-51c/lighting/audit.md). Await the owner's review of both spaces before starting the central control room.

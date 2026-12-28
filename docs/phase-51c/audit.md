@@ -1,6 +1,8 @@
 # U 570 · Forward interior review
 
-**Phase 5.1C · Awaiting owner review.** The [comparison viewer](review.html) opens locally. Drag the divider or choose either version. Views 1–4 show the sanitary bay and provisions, 5–14 the stations and accommodation, 15–19 the connecting hatches, 20–29 the forward compartment and 30 the dimmed wardroom. The final 16 frames follow a single visit.
+**Archived first pass at 4891239.** The [accommodation revision](lighting/audit.md) supersedes the curtain, collision and light details below. See the [updated images](lighting/review.html).
+
+**Original comparison.** The [comparison viewer](review.html) opens locally. Drag the divider or choose either version. Views 1–4 show the sanitary bay and provisions, 5–14 the stations and accommodation, 15–19 the connecting hatches, 20–29 the forward compartment and 30 the dimmed wardroom. The final 16 frames follow a single visit.
 
 ![Privacy rail seen from the passage](after-privacy.jpg)
 

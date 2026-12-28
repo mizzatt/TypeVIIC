@@ -165,61 +165,11 @@ export function books(m: Compartment, x: number, y: number, z: number, count: nu
   }
 }
 
-// Gathered on rings. Develop the width along the pleats, not the chord
-// between the end rings. Fixed zero crossings seat the header on the rail.
-export function curtain(
-  m: Compartment,
-  x: number,
-  z: number,
-  w: number,
-  rail: number,
-  h: number,
-  color: number,
-  folds = 5,
-) {
-  const n = folds * 16,
-    rows = h > 1 ? 32 : 16
-  const cloth = new T.PlaneGeometry(1, 1, n, rows)
-  const p = cloth.attributes.position
-  const drops: T.Vector3[][] = [[], []]
-  for (let j = 0; j <= rows; j++) {
-    const v = j / rows,
-      belly = Math.sin(v * Math.PI),
-      edge: T.Vector3[] = []
-    for (let i = 0; i <= n; i++) {
-      const u = i / n,
-        a = u * folds * 2 * Math.PI
-      const phase =
-        a +
-        0.31 * Math.sin(a * 0.5) +
-        v * 0.86 * Math.cos(13 * u + x) +
-        belly * 0.55 * Math.sin(9 * u)
-      const depth = 0.033 + 0.002 * Math.cos(17 * u + x) + 0.002 * v
-      const b = new T.Vector3(
-        w * ((u - 0.5) * (1 - 0.15 * belly + 0.044 * v) + 0.038 * belly * Math.sin(6 * v + x)),
-        rail - 0.021 - h * v - 0.006 * Math.sin(0.5 * a) ** 2 + v * 0.008 * Math.sin(15 * u + x),
-        z + depth * Math.sin(phase) + 0.006 * belly * Math.cos(8 * u + v),
-      )
-      edge.push(b)
-      p.setXYZ(j * (n + 1) + i, b.x, b.y, b.z)
-    }
-    drops[0].push(edge[0])
-    drops[1].push(edge[n])
-    if (j === 0 || j === rows)
-      m.add(color, new T.TubeGeometry(new T.CatmullRomCurve3(edge), n, 0.0028, 5, false), [x, 0, 0])
-  }
-  cloth.computeVertexNormals()
-  m.add(color, cloth, [x, 0, 0])
-  for (const side of drops)
-    m.add(color, new T.TubeGeometry(new T.CatmullRomCurve3(side), rows, 0.002, 5, false), [x, 0, 0])
-  for (let i = 0; i <= folds; i++) {
-    const u = x + w * (i / folds - 0.5)
-    m.add(c.brass, new T.TorusGeometry(0.023, 0.0027, 6, 20).rotateY(Math.PI / 2), [
-      u,
-      rail - 0.006,
-      z,
-    ])
-    m.round(color, [u, rail - 0.027, z], [0.011, 0.017, 0.006], 0.002)
-  }
-  m.block(x, z, w * 1.08, 0.09)
+// Inner surface of the first run of sloping boards, including half the
+// board thickness along its normal. Keep the mount on the panel face.
+export function overheadSeat(z: number) {
+  const [[start, top], [end, low]] = profile
+  const slope = (top - low) / (end - start)
+  const tilt = Math.sign(z) * Math.atan(slope)
+  return { tilt, y: top - (Math.abs(z) - start) * slope - 0.01 / Math.cos(tilt) }
 }
