@@ -1,5 +1,7 @@
 # Type VIIC · U-boat Explorer
 
+[Open Type VIIC on GitHub Pages](https://mizzatt.github.io/TypeVIIC/)
+
 Original German engineering records govern the design in all phases. Check actual construction against dated U 570 evidence. Apply the [permanent evidence order](HISTORICAL_REFERENCES.md#permanent-evidence-order) and [revisit earlier decisions](docs/evidence-review.md) as stronger sources emerge.
 
 Follow a moving early wartime Type VIIC from the surface into deep water. Choose any of four operating modes, watch the boat change trim and orbit it throughout the passage. The 67.10 m exterior draws on 1941 U-570 evidence. The [historical record](HISTORICAL_REFERENCES.md) explains the reconstruction and its limits. Choose **Explore** to walk through the submarine or climb to the bridge. Press **L** inside to dim or restore the lights in your compartment. Instruments and machinery are static. Audio and scenarios remain future work.
@@ -94,6 +96,12 @@ npm run preview
 Tests use Node's built-in runner on Node 24. They include propeller rotation, aerial clearance and routes past the gun mounts. They cover all 12 directed changes, travel, camera tracking and clearance, water contact, wake decay, assembled model dimensions, the five divisions, walks to both ends, ladder transfers, optical positions and sampled clearance between the pressure envelope and outer mesh. The build checks TypeScript again and writes a static site to `dist/`. Serve the entire directory over HTTP. For local production testing open the preview URL, usually <http://localhost:4173>. Opening index.html directly from disk can block ES modules.
 
 For a single offline file, run `npm run portable` and open `dist/TypeVIIC.html` in the browser. This version includes the compiled script, styles and licence notices inline.
+
+### GitHub Pages
+
+Every push to `main`, including a merged pull request, starts the [Pages workflow](.github/workflows/pages.yml). It uses Node 24, runs `npm ci` and `npm run build`, then publishes only `dist/`. The existing relative asset paths work under `/TypeVIIC/`.
+
+To redeploy manually, open [Actions → Deploy TypeVIIC to GitHub Pages](https://github.com/mizzatt/TypeVIIC/actions/workflows/pages.yml), select **Run workflow**, choose `main` and confirm. Keep **Settings → Pages → Source** set to **GitHub Actions**.
 
 ### Browser checklist
 

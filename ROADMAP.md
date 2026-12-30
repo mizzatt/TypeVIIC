@@ -124,6 +124,7 @@ See [Phase 3 evidence and limitations](docs/phase-3.md). Check frame times on de
 - [ ] Revisit the aft exterior shutter outline, casing return and seam against a dated stern installation drawing. Keep all five shutters closed and static.
 - [ ] Reconcile outstanding evidence and document unresolved approximations. Review visuals, accessibility and usability.
 - [ ] Profile integrated and discrete GPUs, optimise quality levels and resource use, and test desktop browsers.
+- [x] Configure [GitHub Pages](.github/workflows/pages.yml) to publish the production build on pushes to main and manual runs.
 - [ ] Validate static deployment, offline packaging, release documentation and regression coverage.
 
 ## Optional environments · future milestone, timing open
