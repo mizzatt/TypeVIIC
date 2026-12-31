@@ -112,6 +112,7 @@ See [Phase 3 evidence and limitations](docs/phase-3.md). Check frame times on de
 - [x] Revisit room 5 after owner feedback. Remove speculative curtains and their rails, fit covered lamps to the lining and check overhead clearances. See the [follow-up audit](docs/phase-51c/lighting/audit.md).
 - [x] Revisit the WC, round hatch approach, No. 2 battery switch bay, forward bedding and packed provisions. See the [cleanup audit](docs/phase-51c/cleanup/audit.md).
 - [x] Restore gathered berth and WC curtains to the requested lengths. Refine the sanitary control and check the passage. See the [privacy review](docs/phase-51c/privacy/audit.md).
+- [x] Separate the upper and lower curtains in each stacked pair. See the [berth fit check](docs/phase-51c/privacy/bunks.md).
 - [ ] Await owner review of the [forward sections](docs/phase-51c/privacy/review.html) before central control room reconstruction.
 
 ## Phase 6 · Audio, machinery animation and atmosphere

@@ -35,10 +35,10 @@ function capture(build) {
 const room = capture(forwardQuarters),
   bow = capture(bowRoom)
 
-test('six gathered curtains clear furnishings and terminate at the sole or berth fascia', () => {
+test('nine gathered curtains clear furnishings and terminate at the sole or berth fascia', () => {
   const cloth = capture(privacy)
-  const panels = room.parts.filter((p) => p.g.type === 'PlaneGeometry' && p.size.y > 1)
-  assert.equal(panels.length, 6)
+  const panels = room.parts.filter((p) => p.g.type === 'PlaneGeometry' && p.size.y > 0.5)
+  assert.equal(panels.length, 9)
   assert.equal(cloth.blocks.length, panels.length)
   const furniture = room.parts.filter(
     (p) =>
@@ -47,10 +47,11 @@ test('six gathered curtains clear furnishings and terminate at the sole or berth
   for (const [i, { box, mid }] of panels.entries()) {
     assert.ok(room.blocks.some((b) => b.x === cloth.blocks[i].x && b.z === cloth.blocks[i].z))
     const deck = mid.x < 8 || mid.x > 12.5
-    const base = deck ? sole : accommodation.lower - 0.055
+    const upper = box.min.y > -1.1
+    const base = deck ? sole : upper ? accommodation.upper - 0.047 : accommodation.lower - 0.055
     const hem = box.min.y - base
     assert.ok(deck ? hem > 0.021 && hem < 0.04 : Math.abs(hem) < 0.011)
-    assert.ok(box.max.y > -0.36)
+    assert.ok(box.max.y > -0.36 || Math.abs(box.max.y - (accommodation.upper - 0.11)) < 0.002)
     const block = cloth.blocks[i]
     assert.ok(Math.abs(block.z) - block.width / 2 > 0.3)
     for (const v of [box.min, box.max]) {
@@ -255,8 +256,33 @@ test('switch enclosure and radio screen flank the offset hatch tread', () => {
   const trim = capture(doorTrim).parts.filter((p) => p.mid.x > d.x && p.mid.x < d.x + 0.5)
   const tread = trim.find((p) => p.color === c.iron && p.size.z > 1)
   assert.ok(Math.abs(tread.mid.z - d.z) < 0.001)
-  assert.ok(!trim.some((p) => p.size.y > 1))
+  assert.ok(!trim.some((p) => p.size.y > 0.5))
   const cabinet = room.blocks.find((b) => b.x > 5.8 && b.x < 6.4 && b.z < -0.9)
   assert.ok(cabinet.z + cabinet.width / 2 < tread.box.min.z)
   assert.ok(!room.parts.some((p) => p.box.intersectsBox(tread.box)))
+})
+
+test('each stacked berth has two independent tracks confined to its frame', () => {
+  const { parts } = capture(privacy)
+  const a = accommodation
+  for (const [lo, hi, side] of [
+    [a.opposite, a.chiefs, 1],
+    [a.chiefs, a.stores, -1],
+    [a.chiefs, a.stores, 1],
+  ]) {
+    const bay = parts.filter((p) => p.mid.x > lo && p.mid.x < hi && p.mid.z * side > 0)
+    const rails = bay.filter((p) => p.color === c.iron && p.size.x > 1)
+    const cloth = bay.filter((p) => p.g.type === 'PlaneGeometry').sort((p, q) => q.mid.y - p.mid.y)
+    assert.equal(rails.length, 2)
+    assert.equal(cloth.length, 2)
+    assert.ok(cloth[0].box.min.y > cloth[1].box.max.y)
+    for (const { box } of rails) {
+      assert.ok(Math.abs(box.min.x - lo - 0.0415) < 0.00001)
+      assert.ok(Math.abs(box.max.x - hi + 0.0415) < 0.00001)
+    }
+    for (const { box } of cloth) {
+      assert.ok(box.min.x > lo + 0.0415 && box.max.x < hi - 0.0415)
+      assert.equal(rails.filter((p) => Math.abs(p.mid.y - box.max.y - 0.014) < 0.001).length, 1)
+    }
+  }
 })
