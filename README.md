@@ -6,13 +6,15 @@ Original German engineering records govern the design in all phases. Check actua
 
 Follow a moving early wartime Type VIIC from the surface into deep water. Choose any of four operating modes, watch the boat change trim and orbit it throughout the passage. The 67.10 m exterior draws on 1941 U-570 evidence. The [historical record](HISTORICAL_REFERENCES.md) explains the reconstruction and its limits. Choose **Explore** to walk through the submarine or climb to the bridge. Press **L** inside to dim or restore the lights in your compartment. Instruments and machinery are static. Audio and scenarios remain future work.
 
+**Phase 5.1D · Control room.** Choose Explore, then Deep and Surface. Look forward to see the deck pitch or across the boat to see the instrument panel bank. Walk between the pumps and optical well, past the chart drawers and ladder. See the [registration and limitations](docs/phase-51d/audit.md) and open the [comparison viewer](docs/phase-51d/review.html) locally.
+
 **Phase 5.1C · Berth and WC curtains.** Open the [20 comparisons](docs/phase-51c/privacy/review.html) locally to inspect the hanging lengths and smaller WC control. The [evidence review](docs/phase-51c/privacy/audit.md) explains the reconstruction. Curtains stay gathered during exploration.
 
 **Phase 5.1C · Forward cleanup.** Open the [16 comparisons](docs/phase-51c/cleanup/review.html) locally. Look to port just through the round hatch for the No. 2 battery switch bay. Continue forward to the WC, then through the rectangular door for the revised bedding and provisions. The [audit](docs/phase-51c/cleanup/audit.md) separates plan evidence from visual estimates.
 
-**Phase 5.1C · Accommodation revision.** Open the [18 matched views](docs/phase-51c/lighting/review.html) locally to inspect the clear entrances and revised lighting. See the [historical check](docs/phase-51c/lighting/audit.md) for the limits of the evidence. The control room remains on hold.
+**Phase 5.1C · Accommodation revision.** Open the [18 matched views](docs/phase-51c/lighting/review.html) locally to inspect the clear entrances and revised lighting. See the [historical check](docs/phase-51c/lighting/audit.md) for the limits of the evidence.
 
-**Earlier Phase 5.1C review, before curtain removal.** Open the [30 paired views and 16 walkthrough frames](docs/phase-51c/review.html) locally. Drag the divider to inspect the washroom curtain, receivers, berth edges and bow fittings. See the [evidence, clearances and browser checks](docs/phase-51c/audit.md). The control room awaits owner review of these two sections.
+**Earlier Phase 5.1C review, before curtain removal.** Open the [30 paired views and 16 walkthrough frames](docs/phase-51c/review.html) locally. Drag the divider to inspect the washroom curtain, receivers, berth edges and bow fittings. See the [evidence, clearances and browser checks](docs/phase-51c/audit.md).
 
 **Phase 5.1B · Forward accommodation.** [25 matched views and 12 walkthrough views](docs/phase-51b/review.html) · [Plan and section overlays](docs/phase-51b/overlay.html) · [Evidence and tests](docs/phase-51b/audit.md). Open these files locally after downloading the repository. Enter Explore and go forward through the round hatch while crouching. The captain’s berth is to port, opposite the communications stations. The washroom and provision store flank the door to the torpedo room.
 
@@ -22,7 +24,7 @@ Follow a moving early wartime Type VIIC from the surface into deep water. Choose
 
 [Phase 5 baseline](docs/interior-reconstruction.md) · [22 before and after views](docs/phase-5/review.html) · [Phase 4 layout](docs/interior.md)
 
-![View forward from the control room](docs/phase-51/after-start.jpg)
+![View forward from the control room](docs/phase-51d/after-start.jpg)
 
 ![Side and plan views with estimated pressure envelope and compartment divisions](docs/dimensions.svg)
 

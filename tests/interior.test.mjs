@@ -471,3 +471,62 @@ test('forward accommodation has two single transoms and three pairs of berths', 
   assert.equal(bunks.length, 5)
   assert.equal(bunks.filter((b) => b.x < 10.57 && b.z < 0).length, 2)
 })
+
+test('interior gaze follows trim with partial horizon compensation in both directions', () => {
+  const sim = new DiveController(),
+    boat = new Group(),
+    cam = new FirstPerson(),
+    w = visit()
+  w.pitch = 0
+  const sample = () => {
+    boat.rotation.set(sim.roll, 0, sim.pitch, 'ZXY')
+    cam.follow(w, boat, sim)
+    return cam.view
+      .getWorldDirection(new Vector3())
+      .applyQuaternion(boat.quaternion.clone().invert())
+  }
+  const initial = sample()
+  for (const mode of ['Deep', 'Surface']) {
+    sim.request(mode)
+    const step = sim.duration / 4
+    sim.update(step * 2)
+    const sign = mode === 'Deep' ? 1 : -1
+    const mid = sample()
+    assert.ok(sign * mid.y > 0.05 && sign * mid.y < 0.16)
+    assert.ok(sample().distanceTo(mid) < 1e-8)
+    w.yaw = Math.PI
+    assert.ok(sign * sample().y < -0.05)
+    w.yaw = Math.PI / 2
+    assert.ok(Math.abs(sample().y) < 1e-6)
+    w.yaw = 0
+    sim.update(step * 2 + 0.01)
+    assert.ok(sample().distanceTo(initial) < 1e-7)
+  }
+})
+
+test('control stations sit on the correct sides with both scope approaches clear', () => {
+  const hull = interior.blocks.filter((b) => b.level === 'hull')
+  const occupied = (x, z) =>
+    hull.some((b) => Math.abs(x - b.x) < b.length / 2 && Math.abs(z - b.z) < b.width / 2)
+  for (const [x, z] of [
+    [-0.96, -1.38],
+    [-0.29, -1.49],
+    [2.7, -1.38],
+    [4.55, -1.32],
+    [3.39, 1.09],
+    [4.28, 1.09],
+    [0.75, 1.22],
+  ])
+    assert.ok(occupied(x, z))
+  const visitor = visit()
+  for (const [x, z] of [
+    [-0.07, -0.66],
+    [1.5, -0.66],
+    [2.98, -0.62],
+    [3.85, -0.66],
+    [3.35, 0.23],
+    [0.52, -0.18],
+  ]) {
+    assert.ok(visitor.collision.clear({ ...visitor.pose, x, z }, true))
+  }
+})

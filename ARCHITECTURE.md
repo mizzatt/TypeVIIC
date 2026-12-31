@@ -167,3 +167,9 @@ Forward task lights keep their existing room lens batches. As a forward lamp app
 ### Forward accommodation and bow clearances
 
 The [forward cleanup](docs/phase-51c/cleanup/audit.md) keeps the static switch enclosure and collision footprint in accommodation.ts. services.ts registers the room 5 tread to the offset hatch and omits conflicting posts on that side. foreBerths.ts samples the quilt across the bunk, around the inboard edge and down to the hem. stores.ts packs two staggered layers under battens in open produce crates. These changes retain the existing batches and visitor controls.
+
+## Phase 5.1D · Control room
+
+control.ts retains the two optical axes and tower geometry and integrates the overhead runs and end fittings. central.ts builds the port machines and navigation desk. instruments.ts builds the two controllers and valve banks. All three share the room batch and collision list. See the [control audit](docs/phase-51d/audit.md).
+
+FirstPerson.follow applies an angular correction about local Z between user look and the hull quaternion. The cue is signed and tapers to zero at each endpoint. It derives from the current simulation sample, without accumulated drift or changes to collision, eye height, scope alignment or hull transforms.
