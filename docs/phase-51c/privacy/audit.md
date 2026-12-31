@@ -1,5 +1,7 @@
 # Room 5 · Curtains and sanitary fittings
 
+The [individual bunk curtain revision](bunks.md) supersedes the shared curtains shown in this earlier review.
+
 [20 matched pairs and nine application views](review.html) · [Camera positions](views.json) · [Registered plan and section](../../phase-51b/registration.md) · [Overlay](../../phase-51b/overlay.html)
 
 ![The gathered WC curtain, pump and wall control](after-wc.jpg)

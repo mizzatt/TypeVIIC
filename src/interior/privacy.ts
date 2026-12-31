@@ -19,7 +19,7 @@ export function privacy(m: Compartment) {
     color: number,
   ) {
     const small = folds < 5
-    const depth = small ? 0.021 : 0.034
+    const depth = small ? 0.021 : y < -1 ? 0.016 : 0.034
     const rail = small ? 0.005 : 0.007
     m.axial(c.iron, [(lo + hi) / 2, y, z], rail, hi - lo)
     for (const x of [lo + 0.009, hi - 0.009]) m.axial(c.bronze, [x, y, z], 0.013, 0.02)
@@ -83,10 +83,25 @@ export function privacy(m: Compartment) {
     base = a.lower - 0.055
   panel(a.captain + 0.02, a.ward - 0.02, -0.377, -0.229, deck, 6.521, 0.276, 11, c.ticking)
   panel(a.ward + 0.03, a.chiefs - 0.03, -0.349, -0.228, base, 10.202, 0.301, 11, c.canvas)
-  panel(a.opposite + 0.02, a.chiefs - 0.02, 0.536, -0.269, base, 9.058, 0.322, 10, c.blanket)
-  // Chief petty officers. Stack beside the tall cupboard on each side,
-  // clear of the kit on the opposite low cupboard.
-  panel(a.chiefs + 0.02, a.stores - 0.02, -0.536, -0.269, base, 11.118, 0.273, 10, c.wool)
-  panel(a.chiefs + 0.02, a.stores - 0.02, 0.536, -0.269, base, 11.661, 0.288, 10, c.blanket)
+  // Match the 83 mm total end allowance of each berth frame. The
+  // lower rail sits below the fascia, outboard of the cupboard backs.
+  function pair(lo: number, hi: number, side: number, upper: number, lower: number, color: number) {
+    const aft = lo + 0.0415,
+      forward = hi - 0.0415
+    for (const [height, z] of [
+      [-0.269, 0.659],
+      [a.upper - 0.096, 0.711],
+    ]) {
+      for (const end of [aft, forward]) {
+        const anchor = end === aft ? lo + 0.02 : hi - 0.02
+        m.rod(c.casing, [anchor, height, side * z], [end, height, side * z], 0.009)
+      }
+    }
+    panel(aft, forward, side * 0.659, -0.269, a.upper - 0.047, upper, 0.305, 10, color)
+    panel(aft, forward, side * 0.711, a.upper - 0.096, base, lower, 0.276, 11, color)
+  }
+  pair(a.opposite, a.chiefs, 1, 8.746, 9.924, c.blanket)
+  pair(a.chiefs, a.stores, -1, 11.155, 11.895, c.wool)
+  pair(a.chiefs, a.stores, 1, 11.622, 10.824, c.blanket)
   panel(12.586, 13.039, -0.515, -0.338, deck, 12.608, 0.093, 4, c.canvas)
 }
