@@ -447,20 +447,25 @@ test('forward accommodation has two single transoms and three pairs of berths', 
   const { Compartment, c } = await import('../src/interior/Compartment.ts')
   const { forwardQuarters } = await import('../src/interior/accommodation.ts')
   const m = new Compartment()
-  forwardQuarters(m)
-  const p = m.batch().children.find((o) => o.material.color.getHex() === c.ticking).geometry
-    .attributes.position
+  // The captain's curtain shares the ticking finish. Identify mattresses
+  // by their geometry before the shared material batch loses those bounds.
   const pairs = new Set()
-  for (let i = 0; i < p.count; i++) {
-    const x = p.getX(i),
-      z = p.getZ(i)
-    assert.ok(x > 8.65 && x < 12.47)
-    pairs.add(
-      [x < 10.57 ? 'ward' : 'chiefs', Math.sign(z), p.getY(i) < -1.21 ? 'lower' : 'upper'].join(
-        ' ',
-      ),
-    )
+  const add = m.add.bind(m)
+  let mattresses = 0
+  m.add = (color, geometry, at) => {
+    if (color === c.ticking && geometry.type === 'BoxGeometry') {
+      const [x, y, z] = at
+      assert.ok(geometry.parameters.width > 1.7)
+      assert.ok(x > 8.65 && x < 12.47)
+      pairs.add(
+        [x < 10.57 ? 'ward' : 'chiefs', Math.sign(z), y < -1.21 ? 'lower' : 'upper'].join(' '),
+      )
+      mattresses++
+    }
+    add(color, geometry, at)
   }
+  forwardQuarters(m)
+  assert.equal(mattresses, 6)
   assert.equal(pairs.size, 6)
   const bunks = m.blocks.filter((b) => b.length > 1.72 && b.width > 0.57 && b.width < 0.61)
   assert.equal(bunks.length, 5)

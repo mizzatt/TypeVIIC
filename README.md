@@ -6,6 +6,8 @@ Original German engineering records govern the design in all phases. Check actua
 
 Follow a moving early wartime Type VIIC from the surface into deep water. Choose any of four operating modes, watch the boat change trim and orbit it throughout the passage. The 67.10 m exterior draws on 1941 U-570 evidence. The [historical record](HISTORICAL_REFERENCES.md) explains the reconstruction and its limits. Choose **Explore** to walk through the submarine or climb to the bridge. Press **L** inside to dim or restore the lights in your compartment. Instruments and machinery are static. Audio and scenarios remain future work.
 
+**Phase 5.1C · Berth and WC curtains.** Open the [20 comparisons](docs/phase-51c/privacy/review.html) locally to inspect the hanging lengths and smaller WC control. The [evidence review](docs/phase-51c/privacy/audit.md) explains the reconstruction. Curtains stay gathered during exploration.
+
 **Phase 5.1C · Forward cleanup.** Open the [16 comparisons](docs/phase-51c/cleanup/review.html) locally. Look to port just through the round hatch for the No. 2 battery switch bay. Continue forward to the WC, then through the rectangular door for the revised bedding and provisions. The [audit](docs/phase-51c/cleanup/audit.md) separates plan evidence from visual estimates.
 
 **Phase 5.1C · Accommodation revision.** Open the [18 matched views](docs/phase-51c/lighting/review.html) locally to inspect the clear entrances and revised lighting. See the [historical check](docs/phase-51c/lighting/audit.md) for the limits of the evidence. The control room remains on hold.
