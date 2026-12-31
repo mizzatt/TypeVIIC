@@ -158,7 +158,7 @@ Use `accommodation` for the staggered boundaries. The trigger for aligning to th
 
 ## Phase 5.1C · Forward fitting checks
 
-The room builders still emit static geometry through Compartment. Room 5 has no curtain geometry or curtain collision blocks. The washroom has a separate footprint for its pump. The local fixture builder uses the slope and board face from joinery to place each base, seal, glass and point source along a common normal. The mattress helper samples the faces and rounds the edges before adding piping. Neither requires runtime updates.
+The room builders still emit static geometry through Compartment. In room 5, privacy.ts samples folds from the suspension rings to the hem, traces the edges and blocks only the gathered panels. The WC has a separate footprint for the control and pump lever. All these fittings are static. The local fixture builder uses the slope and board face from joinery to place each base, seal, glass and point source along a common normal. The mattress helper samples the faces and rounds the edges before adding piping. Neither requires runtime updates.
 
 Forward task lights keep their existing room lens batches. As a forward lamp approaches the distance of the sixth closest bulb, its contribution fades over the final 0.23 m of distance difference. This preserves the five-light budget. The contact field and material batching remain shared.
 

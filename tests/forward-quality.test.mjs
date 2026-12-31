@@ -7,7 +7,10 @@ import { Compartment, c } from '../src/interior/Compartment.ts'
 import { forwardQuarters, bowRoom } from '../src/interior/quarters.ts'
 import { accommodationLights } from '../src/interior/accommodationLights.ts'
 import { Movement } from '../src/player/Movement.ts'
-import { foreRoom } from '../src/config/dimensions.ts'
+import { bulkhead } from '../src/interior/structure.ts'
+import { privacy } from '../src/interior/privacy.ts'
+import { sole } from '../src/interior/joinery.ts'
+import { accommodation, foreRoom } from '../src/config/dimensions.ts'
 
 // Keep the individual placed bounds before static batching. Test specific
 // unrelated neighbours, since screws, sockets and upholstery share volumes.
@@ -32,25 +35,83 @@ function capture(build) {
 const room = capture(forwardQuarters),
   bow = capture(bowRoom)
 
-test('forward screens have no speculative drapes or retained curtain footprints', () => {
-  const visitor = new Movement(room.blocks)
-  for (const { g, box } of room.parts) {
-    if (g.type === 'PlaneGeometry') assert.ok(box.max.y < -1.25, 'hanging panel')
+test('six gathered curtains clear furnishings and terminate at the sole or berth fascia', () => {
+  const cloth = capture(privacy)
+  const panels = room.parts.filter((p) => p.g.type === 'PlaneGeometry' && p.size.y > 1)
+  assert.equal(panels.length, 6)
+  assert.equal(cloth.blocks.length, panels.length)
+  const furniture = room.parts.filter(
+    (p) =>
+      !cloth.parts.some((q) => q.color === p.color && q.mid.equals(p.mid) && q.size.equals(p.size)),
+  )
+  for (const [i, { box, mid }] of panels.entries()) {
+    assert.ok(room.blocks.some((b) => b.x === cloth.blocks[i].x && b.z === cloth.blocks[i].z))
+    const deck = mid.x < 8 || mid.x > 12.5
+    const base = deck ? sole : accommodation.lower - 0.055
+    const hem = box.min.y - base
+    assert.ok(deck ? hem > 0.021 && hem < 0.04 : Math.abs(hem) < 0.011)
+    assert.ok(box.max.y > -0.36)
+    const block = cloth.blocks[i]
+    assert.ok(Math.abs(block.z) - block.width / 2 > 0.3)
+    for (const v of [box.min, box.max]) {
+      assert.ok(Math.abs(v.x - block.x) <= block.length / 2)
+      assert.ok(Math.abs(v.z - block.z) <= block.width / 2)
+    }
+    for (const part of furniture)
+      assert.ok(!box.intersectsBox(part.box), 'curtain ' + i + ' hits ' + part.mid.toArray())
   }
+  assert.ok(panels[0].box.max.x < 6.85)
+  assert.ok(panels.at(-1).box.max.x < 12.73)
+})
+test('open curtains leave the approach and berth access clear', () => {
+  const visitor = new Movement(room.blocks)
   for (const [x, z] of [
-    [6.672, -0.351],
+    [7.05, -0.351],
     [8.2, -0.157],
     [11.599, -0.658],
     [11.461, 0.658],
-    [12.65, -0.413],
+    [12.776, -0.413],
   ]) {
     assert.ok(
       !room.blocks.some((b) => Math.abs(x - b.x) < b.length / 2 && Math.abs(z - b.z) < b.width / 2),
-      'stale footprint at ' + x,
+      'blocked at ' + x,
     )
   }
   assert.ok(visitor.collision.clear({ ...visitor.pose, x: 6.672, z: -0.157 }, true))
   assert.ok(!visitor.collision.clear({ ...visitor.pose, x: 12.86, z: -0.54 }, true))
+})
+test('WC curtain and pump stay beyond the complete forward door sweep', () => {
+  const door = bulkhead(
+    new Compartment(),
+    openings.find((d) => d.frame === 63),
+  )
+  door.updateMatrixWorld()
+  let radius = 0,
+    top = -Infinity
+  const v = new Vector3()
+  door.traverse((o) => {
+    if (!o.isMesh) return
+    const p = o.geometry.attributes.position
+    for (let i = 0; i < p.count; i++) {
+      v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld).sub(door.position)
+      top = Math.max(top, v.y)
+      radius = Math.max(radius, Math.hypot(v.x, v.z))
+    }
+  })
+  assert.ok(radius > 0.5)
+  const limit = door.position.z - radius
+  const fittings = room.parts.filter((p) => p.mid.x > 12.5 && p.mid.z < 0)
+  assert.ok(fittings.length > 30)
+  for (const part of fittings) assert.ok(part.box.min.y > top || part.box.max.z < limit)
+})
+test('sanitary selector and hand lever remain separate and behind the jamb', () => {
+  const grips = room.parts.filter((p) => p.color === c.black && p.mid.x > 12.9 && p.mid.z < -0.5)
+  assert.equal(grips.length, 2)
+  assert.ok(!grips[0].box.intersectsBox(grips[1].box))
+  for (const { box } of grips) {
+    assert.ok(box.max.z < -0.63)
+    assert.ok(box.min.x > 12.995)
+  }
 })
 test('local lamps seat flush against the sloped boards and keep glass clear of furniture', () => {
   const fittings = capture((m) => accommodationLights(m, m)).parts

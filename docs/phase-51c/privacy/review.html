@@ -1,0 +1,183 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>U 570 • Accommodation review</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:2vh 4vw;max-width:1220px;background:#10191c;color:#ede9de;font:16px/1.5 system-ui}header,nav,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}b,output{color:#e8bc77;font:600 13px monospace;letter-spacing:.14em}button,select{border:1px solid #496063;border-radius:6px;padding:.56em;background:#19292d;color:inherit;font:inherit;cursor:pointer;max-width:100%}button:hover{background:#345158}h2{font:normal 1.7em Georgia;margin:.55em 0}p{margin:.45em 0;color:#c4cfcf}figure{margin:0;aspect-ratio:16/9;position:relative;background:#050709;overflow:hidden}img{position:absolute;width:100%;height:100%;object-fit:contain}i{position:absolute;height:100%;width:2px;background:white;left:50%}input{flex:1;accent-color:#efbd75;cursor:ew-resize}footer{margin-top:12px}small{color:#93b6b3}nav{gap:6px}section{max-width:calc(140vh - 300px);margin:auto;min-width:min(100%,600px)}
+</style>
+<header><b>U 570 &nbsp; / &nbsp; ACCOMMODATION</b><nav><button onclick="show(index-1)" aria-label="Previous view">←</button><select aria-label="View" id="menu" onchange="show(this.selectedIndex)"></select><button onclick="show(index+1)" aria-label="Next view">→</button></nav></header>
+<section><h2></h2><figure><img id="newer" alt="Revised"><img id="older" alt="Previous"><i></i></figure>
+<footer><button onclick="split(100)">Previous</button><input aria-label="Comparison divider" type=range oninput="split(value)"><button onclick="split(0)">Revised</button></footer>
+<p></p><output></output> <small> &nbsp; 20 matched comparisons · Use ← and → to browse</small></section>
+<script>
+const rows=[
+  [
+    "coat",
+    "Captain’s berth, facing aft",
+    "The full-length curtain gathers against the aft screen beside the hanging coat."
+  ],
+  [
+    "foot",
+    "Captain’s curtain at the sole",
+    "The hem finishes just above the deck and leaves the route to the stool clear."
+  ],
+  [
+    "captain",
+    "Writing ledge",
+    "The curtain gathers away from the cupboard, lamp and ledge."
+  ],
+  [
+    "open",
+    "Looking back at the hatch",
+    "Check the open leaf and the edge of the fabric beside the approach."
+  ],
+  [
+    "port",
+    "Port wardroom transom",
+    "The curtain hangs by the forward screen and ends at the bunk base."
+  ],
+  [
+    "mess",
+    "Mess table",
+    "The open panel leaves the cups, books, writing materials and lamp in place."
+  ],
+  [
+    "pair",
+    "Starboard officers’ bunks",
+    "The cloth hangs to the lower fascia alongside the aft locker, clear of the rail."
+  ],
+  [
+    "ends",
+    "Looking aft along the bunks",
+    "Check the ends of the upper and lower berths against the narrow gathering."
+  ],
+  [
+    "upper",
+    "Top of the berth opening",
+    "Small rings suspend the fabric from a rail between the partitions."
+  ],
+  [
+    "chief",
+    "Chief petty officers, port",
+    "The curtain hangs beside the tall locker. The historical photo shows hanging fabric but leaves its function uncertain."
+  ],
+  [
+    "locker",
+    "Chief petty officers, starboard",
+    "The opposite stack sits at the other end of the opening beside the tall locker."
+  ],
+  [
+    "hem",
+    "Lower berth",
+    "The curtain drops to the wooden base. The separate blanket still hangs over the mattress edge."
+  ],
+  [
+    "privacy",
+    "WC entrance",
+    "A short rail fits between the jambs under the lintel."
+  ],
+  [
+    "rail",
+    "WC lintel",
+    "The curtain is open against the aft jamb, leaving the control side clear."
+  ],
+  [
+    "wc",
+    "WC from the passage",
+    "The curtain hem clears the sill. Check the basin, seat and lever."
+  ],
+  [
+    "basin",
+    "Looking down into the WC",
+    "The new control occupies less space above and beside the bowl."
+  ],
+  [
+    "pump",
+    "Pump control",
+    "The large drum and crank give way to a compact valve body with a short selector."
+  ],
+  [
+    "control",
+    "Control and hand lever",
+    "The smaller line runs back to the pump beside the bowl. Its routing is estimated."
+  ],
+  [
+    "aisle",
+    "Standing passage view",
+    "The curtains remain behind the passage edges."
+  ],
+  [
+    "through",
+    "Open forward door",
+    "The WC curtain stays clear of the door and sightline into the bow."
+  ],
+  [
+    "walk-threshold",
+    "Through the round hatch",
+    "Application walkthrough · revised view only"
+  ],
+  [
+    "walk-desk",
+    "Captain’s desk",
+    "Application walkthrough · revised view only"
+  ],
+  [
+    "walk-aisle",
+    "Forward passage",
+    "Application walkthrough · revised view only"
+  ],
+  [
+    "walk-mess",
+    "Wardroom table",
+    "Application walkthrough · revised view only"
+  ],
+  [
+    "walk-chief",
+    "Chiefs’ bunks",
+    "Application walkthrough · revised view only"
+  ],
+  [
+    "walk-wash",
+    "WC approach",
+    "Application walkthrough · revised view only"
+  ],
+  [
+    "walk-aft",
+    "Looking aft through the bow door",
+    "Application walkthrough · revised view only"
+  ],
+  [
+    "walk-hatch",
+    "Returning to the hatch",
+    "Application walkthrough · revised view only"
+  ],
+  [
+    "walk-mobile",
+    "Narrow viewport",
+    "Application walkthrough · revised view only"
+  ]
+]
+const files={}
+const path=k=>files[k+'.jpg']||k+'.jpg'
+let index=0
+const bar=document.querySelector('input'),rule=document.querySelector('i')
+rows.forEach(([k,n],i)=>menu.add(new Option(String(i+1).padStart(2,'0')+'   '+n)))
+function split(v){
+ bar.value=v
+ rule.style.left=v+'%'
+ older.style.clipPath='inset(0 '+(100-v)+'% 0 0)'
+}
+function show(i){
+ index=(i+rows.length)%rows.length
+ const [key,name,note]=rows[index],single=key.startsWith('walk-')
+ menu.selectedIndex=index
+ document.querySelector('h2').textContent=name
+ document.querySelector('p').textContent=note
+ document.querySelector('output').textContent=(index+1)+' / '+rows.length
+ document.querySelector('footer').style.display=single?'none':'flex'
+ newer.src=path(single?key:'after-'+key)
+ older.hidden=rule.hidden=single
+ if(!single)older.src=path('before-'+key)
+ split(50)
+}
+onkeydown=e=>{if(e.target.matches('select,input'))return;if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1)}
+show(0)
+</script></html>

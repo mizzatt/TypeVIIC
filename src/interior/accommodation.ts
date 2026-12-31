@@ -5,6 +5,7 @@ import { face, run, handle } from './fittings.ts'
 import { bag, pad } from './foreBerths.ts'
 import { tin, crate } from './stores.ts'
 import { ledger, books, locker, signs, sole, stool, lining } from './joinery.ts'
+import { privacy } from './privacy.ts'
 import { signals } from './signals.ts'
 
 // Port transoms are single. Opposite the wardroom and on both sides of
@@ -221,8 +222,6 @@ function chiefs(m: Compartment) {
   pad(m, c.canvas, [12.206, -1.249, -0.555], [0.312, 0.063, 0.251], 6)
 }
 
-// Abort u. Waschraum in the port corner of G. Pump pedestal and
-// compact basin, with the bowl free of cargo. Static installation only.
 // German arrangement plan, port of the offset door. The plan identifies
 // the switch bay, but the closed steel cover and hardware are reconstructed.
 function batterySwitchBay(m: Compartment) {
@@ -292,6 +291,7 @@ function washroom(m: Compartment) {
   )
   m.rod(c.iron, [u, -1.268, z - 0.168], [u, -1.115, -0.867], 0.015)
   m.rod(c.black, [u, -1.12, -0.901], [u, -1.09, -0.779], 0.023)
+  sanitaryControl(m, u, z)
   // Small side basin and tap on the aft partition.
   const bx = 12.68,
     bz = -0.733,
@@ -338,14 +338,66 @@ function washroom(m: Compartment) {
   m.round(c.trim, [12.848, -0.947, -1.2938], [0.44, 0.304, 0.086])
   m.box(c.tin, [12.848, -0.947, -1.246], [0.386, 0.259, 0.014])
   for (const u of [12.675, 13.014]) m.rod(c.iron, [u, -1.032, -1.33], [u, -1.032, -1.508], 0.021)
-  // Back the pump against the division. Collar the shaft at the crank.
-  m.box(c.casting, [13.158, -0.875, -0.719], [0.064, 0.31, 0.154])
-  m.axial(c.bronze, [12.9, -0.845, -0.732], 0.035, 0.043)
-  m.box(c.rib, [13.091, -0.875, -0.719], [0.079, 0.363, 0.195])
-  m.axial(c.casting, [12.984, -0.845, -0.732], 0.083, 0.164)
-  m.rod(c.brass, [12.894, -0.845, -0.735], [12.894, -0.748, -0.534], 0.013)
-  m.axial(c.black, [12.854, -0.748, -0.534], 0.02, 0.108)
-  m.block(12.997, -0.674, 0.4, 0.335)
+}
+
+function sanitaryControl(m: Compartment, u: number, z: number) {
+  // Triton pump toilet, manual B, auxiliary machinery. Model the wall
+  // control separately from the pump body and its hand lever at the pan.
+  const axis = -0.793,
+    center = -0.917
+  m.round(c.casing, [13.18, center, axis], [0.022, 0.183, 0.136], 0.01)
+  for (const h of signs)
+    for (const side of signs)
+      m.rod(
+        c.nickel,
+        [13.17, center + 0.074 * h, axis + 0.049 * side],
+        [13.162, center + 0.074 * h, axis + 0.049 * side],
+        0.007,
+        0.007,
+        6,
+      )
+  // Shouldered valve casting, bolted bonnet and a short selector.
+  m.axial(c.sage, [13.133, center, axis], 0.051, 0.077)
+  m.axial(c.casing, [13.096, center, axis], 0.062, 0.015)
+  m.axial(c.sage, [13.084, center, axis], 0.048, 0.01)
+  for (let i = 0; i < 6; i++) {
+    const angle = (i * Math.PI) / 3
+    const h = center + 0.055 * Math.cos(angle),
+      v = axis + 0.055 * Math.sin(angle)
+    m.rod(c.iron, [13.09, h, v], [13.083, h, v], 0.005, 0.005, 6)
+  }
+  m.axial(c.bronze, [13.068, center, axis], 0.024, 0.026)
+  m.axial(c.nickel, [13.048, center, axis], 0.01, 0.016)
+  m.axial(c.brass, [13.037, center, axis], 0.016, 0.014)
+  m.rod(c.bronze, [13.037, center, axis], [13.037, center + 0.039, axis + 0.072], 0.009, 0.007)
+  m.rod(
+    c.black,
+    [13.037, center + 0.036, axis + 0.066],
+    [13.037, center + 0.066, axis + 0.122],
+    0.011,
+    0.014,
+    16,
+  )
+  // Route the small connection behind the hand grip, clear of the mirror.
+  m.post(c.bronze, 13.131, center - 0.076, axis, 0.033, 0.016, 0.016, 6)
+  run(
+    m,
+    c.copper,
+    0.008,
+    [13.131, center - 0.073, axis],
+    [13.108, -1.06, axis],
+    [13.108, -1.06, -1.202],
+    [13.131, -1.323, -1.202],
+    [13.131, -1.323, z - 0.168],
+    [u, -1.323, z - 0.168],
+  )
+  for (const v of [-0.879, -1.137]) {
+    m.axial(c.casing, [13.154, -1.06, v], 0.007, 0.074)
+    m.rod(c.iron, [13.108, -1.06, v - 0.007], [13.108, -1.06, v + 0.007], 0.012)
+  }
+  m.axial(c.iron, [u, -1.268, z - 0.168], 0.027, 0.145)
+  for (const side of signs) m.axial(c.bronze, [u + 0.069 * side, -1.268, z - 0.168], 0.017, 0.015)
+  m.block(13.095, -0.973, 0.181, 0.641)
 }
 
 function provisionStore(m: Compartment) {
@@ -411,6 +463,7 @@ export function forwardQuarters(m: Compartment) {
     m.box(c.oak, [12.815, -0.252, z], [0.624, 0.116, 0.048])
     m.box(c.tin, [12.815, sole + 0.011, z], [0.602, 0.019, 0.05])
   }
+  privacy(m)
   washroom(m)
   provisionStore(m)
 }

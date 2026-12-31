@@ -197,6 +197,8 @@ Use the [registration measurements](docs/phase-51/registration.md), [assembly ev
 
 ### Phase 5.1C · Forward fitting clearances
 
+[Berth and WC privacy](docs/phase-51c/privacy/audit.md) · German auxiliary machinery, W.C. pump, identifies the Triton pump toilet, reciprocating piston and manual changeover cock. Inspection photo 14 shows hanging fabric. The requested curtains, supports, selector shape and pipe run remain inferred. This pass supersedes the previous removal.
+
 [Forward cleanup](docs/phase-51c/cleanup/audit.md) · A 01015 assigns the port bay aft of the captain to the battery switch. Manual A.II room 5 and the British survey identify No. 2. Its closed case, sanitary supports, cloth folds and crate packing are provisional.
 
 [Component review and uncertainties](docs/phase-51c/audit.md) · [Matched views](docs/phase-51c/review.html). Keep the [room 5 registration](docs/phase-51b/registration.md) and [bow registration](docs/phase-51a/registration.md). German A 01015 locates the port sanitary bay and separate provision store. The manual supports the pump and toilet. Neither establishes this privacy treatment. The [follow-up review](docs/phase-51c/lighting/audit.md) supersedes the speculative rails and hanging cloths. German manual B.IX pp. 185–186 describes the lighting groups. US II.H and the British Lighting and Heating report support rigid covered fittings. Lamp positions, pipe branches and packing remain estimates. No new external assets.
