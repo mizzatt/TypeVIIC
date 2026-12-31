@@ -104,7 +104,13 @@ See [Phase 3 evidence and limitations](docs/phase-3.md). Check frame times on de
 
 - [x] Compare frames 50½–63 against [G and the surveys](docs/phase-51b/registration.md). Reconstruct the captain’s berth, wardroom, chiefs’ quarters, wireless and listening spaces, port washroom and starboard store.
 - [x] Check [matching views and traversal](docs/phase-51b/review.html) and [overlay the section](docs/phase-51b/overlay.html).
-- [ ] Obtain owner review before proceeding. Check the [remaining installation uncertainties and rendering cost](docs/phase-51b/audit.md) when better evidence or hardware is available.
+- [ ] Check the [remaining installation uncertainties and rendering cost](docs/phase-51b/audit.md) when better evidence or hardware is available.
+
+### Phase 5.1C · Forward interior refinement
+
+- [x] Check both forward sections together. Correct curtain coverage, stowage, bedding, cable and pipe routing, lighting and passage clearance. See the [review record](docs/phase-51c/audit.md).
+- [x] Revisit room 5 after owner feedback. Remove speculative curtains and their rails, fit covered lamps to the lining and check overhead clearances. See the [follow-up audit](docs/phase-51c/lighting/audit.md).
+- [ ] Await owner review of the [revised accommodation](docs/phase-51c/lighting/review.html) before central control room reconstruction.
 
 ## Phase 6 · Audio, machinery animation and atmosphere
 

@@ -1,0 +1,128 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>U 570 • Accommodation • light positions</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:2vh 4vw;max-width:1220px;background:#10191c;color:#ede9de;font:16px/1.5 system-ui}header,nav,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}b,output{color:#e8bc77;font:600 13px monospace;letter-spacing:.14em}button,select{border:1px solid #496063;border-radius:6px;padding:.56em;background:#19292d;color:inherit;font:inherit;cursor:pointer;max-width:100%}button:hover{background:#345158}h2{font:normal 1.7em Georgia;margin:.55em 0}p{margin:.45em 0;color:#c4cfcf}figure{margin:0;aspect-ratio:16/9;position:relative;background:#050709;overflow:hidden}img{position:absolute;width:100%;height:100%;object-fit:contain}i{position:absolute;height:100%;width:2px;background:white;left:50%}input{flex:1;accent-color:#efbd75;cursor:ew-resize}footer{margin-top:12px}small{color:#93b6b3}nav{gap:6px}section{max-width:calc(140vh - 300px);margin:auto;min-width:min(100%,600px)}
+</style>
+<header><b>U 570 &nbsp; / &nbsp; ACCOMMODATION</b><nav><button onclick="show(index-1)" aria-label="Previous view">←</button><select aria-label="View" id="menu" onchange="show(this.selectedIndex)"></select><button onclick="show(index+1)" aria-label="Next view">→</button></nav></header>
+<section><h2></h2><figure><img id="newer" alt="Revised"><img id="older" alt="Previous"><i></i></figure>
+<footer><button onclick="split(100)">Previous</button><input aria-label="Comparison divider" type=range oninput="split(value)"><button onclick="split(0)">Revised</button></footer>
+<p></p><output></output> <small> &nbsp; 18 matched comparisons · Use ← and → to browse</small></section>
+<script>
+const rows=[
+  [
+    "desk",
+    "Captain’s writing ledge",
+    "The pendant in front of the cupboard has been replaced with a compact covered light seated directly on the sloping lining."
+  ],
+  [
+    "captain",
+    "Captain’s berth",
+    "The cupboard doors and posted sheet remain visible. The gathered panels and brass rail have gone."
+  ],
+  [
+    "coat",
+    "Looking aft",
+    "The aft screen, coat and shelves are visible through the clear entrance. No privacy fitting could be verified here."
+  ],
+  [
+    "chief",
+    "Chiefs • port",
+    "The upper guard is clear. The lower fabric is bedding lying on the mattress."
+  ],
+  [
+    "locker",
+    "Chiefs • starboard",
+    "Photo 14 suggests hanging material by the end locker. Its function is unclear. The paired cloths and rods have been removed."
+  ],
+  [
+    "privacy",
+    "Port washroom",
+    "The location follows the German plan. The previous curtain and supporting fittings were conjectural."
+  ],
+  [
+    "heads",
+    "Washroom • crouched",
+    "Inspect the open jambs, basin, pump and threshold. No alternative closure has been invented."
+  ],
+  [
+    "rail",
+    "Washroom lintel",
+    "The entrance rail and both sockets are gone. The sloping lining continues above."
+  ],
+  [
+    "overhead",
+    "Looking forward and up",
+    "The extra pendant above the rectangular door has gone. Check the guarded passage light in the clear interval between frames."
+  ],
+  [
+    "work",
+    "Wireless overhead",
+    "A rigid fitting sits above the working ledge. It follows the slope of the lining."
+  ],
+  [
+    "radio",
+    "Wireless bench",
+    "Check the receiver faces and writing surface from a lower eye position."
+  ],
+  [
+    "listen",
+    "Listening bench",
+    "The local light is above the ledge and clear of the bearing unit."
+  ],
+  [
+    "table",
+    "Wardroom overhead",
+    "The new covered glass sits above the table, away from the upper cupboard faces."
+  ],
+  [
+    "mess",
+    "Wardroom table",
+    "Check the illumination across the ledger, table and locker fronts."
+  ],
+  [
+    "aisle",
+    "Passage • standing",
+    "Check the sight line towards the forward door. The passage lights remain between the ducts."
+  ],
+  [
+    "open",
+    "Return through the round hatch",
+    "Check the clear return to control beside the captain’s berth."
+  ],
+  [
+    "through",
+    "Rectangular door • open",
+    "The forward threshold is visible between the washroom and store."
+  ],
+  [
+    "dim",
+    "Wardroom • dimmed",
+    "The local lights still respond to the room lighting control. The historical night lighting circuit is not simulated."
+  ]
+]
+const files={}
+const path=k=>files[k+'.jpg']||k+'.jpg'
+let index=0
+const bar=document.querySelector('input'),rule=document.querySelector('i')
+rows.forEach(([k,n],i)=>menu.add(new Option(String(i+1).padStart(2,'0')+'   '+n)))
+function split(v){
+ bar.value=v
+ rule.style.left=v+'%'
+ older.style.clipPath='inset(0 '+(100-v)+'% 0 0)'
+}
+function show(i){
+ index=(i+rows.length)%rows.length
+ const [key,name,note]=rows[index],single=key.startsWith('walk-')
+ menu.selectedIndex=index
+ document.querySelector('h2').textContent=name
+ document.querySelector('p').textContent=note
+ document.querySelector('output').textContent=(index+1)+' / '+rows.length
+ document.querySelector('footer').style.display=single?'none':'flex'
+ newer.src=path(single?key:'after-'+key)
+ older.hidden=rule.hidden=single
+ if(!single)older.src=path('before-'+key)
+ split(50)
+}
+onkeydown=e=>{if(e.target.matches('select,input'))return;if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1)}
+show(0)
+</script></html>

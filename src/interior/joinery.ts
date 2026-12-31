@@ -1,8 +1,7 @@
 import * as T from 'three'
 import { accommodation as a } from '../config/dimensions.ts'
-import type { Point } from '../submarine/parts.ts'
 import { Compartment, c } from './Compartment.ts'
-import { face, run } from './fittings.ts'
+import { face } from './fittings.ts'
 import { floor, pressureSection } from './layout.ts'
 
 export const sole = floor(a.ward)
@@ -166,43 +165,11 @@ export function books(m: Compartment, x: number, y: number, z: number, count: nu
   }
 }
 
-export function curtain(
-  m: Compartment,
-  x: number,
-  z: number,
-  w: number,
-  y: number,
-  h: number,
-  color: number,
-) {
-  const cloth = new T.PlaneGeometry(1, 1, 35, 16),
-    p = cloth.attributes.position
-  for (let i = 0; i < p.count; i++) {
-    const u = p.getX(i),
-      v = 0.5 - p.getY(i)
-    const b = Math.sin(v * 3.14),
-      wave = Math.sin(31 * u + 0.34 * v)
-    p.setXYZ(
-      i,
-      u * w * (1 - 0.26 * b) + 0.019 * b,
-      y - v * h + 0.012 * wave * v,
-      z + 0.026 * wave + 0.015 * b,
-    )
-  }
-  cloth.computeVertexNormals()
-  m.add(color, cloth, [x, 0, 0])
-  for (let i = -2; i <= 2; i++) m.rim(c.brass, [x + w * i * 0.2, y + 0.009, z], 0.022, 0.004)
-  const tie: Point = [x - w * 0.354, y - h * 0.54, z]
-  run(
-    m,
-    c.rope,
-    0.007,
-    tie,
-    [x - w * 0.35, tie[1], z + 0.046],
-    [x + w * 0.48, tie[1] - 0.018, z + 0.046],
-    [x + w * 0.48, tie[1], z],
-    [x + w * 0.48, tie[1], z - 0.025],
-    [tie[0], tie[1], z - 0.025],
-    tie,
-  )
+// Inner surface of the first run of sloping boards, including half the
+// board thickness along its normal. Keep the mount on the panel face.
+export function overheadSeat(z: number) {
+  const [[start, top], [end, low]] = profile
+  const slope = (top - low) / (end - start)
+  const tilt = Math.sign(z) * Math.atan(slope)
+  return { tilt, y: top - (Math.abs(z) - start) * slope - 0.01 / Math.cos(tilt) }
 }

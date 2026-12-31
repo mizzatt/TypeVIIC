@@ -155,3 +155,11 @@ Run `node scripts/forward-overlay.mjs` to refresh the [forward diagram](docs/pha
 The existing forward quarters batch delegates to `interior/accommodation.ts`. It owns the berths, sanitary bay and provision store. `joinery.ts` uses one section for the sloping liner and screen edges. `signals.ts` builds the two nonfunctional workstations. These replace the provisional desk and receiver builders. Both forward batches supply their own services. The torpedo room exports its existing fabric and provision builders unchanged. No runtime resources were added.
 
 Use `accommodation` for the staggered boundaries. The trigger for aligning to the offset control hatch now accounts for the captain’s post on the way aft. The shared character dimensions and light pool are unchanged. Regenerate the [overlay](docs/phase-51b/overlay.html) with `node scripts/accommodation-overlay.mjs`. Keep the recorded [eyes and targets](docs/phase-51b/views.json) separate from moving camera checks.
+
+## Phase 5.1C · Forward fitting checks
+
+The room builders still emit static geometry through Compartment. Room 5 has no curtain geometry or curtain collision blocks. The washroom has a separate footprint for its pump. The local fixture builder uses the slope and board face from joinery to place each base, seal, glass and point source along a common normal. The mattress helper samples the faces and rounds the edges before adding piping. Neither requires runtime updates.
+
+Forward task lights keep their existing room lens batches. As a forward lamp approaches the distance of the sixth closest bulb, its contribution fades over the final 0.23 m of distance difference. This preserves the five-light budget. The contact field and material batching remain shared.
+
+[Forward quality tests](tests/forward-quality.test.mjs) inspect parts before merging. Use targeted pairs. A sheet hanging over a bed can enclose the bed in its bounding box without crossing it. Repeat the [standing and crouched checks](docs/phase-51c/audit.md) after changing any screen, shoulder clearance or door approach.

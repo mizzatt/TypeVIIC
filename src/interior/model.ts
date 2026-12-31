@@ -7,6 +7,7 @@ import { aftQuarters, bowRoom, forwardQuarters } from './quarters.ts'
 import { diesels, motors } from './machinery.ts'
 import { openings, pressureSection } from './layout.ts'
 import { shell, bulkhead, towerShell, lid } from './structure.ts'
+import { accommodationLights } from './accommodationLights.ts'
 import { boat, passage } from '../config/dimensions.ts'
 
 export function createInterior() {
@@ -64,10 +65,11 @@ export function createInterior() {
     [0.48, -0.32],
     [3.087, 0.245],
     [4.56, 0.266],
-    [6.52, 0],
-    [8.11, 0],
-    [9.96, 0],
-    [11.81, 0],
+    // Seat each passage fitting in a clear interval between pressure frames.
+    [6.39, 0],
+    [8.18, 0],
+    [9.97, 0],
+    [12.35, 0],
     [14.67, -0.157],
     [16.594, 0.184],
     [18.793, -0.153],
@@ -88,31 +90,17 @@ export function createInterior() {
     lamp(x, -0.647, z)
   }
   lamp(2.06, 2.995, -0.465)
-  // Hooded local lights on the chart rail and the two receiving benches.
-  for (const [x, y, z] of [
-    [2.52, -0.402, -1.578],
-    [6.51, -0.42, 0.749],
-    [7.928, -0.42, 0.749],
-  ]) {
-    const s = Math.sign(z)
-    if (s > 0) m.post(c.iron, x, y, z + 0.221, 0.11, 0.018)
-    m.rod(c.iron, [x, y, z], [x, y, z + s * (s < 0 ? 0.142 : 0.221)], 0.018)
+  // Existing chart rail light in control.
+  {
+    const x = 2.52,
+      y = -0.402,
+      z = -1.578
+    m.rod(c.iron, [x, y, z], [x, y, z - 0.142], 0.018)
     m.axial(c.casing, [x, y, z], 0.062, 0.279)
     glass[roomAt(x)].axial(c.lamp, [x, y - 0.038, z], 0.035, 0.241)
-    lamps.push(new T.Vector3(x, y - 0.116, z - s * 0.053))
+    lamps.push(new T.Vector3(x, y - 0.116, z + 0.053))
   }
-  for (const [x, z] of [
-    [7.963, -0.685],
-    [9.598, -0.816],
-    [11.56, -0.874],
-    [12.801, 0.03],
-  ]) {
-    const y = z > 0 ? -0.215 : -0.425
-    m.post(c.iron, x, y, z, z > 0 ? 0.355 : 0.188, 0.016)
-    m.axial(c.casting, [x, y, z], 0.051, 0.231)
-    glass[4].axial(c.lamp, [x, y - 0.033, z], 0.034, 0.211)
-    lamps.push(new T.Vector3(x, y - 0.135, z))
-  }
+  lamps.push(...accommodationLights(m, glass[4]))
   const lenses = glass.map((parts) => {
     const batch = parts.batch()
     group.add(batch)
@@ -140,6 +128,8 @@ export function createInterior() {
     while (forward < doors.length && doors[forward].rotation.y !== 0) forward++
     rooms.forEach((room, i) => (room.visible = i >= aft && i <= forward))
     bulbs.sort((a, b) => a.position.distanceToSquared(eye) - b.position.distanceToSquared(eye))
+    // Ease distant forward lamps out before the nearest-five budget swaps them.
+    const cutoff = eye.distanceTo(bulbs[lights.length].position)
     lights.forEach((light, i) => {
       const { position, area } = bulbs[i]
       light.position.copy(position)
@@ -168,7 +158,10 @@ export function createInterior() {
                 position.x > 20 ? 2.96 : position.x > 17 ? 1.86 : 2.34,
                 1.21,
               ][area]) *
-        (1 - T.MathUtils.smoothstep(eye.distanceTo(position), 2.65, 3.52))
+        (1 - T.MathUtils.smoothstep(eye.distanceTo(position), 2.65, 3.52)) *
+        (area === 4 || area === 5
+          ? T.MathUtils.smoothstep(cutoff - eye.distanceTo(position), 0, 0.23)
+          : 1)
     })
   }
   return { group, doors, upper, lower, blocks: m.blocks, illuminate, toggleLight }

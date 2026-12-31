@@ -11,6 +11,18 @@ function knob(m: Compartment, x: number, y: number, z: number, r: number) {
   f.pin(c.tin, 0, 0, -0.002, 0.007, r * 1.18, 24)
   f.pin(c.rubber, 0, 0, 0.007, 0.029, r, 16)
   f.pin(c.black, 0, 0, 0.029, 0.035, r * 0.78, 16)
+  if (r > 0.022) {
+    f.rim(c.iron, 0.004, r * 1.12, 0.0018)
+    for (let i = -3; i <= 3; i++) {
+      const a = i * 0.53
+      m.rod(
+        c.linen,
+        [x + Math.sin(a) * r * 1.15, y + Math.cos(a) * r * 1.15, z - 0.005],
+        [x + Math.sin(a) * r * 1.33, y + Math.cos(a) * r * 1.33, z - 0.005],
+        0.001,
+      )
+    }
+  }
   m.box(c.linen, [x, y + r * 0.41, z - 0.036], [0.003, r * 0.61, 0.002])
 }
 
@@ -23,7 +35,7 @@ function caseFront(
   h: number,
   col: number,
 ) {
-  const depth = y < -0.945 ? 0.256 : 0.143
+  const depth = y < -0.945 ? 0.256 : 0.101
   m.round(c.iron, [x, y, z + depth / 2], [w - 0.013, h - 0.009, depth], 0.012)
   m.round(col, [x, y, z], [w, h, 0.022], 0.008)
   for (const t of signs) {
@@ -68,6 +80,12 @@ function arc(m: Compartment, x: number, y: number, z: number, r: number) {
 function headset(m: Compartment, x: number, y: number, z: number) {
   m.rod(c.iron, [x, y, z], [x, y, z - 0.108], 0.009)
   m.post(c.tin, x, y, z - 0.104, 0.024, 0.009)
+  face(m, [x, y, z]).pin(c.bronze, 0, 0, -0.004, 0.009, 0.021, 16)
+  m.add(
+    c.leather,
+    new T.CylinderGeometry(0.099, 0.099, 0.034, 28, 1, true, -0.92, 1.84).rotateX(-Math.PI / 2),
+    [x, y - 0.082, z - 0.07],
+  )
   for (const offset of [-0.012, 0.012]) {
     m.add(c.black, new T.TorusGeometry(0.094, 0.004, 6, 32, Math.PI), [
       x,
@@ -76,21 +94,21 @@ function headset(m: Compartment, x: number, y: number, z: number) {
     ])
   }
   for (const s of signs) {
+    m.round(c.leather, [x + s * 0.094, y - 0.085, z - 0.07], [0.019, 0.033, 0.039], 0.005)
+    m.axial(c.nickel, [x + s * 0.094, y - 0.084, z - 0.07], 0.006, 0.023)
     m.post(c.tin, x + s * 0.094, y - 0.158, z - 0.07, 0.078, 0.007)
     m.axial(c.black, [x + s * 0.092, y - 0.158, z - 0.07], 0.045, 0.036)
     m.rim(c.rubber, [x + s * 0.073, y - 0.158, z - 0.07], 0.037, 0.011)
     m.axial(c.bronze, [x + s * 0.111, y - 0.158, z - 0.07], 0.019, 0.006)
   }
-  run(
-    m,
-    c.insulation,
-    0.004,
-    [x + 0.09, y - 0.19, z - 0.07],
-    [x + 0.094, y - 0.267, z - 0.07],
-    [x + 0.025, y - 0.304, z - 0.048],
-    [x - 0.117, y - 0.27, z - 0.017],
-    [x - 0.117, y - 0.241, z],
-  )
+  const cable = new T.CatmullRomCurve3([
+    new T.Vector3(x + 0.09, y - 0.19, z - 0.07),
+    new T.Vector3(x + 0.094, y - 0.294, z - 0.07),
+    new T.Vector3(x + 0.025, y - 0.351, z - 0.048),
+    new T.Vector3(x - 0.117, y - 0.296, z - 0.033),
+    new T.Vector3(x - 0.117, y - 0.241, z - 0.008),
+  ])
+  m.add(c.insulation, new T.TubeGeometry(cable, 36, 0.004, 7, false))
 }
 
 // Pairs of light transmitter drawers, inset meter windows and the broad
@@ -168,7 +186,7 @@ function listening(m: Compartment, x: number) {
     new T.CylinderGeometry(0.114, 0.114, 0.515, 32, 1, false, 0, Math.PI).rotateZ(Math.PI / 2),
     [v, top + 0.274, 1.228],
   )
-  m.box(c.glass, [v, top + 0.352, 1.148], [0.313, 0.039, 0.02])
+  m.round(c.glass, [v, top + 0.352, 1.159], [0.313, 0.039, 0.044], 0.005)
   m.box(c.straw, [v, top + 0.352, 1.135], [0.293, 0.022, 0.005])
   for (let k = 0; k < 20; k++)
     m.box(
@@ -196,7 +214,7 @@ export function signals(m: Compartment) {
       const u = x + s * (w / 2 - 0.045)
       m.post(c.casing, u, sole, 1.07, top - sole - 0.044, 0.027)
       m.rod(c.iron, [u, top - 0.35, 1.07], [u, top - 0.065, 0.757], 0.019)
-      m.post(c.iron, u, top, 1.089, 0.71, 0.017)
+      m.post(c.iron, u, top, 1.089, 0.75, 0.017)
       run(
         m,
         c.insulation,
@@ -212,8 +230,8 @@ export function signals(m: Compartment) {
     // Receiver feet sit on a shared tray. Keep the side cable clamps
     // clear of the fascia and support the upper wireless cases.
     if (lo < a.listening) {
-      m.box(c.iron, [x - 0.025, top + 0.286, 1.173], [1.064, 0.016, 0.134])
-      for (const t of signs) m.post(c.casting, x - 0.026 + t * 0.538, top, 1.174, 0.32, 0.017)
+      m.box(c.iron, [x - 0.025, top + 0.286, 1.173], [1.11, 0.007, 0.134])
+      for (const t of signs) m.post(c.casting, x - 0.026 + t * 0.552, top, 1.174, 0.289, 0.011)
     }
     for (const t of signs) {
       m.box(c.casting, [x + t * 0.356, top - 0.152, 0.786], [0.453, 0.176, 0.18])
@@ -249,15 +267,17 @@ export function signals(m: Compartment) {
       for (const t of signs) m.axial(c.black, [wall + 0.034, u, 0.769 + t * 0.096], 0.018, 0.022)
     }
     for (let i = 0; i < 2; i++) {
-      const v = 0.718 + i * 0.104
+      const v = 0.718 + i * 0.104,
+        h = -1.016 - i * 0.037
+      m.axial(c.iron, [wall + 0.019, h, 1.067], 0.016, 0.079)
       run(
         m,
         c.rubber,
         0.008,
         [wall + 0.014, -0.947, v],
-        [wall + 0.014, -1.043, v],
-        [wall + 0.014, -1.043, 1.067],
-        [wall + 0.04, -1.043, 1.067],
+        [wall + 0.014, h, v],
+        [wall + 0.014, h, 1.067],
+        [wall + 0.04, h, 1.067],
       )
     }
     m.round(c.trim, [lo + 0.061, -1.037, 0.36], [0.082, 1.706, 0.062])
