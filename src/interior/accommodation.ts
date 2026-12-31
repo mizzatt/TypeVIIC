@@ -223,12 +223,38 @@ function chiefs(m: Compartment) {
 
 // Abort u. Waschraum in the port corner of G. Pump pedestal and
 // compact basin, with the bowl free of cargo. Static installation only.
+// German arrangement plan, port of the offset door. The plan identifies
+// the switch bay, but the closed steel cover and hardware are reconstructed.
+function batterySwitchBay(m: Compartment) {
+  const x = 6.1,
+    z = -1.22
+  m.block(x, z, 0.62, 0.72)
+  m.box(c.iron, [x, sole + 0.044, z], [0.586, 0.088, 0.588])
+  m.round(c.casing, [x, sole + 0.759, z], [0.616, 1.35, 0.612], 0.016)
+  m.round(c.iron, [x, sole + 0.759, -0.916], [0.578, 1.295, 0.022], 0.008)
+  for (const side of signs) {
+    const u = x + side * 0.142
+    m.round(c.sage, [u, sole + 0.759, -0.897], [0.278, 1.28, 0.022], 0.007)
+    m.round(c.rib, [u, sole + 0.759, -0.885], [0.214, 1.19, 0.009], 0.004)
+    for (const rise of [0.26, 0.761, 1.26]) {
+      const hinge = x + side * 0.286
+      m.post(c.iron, hinge, sole + rise - 0.041, -0.89, 0.082, 0.009)
+      m.box(c.casing, [hinge - side * 0.018, sole + rise, -0.885], [0.035, 0.033, 0.006])
+    }
+    const latch = x + side * 0.061
+    for (const rise of [0.756, 0.884])
+      m.rod(c.nickel, [latch, sole + rise, -0.881], [latch, sole + rise, -0.849], 0.008)
+    m.post(c.iron, latch, sole + 0.747, -0.849, 0.146, 0.011)
+  }
+}
+
 function washroom(m: Compartment) {
   const x = 12.812,
     z = -1.144
   m.block(x, z, 0.612, 0.652)
-  m.post(c.casting, x, sole, z, 0.282, 0.142, 0.089)
+  m.post(c.casting, x, sole, z, -1.706 - sole, 0.142, 0.064)
   m.post(c.iron, x, sole, z, 0.032, 0.172)
+  m.post(c.iron, x, -1.719, z, 0.028, 0.071)
   const bowl = new T.LatheGeometry(
     [
       [0, 0],
@@ -261,54 +287,60 @@ function washroom(m: Compartment) {
     0.017,
     [u, -1.312, z - 0.168],
     [u, -1.312, z + 0.049],
-    [u, -1.721, z + 0.049],
-    [x, -1.721, z + 0.049],
+    [u, -1.755, z + 0.035],
+    [x, -1.755, z + 0.035],
   )
   m.rod(c.iron, [u, -1.268, z - 0.168], [u, -1.115, -0.867], 0.015)
   m.rod(c.black, [u, -1.12, -0.901], [u, -1.09, -0.779], 0.023)
   // Small side basin and tap on the aft partition.
-  m.block(12.652, -0.65, 0.323, 0.418)
-  m.add(
-    c.chalk,
-    new T.SphereGeometry(0.158, 28, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2).scale(
-      0.84,
-      0.622,
-      1.097,
-    ),
-    [12.652, -1.127, -0.671],
+  const bx = 12.68,
+    bz = -0.733,
+    lip = -1.127
+  m.block(bx, bz, 0.267, 0.326)
+  // The shelf supports the flat foot, with the waste below the inner floor.
+  const basin = new T.LatheGeometry(
+    [
+      [0, -0.103],
+      [0.06, -0.103],
+      [0.093, -0.086],
+      [0.123, -0.056],
+      [0.144, -0.012],
+      [0.145, 0],
+      [0.135, 0],
+      [0.132, -0.013],
+      [0.114, -0.048],
+      [0.084, -0.077],
+      [0.045, -0.09],
+      [0, -0.09],
+    ].map(([r, h]) => new T.Vector2(r, h)),
+    40,
   )
-  m.add(
-    c.tin,
-    new T.TorusGeometry(0.155, 0.009, 8, 36).rotateX(Math.PI / 2).scale(0.84, 1, 1.097),
-    [12.652, -1.126, -0.671],
-  )
-  m.box(c.rib, [12.515, -1.193, -0.673], [0.051, 0.058, 0.214])
+  m.add(c.chalk, basin.scale(0.84, 1, 1.06), [bx, lip, bz])
+  m.add(c.tin, new T.TorusGeometry(0.14, 0.007, 8, 40).rotateX(Math.PI / 2).scale(0.84, 1, 1.06), [
+    bx,
+    lip,
+    bz,
+  ])
+  m.round(c.rib, [12.566, lip - 0.116, bz], [0.156, 0.026, 0.119], 0.005)
+  m.post(c.nickel, bx, lip - 0.091, bz, 0.005, 0.027)
+  m.post(c.iron, bx, lip - 0.086, bz, 0.002, 0.016)
   run(
     m,
     c.nickel,
     0.012,
-    [12.489, -1.147, -0.672],
-    [12.528, -0.969, -0.672],
-    [12.652, -0.969, -0.672],
-    [12.652, -0.995, -0.672],
+    [12.489, -1.071, bz],
+    [12.52, -1.071, bz],
+    [12.52, -0.969, bz],
+    [bx, -0.969, bz],
+    [bx, -0.995, bz],
   )
-  run(
-    m,
-    c.copper,
-    0.019,
-    [12.652, -1.219, -0.669],
-    [12.652, -1.352, -0.669],
-    [12.482, -1.352, -0.669],
-  )
+  run(m, c.copper, 0.019, [bx, lip - 0.103, bz], [bx, -1.352, bz], [12.482, -1.352, bz])
   m.round(c.trim, [12.848, -0.947, -1.2938], [0.44, 0.304, 0.086])
   m.box(c.tin, [12.848, -0.947, -1.246], [0.386, 0.259, 0.014])
   for (const u of [12.675, 13.014]) m.rod(c.iron, [u, -1.032, -1.33], [u, -1.032, -1.508], 0.021)
   // Back the pump against the division. Collar the shaft at the crank.
-  m.box(c.casting, [13.159, -0.875, -0.719], [0.073, 0.31, 0.154])
+  m.box(c.casting, [13.158, -0.875, -0.719], [0.064, 0.31, 0.154])
   m.axial(c.bronze, [12.9, -0.845, -0.732], 0.035, 0.043)
-  m.post(c.nickel, 12.652, -1.225, -0.671, 0.012, 0.028)
-  m.post(c.iron, 12.652, -1.214, -0.671, 0.003, 0.016)
-  m.round(c.rib, [12.58, -1.205, -0.673], [0.119, 0.022, 0.148], 0.005)
   m.box(c.rib, [13.091, -0.875, -0.719], [0.079, 0.363, 0.195])
   m.axial(c.casting, [12.984, -0.845, -0.732], 0.083, 0.164)
   m.rod(c.brass, [12.894, -0.845, -0.735], [12.894, -0.748, -0.534], 0.013)
@@ -365,6 +397,7 @@ function provisionStore(m: Compartment) {
 export function forwardQuarters(m: Compartment) {
   lining(m)
   signals(m)
+  batterySwitchBay(m)
   captain(m)
   wardroom(m)
   chiefs(m)

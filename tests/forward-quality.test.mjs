@@ -1,3 +1,5 @@
+import { doorTrim } from '../src/interior/services.ts'
+import { openings } from '../src/interior/layout.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { Vector3 } from 'three'
@@ -127,4 +129,73 @@ test('upper pipe runs reach the crosspiece separately on both sides', () => {
         }
     }
   }
+})
+
+test('washroom supports stay underneath the ceramic interiors and clear the entrance', () => {
+  const bowls = room.parts.filter(
+    (p) => p.color === c.chalk && p.g.type === 'LatheGeometry' && p.mid.x > 12.5,
+  )
+  assert.equal(bowls.length, 2)
+  for (const bowl of bowls) {
+    const supports = room.parts.filter(
+      (p) =>
+        [c.rib, c.casting, c.iron].includes(p.color) &&
+        p.size.x > 0.1 &&
+        p.mid.y < bowl.mid.y &&
+        p.box.intersectsBox(bowl.box),
+    )
+    assert.ok(supports.length)
+    for (const support of supports) assert.ok(support.box.max.y <= bowl.box.min.y + 0.015)
+    assert.ok(bowl.box.max.z < -0.55)
+  }
+})
+
+test('quilt faces turn down outside the mattresses and inboard rails', () => {
+  const quilts = bow.parts.filter(
+    (p) =>
+      p.g.type === 'PlaneGeometry' &&
+      p.size.x > 0.9 &&
+      p.size.x < 1.2 &&
+      p.mid.x > 14 &&
+      p.mid.x < 20,
+  )
+  assert.equal(quilts.length, 8)
+  for (const { g, mid } of quilts) {
+    const base = foreRoom.tiers.find((y) => Math.abs(mid.y - y) < 0.19)
+    const p = g.attributes.position
+    for (let i = 0; i < p.count; i++) {
+      const z = Math.abs(p.getZ(i)),
+        h = p.getY(i) - base
+      if (z >= 0.674) assert.ok(h > 0.122)
+      if (h < 0.04) assert.ok(z < foreRoom.front - 0.025)
+    }
+  }
+})
+
+test('both potato crates retain the nested load inside the end boards and below the rim', () => {
+  for (const [x, y] of [
+    [13.785, -1.63],
+    [20.279, -1.902],
+  ]) {
+    const load = bow.parts.filter(
+      (p) => p.g.type === 'IcosahedronGeometry' && Math.abs(p.mid.x - x) < 0.25 && p.mid.z > 0,
+    )
+    assert.equal(load.length, 25)
+    for (const { box } of load) {
+      assert.ok(box.min.y > y + 0.024 && box.max.y < y + 0.234)
+      assert.ok(box.min.x > x - 0.227 && box.max.x < x + 0.227)
+      assert.ok(box.min.z > 0.732 && box.max.z < 1.132)
+    }
+  }
+})
+
+test('switch enclosure and radio screen flank the offset hatch tread', () => {
+  const d = openings.find((d) => d.frame === 50.5)
+  const trim = capture(doorTrim).parts.filter((p) => p.mid.x > d.x && p.mid.x < d.x + 0.5)
+  const tread = trim.find((p) => p.color === c.iron && p.size.z > 1)
+  assert.ok(Math.abs(tread.mid.z - d.z) < 0.001)
+  assert.ok(!trim.some((p) => p.size.y > 1))
+  const cabinet = room.blocks.find((b) => b.x > 5.8 && b.x < 6.4 && b.z < -0.9)
+  assert.ok(cabinet.z + cabinet.width / 2 < tread.box.min.z)
+  assert.ok(!room.parts.some((p) => p.box.intersectsBox(tread.box)))
 })

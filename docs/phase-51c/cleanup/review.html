@@ -1,0 +1,163 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>U 570 • Forward compartment review</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:2vh 4vw;max-width:1220px;background:#10191c;color:#ede9de;font:16px/1.5 system-ui}header,nav,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}b,output{color:#e8bc77;font:600 13px monospace;letter-spacing:.14em}button,select{border:1px solid #496063;border-radius:6px;padding:.56em;background:#19292d;color:inherit;font:inherit;cursor:pointer;max-width:100%}button:hover{background:#345158}h2{font:normal 1.7em Georgia;margin:.55em 0}p{margin:.45em 0;color:#c4cfcf}figure{margin:0;aspect-ratio:16/9;position:relative;background:#050709;overflow:hidden}img{position:absolute;width:100%;height:100%;object-fit:contain}i{position:absolute;height:100%;width:2px;background:white;left:50%}input{flex:1;accent-color:#efbd75;cursor:ew-resize}footer{margin-top:12px}small{color:#93b6b3}nav{gap:6px}section{max-width:calc(140vh - 300px);margin:auto;min-width:min(100%,600px)}
+</style>
+<header><b>U 570 &nbsp; / &nbsp; FORWARD SECTIONS</b><nav><button onclick="show(index-1)" aria-label="Previous view">←</button><select aria-label="View" id="menu" onchange="show(this.selectedIndex)"></select><button onclick="show(index+1)" aria-label="Next view">→</button></nav></header>
+<section><h2></h2><figure><img id="newer" alt="Revised"><img id="older" alt="Previous"><i></i></figure>
+<footer><button onclick="split(100)">Previous</button><input aria-label="Comparison divider" type=range oninput="split(value)"><button onclick="split(0)">Revised</button></footer>
+<p></p><output></output> <small> &nbsp; 16 matched comparisons · Use ← and → to browse</small></section>
+<script>
+const rows=[
+  [
+    "corner",
+    "Port recess by the round hatch",
+    "The yard plan assigns this bay to the battery switch. The closed steel enclosure is a reconstruction."
+  ],
+  [
+    "recess",
+    "Switch bay from the passage",
+    "The enclosure stands between the dish and the captain’s screen. Door finish and fittings remain provisional."
+  ],
+  [
+    "hatch",
+    "Round hatch closed",
+    "The straight post that pierced the curved bulkhead has been removed."
+  ],
+  [
+    "sill",
+    "Sill and wireless partition",
+    "The tread now follows the offset opening and clears the timber screen."
+  ],
+  [
+    "open",
+    "Open hatch looking aft",
+    "Check the edge of the moving leaf against the approach."
+  ],
+  [
+    "forward",
+    "Looking forward through the hatch",
+    "The switch case stays to port. The passage and starboard door swing remain clear."
+  ],
+  [
+    "wc",
+    "Forward WC",
+    "The pedestal meets the foot of the bowl. The basin sits farther inside the washroom."
+  ],
+  [
+    "basin",
+    "Standing view of both bowls",
+    "The shelf and waste are below the basin. Only the drain remains visible inside it."
+  ],
+  [
+    "pump",
+    "Pump and crank",
+    "The post running through the pump has been removed. The housing meets the division on a short backing plate."
+  ],
+  [
+    "crate",
+    "Provisions beside the bow door",
+    "Two nested layers of potatoes replace exposed columns of spheres. Battens retain the load below the top."
+  ],
+  [
+    "stores",
+    "Forward crate",
+    "The same packing method with different shapes and orientations at the other end of the berths."
+  ],
+  [
+    "port",
+    "Port blanket",
+    "The cloth follows the mattress, curves outside the rail and ends in a sewn hem."
+  ],
+  [
+    "tier",
+    "Folded blankets and kit",
+    "The two folded layers sit higher on the mattress. The loose parallel cords are gone."
+  ],
+  [
+    "kit",
+    "Starboard kit",
+    "The shallower folds support the sea bag without peaks coming up through it."
+  ],
+  [
+    "starboard",
+    "Forward bunks",
+    "Check the folded pieces against the mattress and the hanging edge below."
+  ],
+  [
+    "end",
+    "Looking aft between the bunks",
+    "Both banks retain the centre passage and the existing loading gear."
+  ],
+  [
+    "walk-threshold",
+    "Through the round hatch",
+    "Application walkthrough · revised view only"
+  ],
+  [
+    "walk-wash",
+    "Washroom approach",
+    "Application walkthrough · revised view only"
+  ],
+  [
+    "walk-aft",
+    "Looking back at the WC door",
+    "Application walkthrough · revised view only"
+  ],
+  [
+    "walk-tiers",
+    "Upper berths",
+    "Application walkthrough · revised view only"
+  ],
+  [
+    "walk-ends",
+    "Forward sightline",
+    "Application walkthrough · revised view only"
+  ],
+  [
+    "walk-stow",
+    "End stowage",
+    "Application walkthrough · revised view only"
+  ],
+  [
+    "walk-reverse",
+    "Return passage",
+    "Application walkthrough · revised view only"
+  ],
+  [
+    "walk-hatch",
+    "Returning to the hatch",
+    "Application walkthrough · revised view only"
+  ],
+  [
+    "walk-mobile",
+    "Narrow viewport",
+    "Application walkthrough · revised view only"
+  ]
+]
+const files={}
+const path=k=>files[k+'.jpg']||k+'.jpg'
+let index=0
+const bar=document.querySelector('input'),rule=document.querySelector('i')
+rows.forEach(([k,n],i)=>menu.add(new Option(String(i+1).padStart(2,'0')+'   '+n)))
+function split(v){
+ bar.value=v
+ rule.style.left=v+'%'
+ older.style.clipPath='inset(0 '+(100-v)+'% 0 0)'
+}
+function show(i){
+ index=(i+rows.length)%rows.length
+ const [key,name,note]=rows[index],single=key.startsWith('walk-')
+ menu.selectedIndex=index
+ document.querySelector('h2').textContent=name
+ document.querySelector('p').textContent=note
+ document.querySelector('output').textContent=(index+1)+' / '+rows.length
+ document.querySelector('footer').style.display=single?'none':'flex'
+ newer.src=path(single?key:'after-'+key)
+ older.hidden=rule.hidden=single
+ if(!single)older.src=path('before-'+key)
+ split(50)
+}
+onkeydown=e=>{if(e.target.matches('select,input'))return;if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1)}
+show(0)
+</script></html>

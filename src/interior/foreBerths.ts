@@ -58,32 +58,33 @@ export function pad(m: Compartment, color: number, at: Point, size: Point, seed:
 // Quilt spilling over the inner rail. Follow a rounded cloth section
 // around the mattress, then gather the hanging edge into vertical folds.
 function cover(m: Compartment, x: number, y: number, s: number, k: number) {
-  const down = 0.121 + 0.063 * (k % 3)
-  const edge = f.front + 0.018
-  const cloth = new T.PlaneGeometry(1, 1, 42, 26)
+  // Lay flat, turn outside the rail, then hang vertically. Fade out the
+  // creases under the kit and allow more slack along the free hem.
+  const cloth = new T.PlaneGeometry(1, 1, 48, 30)
   const p = cloth.attributes.position
+  const hem: T.Vector3[] = []
+  const color = [c.wool, c.blanket, c.canvas, c.navy][k % 4]
   for (let j = 0; j < p.count; j++) {
     const u = p.getX(j),
-      t = 0.5 - p.getY(j)
-    const v = Math.max(0, t - 0.64) / 0.36,
-      fold = 0.023 * Math.sin(29 * u + 1.5 * Math.sin(t * 6 + k)) + 0.014 * Math.sin(53 * u + k)
-    const w = t < 0.64 ? 0.538 - t * 0.803 : 0.024 - 0.115 * Math.sin(Math.min(1, v * 2) * 1.571)
-    const b = Math.min(1, v * 2)
-    const h =
-      0.155 -
-      0.031 * Math.pow(2 * u, 12) -
-      down * v +
-      0.017 * Math.cos(11 * u + k) * v +
-      fold * (1 - b) * 0.84
+      row = Math.floor(j / 49)
+    const turn = (Math.PI / 2) * T.MathUtils.clamp((row - 18) / 6, 0, 1)
+    const fall = Math.max(0, (row - 24) / 6)
+    const fold =
+      Math.sin(23 * u + k + 0.7 * Math.cos(row / 5)) + 0.48 * Math.sin(48 * u + 0.16 * row - k)
+    const depth = 0.68 + 0.54 * Math.max(0, 1 - row / 18) - 0.098 * Math.sin(turn)
+    const height = 0.04 + 0.098 * Math.cos(turn)
+    const slack = 0.128 + 0.022 * (k % 3) + 0.014 * Math.cos(12 * u + k)
     p.setXYZ(
       j,
-      u * (0.922 + 0.064 * (k % 4)) + 0.033 * Math.sin(t * 7 + k),
-      h,
-      s * (w + edge - fold * b * 0.55),
+      u * (0.946 + 0.043 * (k % 4)) + 0.016 * Math.sin(row / 7 + k),
+      height + fold * 0.0045 * Math.cos(turn) - slack * fall,
+      s * (depth - fold * (0.004 + 0.006 * fall) * Math.sin(turn)),
     )
+    if (row === 30) hem.push(new T.Vector3().fromBufferAttribute(p, j))
   }
   cloth.computeVertexNormals()
-  m.add([c.wool, c.blanket, c.canvas, c.navy][k % 4], cloth, [x, y, 0])
+  m.add(color, cloth, [x, y, 0])
+  m.add(color, new T.TubeGeometry(new T.CatmullRomCurve3(hem), 48, 0.003, 5, false), [x, y, 0])
 }
 
 export function bag(m: Compartment, x: number, y: number, z: number, k: number) {
@@ -151,19 +152,17 @@ function berth(m: Compartment, x: number, s: number, tier: number, k: number) {
   }
   pad(m, k % 3 ? c.ticking : c.canvas, [x, y + 0.052, z], [1.779, 0.12, 0.565], k)
   const head = [1, 6, 8, 10].includes(k) ? -1 : 1
-  pad(m, k % 4 ? c.linen : c.sack, [x + 0.64 * head, y + 0.169, z], [0.39, 0.132, 0.47], k + 3)
+  pad(m, k % 4 ? c.linen : c.sack, [x + 0.64 * head, y + 0.184, z], [0.39, 0.132, 0.47], k + 3)
   if (k % 3 !== 0) cover(m, x - 0.18 * head, y, s, k)
   else {
-    pad(m, c.blanket, [x - 0.55 * head, y + 0.151, z], [0.46, 0.09, 0.536], k)
-    pad(m, c.wool, [x - 0.518 * head, y + 0.226, z], [0.426, 0.081, 0.5], k)
-    for (const dx of [0.041, 0.06])
-      m.axial(c.rope, [x - 0.545 * head, y + 0.264, z + s * (0.121 + dx)], 0.006, 0.356)
+    pad(m, c.blanket, [x - 0.55 * head, y + 0.162, z], [0.46, 0.09, 0.536], k)
+    pad(m, c.wool, [x - 0.518 * head, y + 0.251, z], [0.426, 0.081, 0.5], k)
   }
   if (k % 3 === 0 || tier === 1)
     bag(
       m,
       x + (k % 3 === 0 ? 0.045 * head : -0.315 * head),
-      y + (k % 3 === 0 ? 0.116 : 0.152),
+      y + (k % 3 === 0 ? 0.131 : 0.152),
       z + s * 0.029,
       k,
     )

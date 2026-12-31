@@ -163,3 +163,7 @@ The room builders still emit static geometry through Compartment. Room 5 has no 
 Forward task lights keep their existing room lens batches. As a forward lamp approaches the distance of the sixth closest bulb, its contribution fades over the final 0.23 m of distance difference. This preserves the five-light budget. The contact field and material batching remain shared.
 
 [Forward quality tests](tests/forward-quality.test.mjs) inspect parts before merging. Use targeted pairs. A sheet hanging over a bed can enclose the bed in its bounding box without crossing it. Repeat the [standing and crouched checks](docs/phase-51c/audit.md) after changing any screen, shoulder clearance or door approach.
+
+### Forward accommodation and bow clearances
+
+The [forward cleanup](docs/phase-51c/cleanup/audit.md) keeps the static switch enclosure and collision footprint in accommodation.ts. services.ts registers the room 5 tread to the offset hatch and omits conflicting posts on that side. foreBerths.ts samples the quilt across the bunk, around the inboard edge and down to the hem. stores.ts packs two staggered layers under battens in open produce crates. These changes retain the existing batches and visitor controls.

@@ -56,23 +56,35 @@ export function crate(m: Compartment, x: number, y: number, z: number, contents:
     for (let j = -1; j <= 1; j++)
       for (let k = -1; k <= 1; k++) tin(m, x + 0.116 * j, y + 0.129, z + 0.108 * k, j + 4 + k)
   } else {
-    for (let j = 0; j < 3; j++)
-      for (let k = 0; k < 3; k++)
-        for (let a = 0; a < 3; a++) {
-          const n = 3 * j + k + 11 * a
-          m.add(
-            n % 3 ? c.skin : c.straw,
-            new T.IcosahedronGeometry(0.052, 1)
-              .scale(1.096, 1, 1.01)
-              .rotateY(n)
-              .rotateX(0.37 * n),
-            [
-              x + (j - 1) * 0.128 + 0.003 * Math.sin(n),
-              y + 0.076 + a * 0.101 + 0.002 * Math.cos(n * 1.5),
-              z + (k - 1) * 0.109,
-            ],
-          )
+    // Nest a smaller layer of potatoes in the hollows below the rim.
+    m.round(c.sack, [x, y + 0.056, z], [0.385, 0.064, 0.365], 0.023)
+    for (const count of [4, 3]) {
+      for (let j = 0; j < count; j++)
+        for (let k = 0; k < count; k++) {
+          const seed = 7 * j + 13 * k + count + x
+          const shape = new T.IcosahedronGeometry(1, 1)
+          const p = shape.attributes.position
+          for (let i = 0; i < p.count; i++) {
+            const u = p.getX(i),
+              v = p.getY(i),
+              w = p.getZ(i)
+            const swell = 1 + 0.07 * u + 0.045 * Math.sin(seed + 3 * u + 4 * w)
+            p.setXYZ(i, u, v * swell, w * swell)
+          }
+          shape.computeVertexNormals()
+          shape.scale(0.046 + 0.002 * Math.sin(seed), 0.039, 0.036).rotateY(0.69 * Math.cos(seed))
+          m.add([c.skin, c.straw, c.skin, c.sack][(j + 3 * k + count) % 4], shape, [
+            x + (j - (count - 1) / 2) * 0.097 + 0.002 * Math.cos(seed),
+            y + (count === 4 ? 0.126 : 0.174) + 0.002 * Math.sin(seed),
+            z + (k - (count - 1) / 2) * 0.09 + 0.002 * Math.sin(seed),
+          ])
         }
+    }
+    for (const a of sides) {
+      const v = z + a * 0.104
+      m.round(c.oak, [x, y + 0.254, v], [0.505, 0.016, 0.041], 0.003)
+      for (const b of sides) m.post(c.iron, x + b * 0.24, y + 0.262, v, 0.002, 0.005)
+    }
   }
 }
 
