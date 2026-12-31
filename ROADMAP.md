@@ -110,7 +110,8 @@ See [Phase 3 evidence and limitations](docs/phase-3.md). Check frame times on de
 
 - [x] Check both forward sections together. Correct curtain coverage, stowage, bedding, cable and pipe routing, lighting and passage clearance. See the [review record](docs/phase-51c/audit.md).
 - [x] Revisit room 5 after owner feedback. Remove speculative curtains and their rails, fit covered lamps to the lining and check overhead clearances. See the [follow-up audit](docs/phase-51c/lighting/audit.md).
-- [ ] Await owner review of the [revised accommodation](docs/phase-51c/lighting/review.html) before central control room reconstruction.
+- [x] Revisit the WC, round hatch approach, No. 2 battery switch bay, forward bedding and packed provisions. See the [cleanup audit](docs/phase-51c/cleanup/audit.md).
+- [ ] Await owner review of the [forward sections](docs/phase-51c/cleanup/review.html) before central control room reconstruction.
 
 ## Phase 6 · Audio, machinery animation and atmosphere
 

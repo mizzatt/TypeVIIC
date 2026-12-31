@@ -199,7 +199,7 @@ function listening(m: Compartment, x: number) {
 export function signals(m: Compartment) {
   // Keep the dished return clear behind the first cabin.
   m.box(c.oak, [5.816, -1.056, 0.908], [0.048, 1.664, 1.127])
-  m.box(c.trim, [5.733, -1.575, 1.047], [0.175, 0.517, 0.736])
+  m.box(c.trim, [5.768, -1.575, 1.047], [0.048, 0.517, 0.736])
   m.block(5.82, 0.936, 0.082, 1.127)
   for (const [lo, hi] of [
     [5.84, a.listening],

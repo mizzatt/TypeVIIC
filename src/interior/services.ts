@@ -72,13 +72,18 @@ export function doorTrim(m: Compartment) {
             m.round(c.iron, p.pos(u * 0.331, h, 0.078), [0.04, 0.087, 0.052])
             p.pin(c.nickel, u * 0.331, h, 0.081, 0.114, 0.016, 6)
           }
-      for (const k of [-1, 1])
+      // Straight jamb posts cut through the dish at 50½ and the WC pump at 63.
+      const forwardDish = d.frame === 50.5 && s > 0
+      for (const k of [-1, 1]) {
+        if (forwardDish || (d.frame === 63 && s < 0 && k < 0)) continue
         m.post(c.rib, d.x + s * 0.078, floor(d.x + s * 0.078), d.z + k * 0.732, 1.807, 0.035)
+      }
+      const center = forwardDish ? d.z : 0
       if (d.frame === 63 && s > 0) continue
       const y = floor(d.x + s * 0.29)
-      m.box(c.iron, [d.x + s * 0.29, y + 0.024, 0], [0.36, 0.029, 1.02])
+      m.box(c.iron, [d.x + s * 0.29, y + 0.024, center], [0.36, 0.029, 1.02])
       for (let k = -9; k <= 9; k++)
-        m.box(c.nickel, [d.x + s * 0.29, y + 0.042, k * 0.052], [0.343, 0.014, 0.021])
+        m.box(c.nickel, [d.x + s * 0.29, y + 0.042, center + k * 0.052], [0.343, 0.014, 0.021])
     }
   }
 }
