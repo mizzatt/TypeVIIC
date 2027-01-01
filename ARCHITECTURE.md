@@ -173,3 +173,7 @@ The [forward cleanup](docs/phase-51c/cleanup/audit.md) keeps the static switch e
 control.ts retains the two optical axes and tower geometry and integrates the overhead runs and end fittings. central.ts builds the port machines and navigation desk. instruments.ts builds the two controllers and valve banks. All three share the room batch and collision list. See the [control audit](docs/phase-51d/audit.md).
 
 FirstPerson.follow applies an angular correction about local Z between user look and the hull quaternion. The cue is signed and tapers to zero at each endpoint. It derives from the current simulation sample, without accumulated drift or changes to collision, eye height, scope alignment or hull transforms.
+
+### Room III
+
+The room batch calls pettyMess.ts for both berth banks and cabins.ts for the galley and sanitary frontage. The pettyMess dimensions use the existing flat and shell. Bedding, books, packing and joinery share the forward builders. The room uses the existing three guarded light sources and collision system. See the [registration](docs/phase-51e/audit.md).

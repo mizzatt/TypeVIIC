@@ -1,0 +1,148 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>U 570 • Galley and petty officers’ mess review</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:2vh 4vw;max-width:1220px;background:#10191c;color:#ede9de;font:16px/1.5 system-ui}header,nav,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}b,output{color:#e8bc77;font:600 13px monospace;letter-spacing:.14em}button,select{border:1px solid #496063;border-radius:6px;padding:.56em;background:#19292d;color:inherit;font:inherit;cursor:pointer;max-width:100%}button:hover{background:#345158}h2{font:normal 1.7em Georgia;margin:.55em 0}p{margin:.45em 0;color:#c4cfcf}figure{margin:0;aspect-ratio:16/9;position:relative;background:#050709;overflow:hidden}img{position:absolute;width:100%;height:100%;object-fit:contain}i{position:absolute;height:100%;width:2px;background:white;left:50%}input{flex:1;accent-color:#efbd75;cursor:ew-resize}footer{margin-top:12px}small{color:#93b6b3}nav{gap:6px}section{max-width:calc(140vh - 300px);margin:auto;min-width:min(100%,600px)}
+</style>
+<header><b>U 570 &nbsp; / &nbsp; GALLEY AND MESS</b><nav><button onclick="show(index-1)" aria-label="Previous view">←</button><select aria-label="View" id="menu" onchange="show(this.selectedIndex)"></select><button onclick="show(index+1)" aria-label="Next view">→</button></nav></header>
+<section><h2></h2><figure><img id="newer" alt="Revised"><img id="older" alt="Previous"><i></i></figure>
+<footer><button onclick="split(100)">Previous</button><input aria-label="Comparison divider" type=range oninput="split(value)"><button onclick="split(0)">Revised</button></footer>
+<p></p><output></output> <small> &nbsp; 10 matched comparisons · Use ← and → to browse</small></section>
+<script>
+const rows=[
+  [
+    "forward",
+    "From the galley towards control",
+    "Compare P23. Two tiers and shorter bays open the approach to the round hatch."
+  ],
+  [
+    "aft",
+    "Looking aft from control",
+    "Compare P24. The upper rails replace the middle tier. The lower bunks are open."
+  ],
+  [
+    "port",
+    "Port range",
+    "Two large plates and one small plate, pump and tap beside the basin. Boiler supports behind."
+  ],
+  [
+    "starboard",
+    "Starboard store",
+    "The door moves forward. A slatted crate sits behind the rail over the cold cupboard."
+  ],
+  [
+    "cook",
+    "Range and sink",
+    "Look down at the three plates. Diameters follow the survey. The tap and controls are reconstructed."
+  ],
+  [
+    "mess",
+    "Between the berths",
+    "Separate bays and angled hangers. Tables shown stowed for passage."
+  ],
+  [
+    "bunks",
+    "Starboard lower berth",
+    "The end of the sea bag is visible in the adjacent bay. The shelf clears the bedding."
+  ],
+  [
+    "beds",
+    "Port lower berth",
+    "Folded clothes and books on the lined side. Personal kit is illustrative."
+  ],
+  [
+    "end",
+    "Towards the machinery door",
+    "Check the clear threshold between the stove and the cold cupboard."
+  ],
+  [
+    "overhead",
+    "Lighting and services",
+    "Compare the overhead light in P24. Fixture count and pitch are estimates."
+  ],
+  [
+    "walk-welcome",
+    "Level before diving",
+    "Application walkthrough · revised view only"
+  ],
+  [
+    "walk-down",
+    "Diving",
+    "Application walkthrough · revised view only"
+  ],
+  [
+    "walk-deep",
+    "Deep running",
+    "Application walkthrough · revised view only"
+  ],
+  [
+    "walk-up",
+    "Returning to surface",
+    "Application walkthrough · revised view only"
+  ],
+  [
+    "walk-level",
+    "Settled",
+    "Application walkthrough · revised view only"
+  ],
+  [
+    "walk-dim",
+    "Dimmed lamps",
+    "Application walkthrough · revised view only"
+  ],
+  [
+    "walk-enclosed",
+    "Tower transfer",
+    "Application walkthrough · revised view only"
+  ],
+  [
+    "walk-threshold",
+    "Forward passage",
+    "Application walkthrough · revised view only"
+  ],
+  [
+    "walk-hatch",
+    "Return through accommodation",
+    "Application walkthrough · revised view only"
+  ],
+  [
+    "walk-mobile",
+    "Narrow viewport",
+    "Application walkthrough · revised view only"
+  ],
+  [
+    "walk-low0",
+    "Aft passage crouched",
+    "Application walkthrough · revised view only"
+  ],
+  [
+    "walk-walk0",
+    "Aft passage standing",
+    "Application walkthrough · revised view only"
+  ]
+]
+const files={}
+const path=k=>files[k+'.jpg']||k+'.jpg'
+let index=0
+const bar=document.querySelector('input'),rule=document.querySelector('i')
+rows.forEach(([k,n],i)=>menu.add(new Option(String(i+1).padStart(2,'0')+'   '+n)))
+function split(v){
+ bar.value=v
+ rule.style.left=v+'%'
+ older.style.clipPath='inset(0 '+(100-v)+'% 0 0)'
+}
+function show(i){
+ index=(i+rows.length)%rows.length
+ const [key,name,note]=rows[index],single=key.startsWith('walk-')
+ menu.selectedIndex=index
+ document.querySelector('h2').textContent=name
+ document.querySelector('p').textContent=note
+ document.querySelector('output').textContent=(index+1)+' / '+rows.length
+ document.querySelector('footer').style.display=single?'none':'flex'
+ newer.src=path(single?key:'after-'+key)
+ older.hidden=rule.hidden=single
+ if(!single)older.src=path('before-'+key)
+ split(50)
+}
+onkeydown=e=>{if(e.target.matches('select,input'))return;if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1)}
+show(0)
+</script></html>
