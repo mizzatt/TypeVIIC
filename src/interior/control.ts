@@ -1,6 +1,6 @@
-import * as T from 'three'
 import { controllers, manifolds } from './instruments.ts'
-import { face, handle, run } from './fittings.ts'
+import { navigation, pumpFlat } from './central.ts'
+import { face, run } from './fittings.ts'
 import { instruments, passage } from '../config/dimensions.ts'
 import { Compartment, c } from './Compartment.ts'
 import { floor } from './layout.ts'
@@ -45,6 +45,22 @@ export function control(m: Compartment) {
     attack = instruments.attack.x,
     search = instruments.search.x
   station(m, search, y, 0.431, 0.126)
+  // Search head grips and housing fasteners. Stagger cable clamps
+  // around the stationary guide rather than crossing the ocular.
+  for (const side of [-1, 1]) {
+    const u = search + side * 0.23
+    for (const h of [1.112, 1.242]) m.post(c.brass, u, y + h, -0.197, 0.009, 0.026)
+    run(
+      m,
+      c.insulation,
+      0.012,
+      [search + side * 0.091, y + 1.45, -0.162],
+      [search + side * 0.159, y + 1.592, -0.162],
+      [search + side * 0.159, y + 1.86, -0.041],
+      [search + side * 0.106, y + 1.919, -0.041],
+    )
+  }
+  for (const h of [1.734, 1.797, 1.857]) m.ring(c.rib, [search, y + h, 0], 0.128, 0.006)
   // P17: floor gland, seals, fixed housing and upper sleeve.
   for (const [x, r] of [
     [search, 0.126],
@@ -78,7 +94,7 @@ export function control(m: Compartment) {
   for (const h of [0.64, 0.923, 1.164])
     face(m, [attack - 0.437, y + h, -0.09], Math.PI / 2).dial(0.069)
   m.block(attack - 0.384, -0.09, 0.219, 0.259)
-  m.block(search, -0.073, 0.38, 0.44)
+  m.block(search, -0.073, 0.5, 0.478)
   m.post(c.sage, attack, y, 0, 2.417, 0.39, 0.39, 40)
   for (const h of [0.22, 1.51, 2.04]) m.post(c.iron, attack, y + h, 0, 0.054, 0.406)
   m.block(attack, 0, 0.84, 0.84)
@@ -184,70 +200,55 @@ export function control(m: Compartment) {
   m.block(1.99, 0.03, 0.26, 0.304, 'tower')
   controllers(m, y)
   manifolds(m, y)
-  // Branches finish at the straps of the shared shoulder trunks.
-  for (const s of [-1, 1])
-    for (const x of [-0.92, 0.63, 1.86, 3.23, 4.72]) {
-      run(
-        m,
-        s < 0 ? c.copper : c.iron,
-        0.024,
-        [x, -0.068, s * 0.855],
-        [x, -0.072, s * 0.618],
-        [x, 0.26, s * 0.618],
-      )
-      m.rod(c.nickel, [x, 0.084, s * 0.616], [x, 0.084, s * 0.735], 0.016)
+  pumpFlat(m, y)
+  navigation(m, y)
+  // Longitudinal vent linkage and parallel air lines. Stand off the ducts
+  // and return each line into a terminal box rather than a loose pipe end.
+  for (const side of [-1, 1]) {
+    for (const x of [-1.303, 5.031]) {
+      m.round(c.rib, [x, -0.195, side * 0.737], [0.144, 0.196, 0.303])
     }
-  const f = face(m, [5.429, -0.415, 0.429], Math.PI / 2)
-  f.dial(0.157, true)
-  face(m, [5.428, -0.456, -0.99], Math.PI / 2).wheel(0.213, 0.111)
-  // Port chart drawers, rolled sheets, parallel rule and raised fiddles.
-  for (let k = 0; k < 3; k++) {
-    const x = 1.951 + k * 0.78
-    for (const h of [0.241, 0.54, 0.747]) {
-      m.round(c.oak, [x, y + h, -1.067], [0.756, 0.166, 0.044])
-      handle(m, x, y + h, -1.045, 1)
+    for (let i = 0; i < 4; i++) {
+      const z = side * (0.644 + i * 0.062)
+      m.axial(
+        i === 0 ? c.sage : i === 3 ? c.copper : c.casing,
+        [1.864, -0.195, z],
+        i === 0 ? 0.031 : 0.017,
+        6.268,
+      )
+    }
+    for (const x of [-0.793, 0.61, 1.927, 3.598, 4.733]) {
+      m.box(c.iron, [x, -0.236, side * 0.737], [0.039, 0.022, 0.301])
+      m.rod(c.rib, [x, -0.234, side * 0.88], [x, -0.109, side * 0.84], 0.015)
+      m.axial(c.nickel, [x, -0.195, side * 0.644], 0.039, 0.046)
     }
   }
-  m.box(c.trim, [2.736, y + 0.963, -1.716], [2.553, 0.056, 0.029])
-  for (let i = 0; i < 2; i++)
-    m.box(c.trim, [2.776, y + 0.962, -1.33 + i * 0.067], [0.452, 0.009, 0.023], -0.143)
-  for (const x of [2.645, 2.895]) m.box(c.brass, [x, y + 0.97, -1.298], [0.013, 0.009, 0.123], 0.36)
-  m.post(c.iron, 2.52, y + 1.501, -1.706, 0.061, 0.019)
-  // Port working rail and chart lamp support.
-  m.round(c.trim, [2.615, y + 1.243, -1.716], [1.859, 0.572, 0.092])
-  for (const x of [1.774, 3.467]) m.post(c.brass, x, y + 0.928, -1.664, 0.575, 0.015)
-  m.axial(c.brass, [2.611, y + 1.436, -1.672], 0.012, 1.683)
-  for (let i = 0; i < 4; i++)
-    m.round(c.oak, [2.136 + i * 0.344, y + 1.18, -1.647], [0.33, 0.31, 0.061])
-  m.add(c.paper, new T.PlaneGeometry(0.61, 0.431).rotateX(-Math.PI / 2).rotateY(0.064), [
-    2.68,
-    y + 0.952,
-    -1.341,
-  ])
-  for (const x of [1.736, 3.498])
-    m.rod(c.linen, [x, y + 0.979, -1.584], [x, y + 0.979, -1.092], 0.035)
-  // Port chart surface and aft pump volumes.
-  m.block(2.736, -1.39, 2.56, 0.73)
-  m.round(c.casing, [2.736, y + 0.443, -1.39], [2.45, 0.86, 0.622])
-  m.round(c.oak, [2.736, y + 0.904, -1.39], [2.56, 0.078, 0.73])
-  m.box(c.linen, [2.575, y + 0.946, -1.32], [1.1, 0.008, 0.526], 0.064)
-  for (const s of [-1, 1]) {
-    m.block(-0.688, s * 1.29, 0.682, 0.691)
-    m.post(c.casing, -0.688, y, s * 1.29, 0.872, 0.34)
-    for (let i = 0; i < 16; i++) {
-      const a = (i * Math.PI) / 8
-      m.post(
-        c.casing,
-        -0.688 + 0.253 * Math.cos(a),
-        y + 0.922,
-        s * 1.29 + 0.253 * Math.sin(a),
-        0.482,
+  // Photographs 17 and 22, wheels and junction boxes flanking round doors.
+  for (const [x, sign] of [
+    [-1.65, 1],
+    [5.4, -1],
+  ]) {
+    const end = face(m, [x, -0.547, 0.656], (-sign * Math.PI) / 2)
+    end.pin(c.casing, 0, 0, -0.118, 0.071, 0.068)
+    end.wheel(0.177, 0.155)
+    m.round(c.sage, [x + sign * 0.041, -1.125, 0.768], [0.174, 0.432, 0.462])
+    m.round(c.casing, [x + sign * 0.133, -1.125, 0.768], [0.024, 0.381, 0.414])
+    for (const z of [0.679, 0.854])
+      face(m, [x + sign * 0.14, -1.118, z], (-sign * Math.PI) / 2).dial(0.067)
+    for (let k = 0; k < 3; k++) {
+      const z = 0.666 + 0.095 * k
+      run(
+        m,
+        c.insulation,
         0.016,
+        [x + sign * 0.083, -1.325, z],
+        [x + sign * 0.083, -1.562, z],
+        [x + sign * 0.083, -1.562, 1.148],
+        [x + sign * 0.083, y, 1.148],
       )
     }
-    face(m, [-0.688, y + 0.61, s * 0.974], s === 1 ? 0 : Math.PI).wheel(0.131, 0.107)
-    m.block(-0.688, s * 1.22, 0.68, 0.781)
-    m.post(c.iron, -0.688, y + 0.87, s * 1.29, 0.605, 0.252)
-    m.post(c.nickel, -0.688, y + 1.43, s * 1.29, 0.086, 0.264)
+    const valve = face(m, [x, -0.484, -1.01], (-sign * Math.PI) / 2)
+    valve.pin(c.casting, 0, 0, -0.125, 0.018, 0.057)
+    valve.wheel(0.162, 0.128)
   }
 }

@@ -1,4 +1,4 @@
-import { PerspectiveCamera, MathUtils, type Object3D } from 'three'
+import { PerspectiveCamera, Quaternion, Vector3, MathUtils, type Object3D } from 'three'
 import { instruments, scopeTop } from '../config/dimensions.ts'
 import { camera, firstPerson as settings } from '../config/settings.ts'
 import type { Movement } from '../player/Movement.ts'
@@ -6,6 +6,8 @@ import type { DiveController } from '../simulation/DiveController.ts'
 
 export class FirstPerson {
   view = new PerspectiveCamera(settings.verticalFov, 1, settings.near, camera.far)
+  private readonly balance = new Quaternion()
+  private readonly transverse = new Vector3(0, 0, 1)
   private opticalYaw = 0
   private opticalPitch = 0
   resize(width: number, height: number) {
@@ -41,6 +43,14 @@ export class FirstPerson {
       this.opticalPitch = this.opticalYaw = 0
       v.position.copy(w.eye)
       v.rotation.set(w.pitch, -Math.PI / 2 - w.yaw, 0, 'YXZ')
+      // Partially hold the gaze level as the hull trims. Apply about the
+      // boat's transverse axis so looking abeam produces roll, not nod.
+      if (w.insideView && sim.planeCue) {
+        const cue = sim.planeCue
+        const settle = Math.sin(2 * Math.PI * sim.progress)
+        const angle = -0.54 * sim.pitch * Math.abs(cue) + 0.029 * cue * settle
+        v.quaternion.premultiply(this.balance.setFromAxisAngle(this.transverse, angle))
+      }
     }
     // Both eye and gaze are local. Apply the same parent pose once, after movement.
     v.position.applyQuaternion(boat.quaternion).add(boat.position)
