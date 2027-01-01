@@ -206,3 +206,7 @@ Use the [registration measurements](docs/phase-51/registration.md), [assembly ev
 ## Phase 5.1D · Control room
 
 See the [component register and scaled readings](docs/phase-51d/audit.md) and [plan overlay](docs/phase-51d/overlay.html). A 01015 and the German manual govern stations and inventory. Inspection 17, 19 and 22 constrain the bulkheads and wheel arrangement. Later Graph views inform detail only. Keep inferred valve counts, auxiliary housings, compass position and navigation furniture provisional.
+
+### Room III · Galley and petty officers
+
+[Registered readings and decisions](docs/phase-51e/audit.md) · [Overlay](docs/phase-51e/overlay.html). A 01015, manual A.II, water supply and Hot Plates govern the arrangement. US accommodation totals and photos 23–24 constrain the berths. British Galley T.B. 2449/40 gives plate diameters. Compare the compartment table for sketch 17322/13 and the salvage account §10 before interpreting the closed W.C.

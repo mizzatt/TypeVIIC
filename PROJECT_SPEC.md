@@ -150,3 +150,7 @@ Apply the existing evidence hierarchy retrospectively and in every future phase.
 ### Phase 5.1C · Forward review
 
 Keep the [forward interior review](docs/phase-51c/audit.md) with the two compartment registrations. Preserve the offset round-hatch approach, the forward door swing and the separate store. The owner’s [privacy revision](docs/phase-51c/privacy/audit.md) supersedes the earlier curtain removal. Gather the captain’s curtain beside the coat. Finish that curtain and the WC curtain just above the sole and each berth curtain at its own bunk base. Give each stacked bunk its own frame-length rail and separate cloth. Preserve the open passage and distinguish these requested reconstructions from verified U 570 details. The owner has authorised [control room reconstruction](docs/phase-51d/audit.md). Keep the interior eye anchored to the vessel and apply partial gaze stabilisation during trim changes. Keep optical views independent. Hold subsequent rooms for review.
+
+### Room III evidence
+
+Keep the [galley and mess registration](docs/phase-51e/audit.md), eight petty officers’ berths, surveyed range plate sizes and clear route between the offset control hatch and machinery door. Revisit curtains, sanitary access and lamp placement when stronger installation evidence becomes available.

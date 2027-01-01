@@ -300,3 +300,13 @@ export const accommodation = {
   lower: -1.544,
   upper: -0.94,
 }
+
+// Room III. Registered yard plan and reconstructed furniture clearances,
+// see docs/phase-51e/audit.md. Plate diameters from the British survey.
+export const pettyMess = {
+  partitions: [-5.92, -4.135, -2.35],
+  inboard: 0.51,
+  outboard: 1.15,
+  tiers: [0.38, 1.11],
+  plates: [11.5, 11.5, 8].map((inches) => inches * 0.0254),
+} as const

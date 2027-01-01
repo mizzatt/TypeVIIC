@@ -1,10 +1,10 @@
 import { doorTrim } from '../src/interior/services.ts'
-import { openings } from '../src/interior/layout.ts'
+import { openings, pressureSection, floor } from '../src/interior/layout.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { Vector3 } from 'three'
 import { Compartment, c } from '../src/interior/Compartment.ts'
-import { forwardQuarters, bowRoom } from '../src/interior/quarters.ts'
+import { forwardQuarters, bowRoom, aftQuarters } from '../src/interior/quarters.ts'
 import { accommodationLights } from '../src/interior/accommodationLights.ts'
 import { Movement } from '../src/player/Movement.ts'
 import { bulkhead } from '../src/interior/structure.ts'
@@ -283,6 +283,50 @@ test('each stacked berth has two independent tracks confined to its frame', () =
     for (const { box } of cloth) {
       assert.ok(box.min.x > lo + 0.0415 && box.max.x < hi - 0.0415)
       assert.equal(rails.filter((p) => Math.abs(p.mid.y - box.max.y - 0.014) < 0.001).length, 1)
+    }
+  }
+})
+
+const mess = capture(aftQuarters)
+
+test('U 570 mess has two pairs per side, with upper guards clear of the mattresses', () => {
+  const beds = mess.parts.filter((p) => p.color === c.ticking && p.size.x > 1.6 && p.size.z > 0.5)
+  const rails = mess.parts.filter((p) => p.color === c.nickel && p.size.x > 1.6)
+  assert.equal(beds.length, 8)
+  assert.equal(rails.length, 8)
+  for (const s of [-1, 1]) {
+    for (const x of [-5.03, -3.24]) {
+      const pair = beds.filter((p) => p.mid.z * s > 0 && Math.abs(p.mid.x - x) < 0.02)
+      assert.equal(pair.length, 2)
+      assert.ok(pair[1].box.min.y - pair[0].box.max.y > 0.6)
+      for (const p of pair) assert.ok(rails.every((r) => !r.box.intersectsBox(p.box)))
+    }
+  }
+})
+
+test('galley plates follow the surveyed inch diameters and leave the basin clear', () => {
+  const plates = mess.parts.filter(
+    (p) => p.color === c.black && p.size.x > 0.2 && Math.abs(p.size.y - 0.027) < 0.001,
+  )
+  assert.equal(plates.length, 3)
+  plates.forEach((p, i) => {
+    assert.ok(Math.abs(p.size.x - [0.2921, 0.2921, 0.2032][i]) < 0.0001)
+    assert.ok(p.box.max.x < -6.56 && p.mid.z < 0)
+    for (const other of plates.slice(i + 1)) assert.ok(!p.box.intersectsBox(other.box))
+  })
+})
+
+test('room III fittings remain between the doors, inside the shell and outside the passage', () => {
+  for (const { box } of mess.parts) {
+    assert.ok(box.min.x > -7.5 && box.max.x < -2.28)
+    assert.ok(box.min.z > 0.38 || box.max.z < -0.38)
+    assert.ok(box.min.y >= floor(-5) - 0.001)
+    for (const x of [box.min.x, box.max.x]) {
+      const { centerY, radius } = pressureSection(x)
+      assert.ok(
+        Math.hypot(box.max.y - centerY, Math.max(Math.abs(box.min.z), Math.abs(box.max.z))) <
+          radius,
+      )
     }
   }
 })
