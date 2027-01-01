@@ -234,16 +234,26 @@ export function bulkhead(m: Compartment, d: Opening) {
 }
 
 export function towerShell(m: Compartment) {
-  const { towerFloor: y } = passage
+  const { towerFloor: y, towerRailZ, trunkRailZ } = passage
   const wall = new T.Shape()
   // M A.II §4. Join the two circular arcs at their shared radial tangent.
-  const cx = 2.03,
-    nose = 2.955,
-    { side, nose: r, plate } = towerRadii
-  const theta = Math.asin((nose - cx) / (side - r)),
-    cy = (side - r) * Math.cos(theta)
-  const half = side - plate - cy
-  wall.absellipse(cx, 0, 1.24 - plate, half, Math.PI / 2, (3 * Math.PI) / 2, false, 0)
+  const { side, nose: r, plate, length, beam, forward, roof } = towerRadii
+  const nose = forward - r
+  const cy = side - beam / 2
+  const theta = Math.acos(cy / (side - r))
+  const cx = nose - (side - r) * Math.sin(theta)
+  const half = beam / 2 - plate
+  const ceiling = boat.bridge.platform - roof
+  wall.absellipse(
+    cx,
+    0,
+    cx - (forward - length) - plate,
+    half,
+    Math.PI / 2,
+    (3 * Math.PI) / 2,
+    false,
+    0,
+  )
   wall.absarc(cx, cy, side - plate, -Math.PI / 2, -Math.PI / 2 + theta, false)
   wall.absarc(nose, 0, r - plate, -Math.PI / 2 + theta, Math.PI / 2 - theta, false)
   wall.absarc(cx, -cy, side - plate, Math.PI / 2 - theta, Math.PI / 2, false)
@@ -251,29 +261,36 @@ export function towerShell(m: Compartment) {
   const edge = wall.getPoints(28)
   strip(
     m,
-    [0.55, 3.06].map((h) => edge.map(({ x, y }): Point => [x, h, -y])),
+    [y - 0.045, ceiling].map((h) => edge.map(({ x, y }): Point => [x, h, -y])),
     c.enamel,
   )
   const hole = new T.Path()
   hole.absarc(hatch.x, 0, hatch.radius, 0, tau, true)
   wall.holes.push(hole)
-  for (const h of [y, 3.05]) {
+  for (const h of [y, boat.bridge.platform]) {
+    const thickness = h === y ? 0.045 : roof
     m.add(
       h === y ? c.deck : c.rib,
-      new T.ExtrudeGeometry(wall, { depth: 0.045, bevelEnabled: false }).rotateX(-Math.PI / 2),
-      [0, h - 0.045, 0],
+      new T.ExtrudeGeometry(wall, { depth: thickness, bevelEnabled: false }).rotateX(-Math.PI / 2),
+      [0, h - thickness, 0],
     )
-    m.ring(c.iron, [hatch.x, h, 0], 0.334, 0.03)
+    m.ring(c.iron, [hatch.x, h === y ? h : ceiling, 0], 0.334, 0.03)
   }
-  for (const h of [y + 0.098, 2.85]) {
+  // Return both edges to the shell instead of suspending a ribbon inside it.
+  for (const h of [y + 0.098, ceiling - 0.17]) {
     strip(
       m,
-      [h, h + 0.065].map((height) => edge.map(({ x, y }): Point => [x, height, -y * 0.956])),
+      [
+        [h, 1],
+        [h, 0.976],
+        [h + 0.053, 0.976],
+        [h + 0.053, 1],
+      ].map(([height, k]) => edge.map(({ x, y }): Point => [cx + (x - cx) * k, height, -y * k])),
       c.sage,
     )
   }
   // Inside returns, bolted hatch landings and exposed terminal plate.
-  for (const h of [y + 0.014, 3.0]) {
+  for (const h of [y + 0.014, ceiling - 0.014]) {
     for (let i = 0; i < 16; i++) {
       const a = (i * tau) / 16
       m.post(
@@ -299,20 +316,32 @@ export function towerShell(m: Compartment) {
   for (const h of [low + 0.06, y - 0.206]) m.ring(c.iron, [hatch.x, h, 0], 0.329, 0.012)
   m.post(c.edge, hatch.x - 0.319, low, 0, y - low, 0.008)
 
+  // Step outboard above the lower cover's swept radius. Return to
+  // the coaming at the top without bringing a rung across the opening.
+  const rungZ = (h: number) =>
+    h < y
+      ? trunkRailZ
+      : h < 2.45
+        ? towerRailZ
+        : towerRailZ - ((towerRailZ - trunkRailZ) * (h - 2.45)) / (ceiling - 2.45)
   for (const s of [-1, 1]) {
     const x = hatch.x + s * 0.164
-    m.post(c.casing, x, floor(x), 0.248, 0.497 - floor(x), 0.023)
-    m.post(c.casing, x, 0.776, 0.248, 2.236, 0.023)
+    m.post(c.casing, x, floor(x), trunkRailZ, 0.497 - floor(x), 0.023)
+    m.post(c.casing, x, y, towerRailZ, 2.45 - y, 0.022)
+    m.post(c.iron, x, y, towerRailZ, 0.063, 0.038)
+    m.rod(c.casing, [x, 2.45, towerRailZ], [x, ceiling, trunkRailZ], 0.022)
     for (const h of [low + 0.065, 0.31, 0.922, 2.62]) {
-      const z = h < 0.55 ? 0.281 : 0.705 - (x - hatch.x) * 0.35
-      m.rod(c.iron, [x, h, 0.242], [x, h, z], 0.018)
-      if (h > 0.55) m.rod(c.rib, [x, h, z - 0.026], [x, h, z + 0.057], 0.041)
+      const z = h < 0.55 ? 0.281 : Math.sqrt((side - plate) ** 2 - (x - cx) ** 2) - cy
+      m.rod(c.iron, [x, h, rungZ(h)], [x, h, z], 0.018)
+      if (h > 0.55) m.rod(c.rib, [x, h, z - 0.039], [x, h, z], 0.041)
     }
   }
   for (let i = 0; i < 16; i++) {
     const h = -1.71 + i * 0.297
     if (i === 8) continue
-    m.rod(c.nickel, [hatch.x - 0.165, h, 0.248], [hatch.x + 0.165, h, 0.248], 0.018)
+    const z = rungZ(h)
+    m.rod(c.nickel, [hatch.x - 0.165, h, z], [hatch.x + 0.165, h, z], 0.018)
+    if (h > y) for (const s of [-1, 1]) m.axial(c.iron, [hatch.x + s * 0.145, h, z], 0.023, 0.032)
   }
   m.block(hatch.x, 0, 0.69, 0.69)
   m.block(hatch.x, 0, 0.68, 0.66, 'tower')
@@ -328,6 +357,12 @@ export function lid(y: number) {
     const a = (i * tau) / 6
     m.rod(c.iron, [0, -0.095, 0], [0.16 * Math.cos(a), -0.095, 0.16 * Math.sin(a)], 0.009)
     if (i % 2 === 0) m.post(c.rib, 0.246 * Math.cos(a), -0.067, 0.246 * Math.sin(a), 0.04, 0.034)
+  }
+  // Moving knuckle lands on the same pivot as the leaf.
+  const hinge = y < 1 ? 0.35 : -0.35
+  for (const z of [-0.072, 0.072]) {
+    m.box(c.casing, [hinge * 0.901, -0.024, z], [0.078, 0.036, 0.044])
+    m.rod(c.nickel, [hinge, 0, z - 0.033], [hinge, 0, z + 0.033], 0.018)
   }
   const g = new T.Group(),
     mesh = m.batch()

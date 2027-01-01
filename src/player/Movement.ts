@@ -1,6 +1,6 @@
 import { firstPerson as settings } from '../config/settings.ts'
 import { Vector3, MathUtils } from 'three'
-import { foreRoom, boat, instruments, type ScopeId } from '../config/dimensions.ts'
+import { foreRoom, boat, instruments, passage, type ScopeId } from '../config/dimensions.ts'
 import {
   floor,
   walkingFloor,
@@ -92,6 +92,19 @@ export class Movement {
       const step = t < 0.29 ? 0 : t < 0.71 ? 1 : 2
       const u = step === 0 ? t / 0.29 : step === 1 ? (t - 0.29) / 0.42 : (t - 0.71) / 0.29
       this.eye.lerpVectors(points[step], points[step + 1], smooth(u))
+      // A direct line from a starboard landing passes through the rungs.
+      // Round the aft stile before centring the eye in the open throat.
+      if (climb.link !== 'rungs' && step !== 1) {
+        const landing = step === 0 ? this.pose : to
+        if (landing.level !== 'bridge' && landing.z > 0) {
+          const rail = landing.level === 'tower' ? passage.towerRailZ : passage.trunkRailZ
+          const z = this.eye.z
+          const around =
+            smooth((z - rail + 0.27) / 0.21) *
+            smooth((landing.z - z) / Math.max(0.01, landing.z - rail - 0.052))
+          this.eye.x = MathUtils.lerp(this.eye.x, hatch - 0.285, around)
+        }
+      }
       if (climb.link === 'rungs') {
         // Finish the horizontal transfer below the top rail before rising.
         const enters = to.level === 'bridge'

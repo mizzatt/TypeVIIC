@@ -236,6 +236,8 @@ export const passage = {
   width: 21.625 * 0.0254,
   height: 57 * 0.0254,
   towerFloor: 0.62,
+  towerRailZ: 0.378,
+  trunkRailZ: 0.248,
   skirt: 1.65,
 }
 
@@ -254,7 +256,16 @@ export const cabinSections = [
 ]
 export const flats = [-2.29, -2.25, -1.96, -1.96, -1.89, -2.22]
 export const frames = { pitch: 23.5 * 0.0254, depth: 7.75 * 0.0254, bulb: 2.375 * 0.0254 }
-export const towerRadii = { side: 2.26, nose: 0.575, plate: 0.032 }
+export const towerRadii = {
+  side: 2.26,
+  nose: 0.575,
+  plate: 0.032,
+  length: 2.95,
+  beam: 1.76,
+  roof: 0.03,
+  heightAboveHull: 2.63,
+  forward: 3.53,
+}
 
 // Forward accommodation. See docs/phase-51a/registration.md. The structural
 // margin, sunken trench cover and temporary walking boards are distinct.

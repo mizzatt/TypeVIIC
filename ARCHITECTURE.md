@@ -177,3 +177,7 @@ FirstPerson.follow applies an angular correction about local Z between user look
 ### Room III
 
 The room batch calls pettyMess.ts for both berth banks and cabins.ts for the galley and sanitary frontage. The pettyMess dimensions use the existing flat and shell. Bedding, books, packing and joinery share the forward builders. The room uses the existing three guarded light sources and collision system. See the [registration](docs/phase-51e/audit.md).
+
+### Enclosed tower
+
+The control batch calls enclosedTower.ts for the static attack station and other equipment. The pressure shell stays in structure.ts. The two ladder offsets in passage also guide Movement around the starboard rails during the end segments of a transfer. Both lids still follow the shared lift fraction. The [registration](docs/phase-51f/audit.md) distinguishes pressure dimensions from walking bounds.
