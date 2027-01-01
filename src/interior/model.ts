@@ -89,6 +89,7 @@ export function createInterior() {
     m.post(c.casing, x, -0.658, z, top + 0.658, 0.028)
     lamp(x, -0.647, z)
   }
+  m.post(c.rib, 2.06, 2.962, -0.465, 0.089, 0.087)
   lamp(2.06, 2.995, -0.465)
   // Existing chart rail light in control.
   {
@@ -156,7 +157,7 @@ export function createInterior() {
                 2.54,
                 1.68,
                 position.x > 20 ? 2.96 : position.x > 17 ? 1.86 : 2.34,
-                1.21,
+                1.54,
               ][area]) *
         (1 - T.MathUtils.smoothstep(eye.distanceTo(position), 2.65, 3.52)) *
         (area === 4 || area === 5

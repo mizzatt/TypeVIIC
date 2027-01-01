@@ -210,3 +210,7 @@ See the [component register and scaled readings](docs/phase-51d/audit.md) and [p
 ### Room III · Galley and petty officers
 
 [Registered readings and decisions](docs/phase-51e/audit.md) · [Overlay](docs/phase-51e/overlay.html). A 01015, manual A.II, water supply and Hot Plates govern the arrangement. US accommodation totals and photos 23–24 constrain the berths. British Galley T.B. 2449/40 gives plate diameters. Compare the compartment table for sketch 17322/13 and the salvage account §10 before interpreting the closed W.C.
+
+### Enclosed tower · Phase 5.1F
+
+[Component decisions](docs/phase-51f/audit.md) · [A 01015 elevation registration](docs/phase-51f/overlay.html). Manual A.I and A.II §4 govern the enclosed pressure structure. US Periscopes and photographs 7–9 plus the British Zeiss survey govern the station and forward instruments. Supersedes the earlier short aft ellipse and the separate stool.

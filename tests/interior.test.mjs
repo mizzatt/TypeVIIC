@@ -6,7 +6,14 @@ import { FirstPerson } from '../src/camera/FirstPerson.ts'
 import { createInterior } from '../src/interior/model.ts'
 import { openings, pressureSection, floor, walkingFloor } from '../src/interior/layout.ts'
 import { DiveController } from '../src/simulation/DiveController.ts'
-import { instruments, pressureAft, pressureForward } from '../src/config/dimensions.ts'
+import {
+  instruments,
+  pressureAft,
+  pressureForward,
+  towerRadii,
+  passage,
+  boat,
+} from '../src/config/dimensions.ts'
 
 const interior = createInterior()
 const visit = () => new Movement(interior.blocks)
@@ -168,8 +175,9 @@ test('interior batches use the cabin layer and fit the pressure envelope below t
     for (let i = 0; i < ps.count; i++) {
       const { x, y, z } = point.fromBufferAttribute(ps, i).applyMatrix4(o.matrixWorld)
       assert.ok(Number.isFinite(x + y + z))
-      if (y > 0.42 && x > 0.7 && x < 3.75) {
-        assert.ok(y < 3.2 && Math.abs(z) < 1)
+      if (y > 0.55 || (y > 0.42 && x >= 0.58 && x <= 3.53)) {
+        assert.ok(x >= towerRadii.forward - towerRadii.length && x <= towerRadii.forward)
+        assert.ok(y < 3.2 && Math.abs(z) <= towerRadii.beam / 2)
         continue
       }
       assert.ok(x > pressureAft - 0.001 && x < pressureForward + 0.001)
@@ -528,5 +536,95 @@ test('control stations sit on the correct sides with both scope approaches clear
     [0.52, -0.18],
   ]) {
     assert.ok(visitor.collision.clear({ ...visitor.pose, x, z }, true))
+  }
+})
+
+test('tower interior respects A.II arcs and the measured wall allowance', async () => {
+  const { Compartment } = await import('../src/interior/Compartment.ts')
+  const { enclosedTower } = await import('../src/interior/enclosedTower.ts')
+  const { towerShell } = await import('../src/interior/structure.ts')
+  const crown = boat.bridge.platform - towerRadii.roof
+  assert.equal(towerRadii.length, 2.95)
+  assert.equal(towerRadii.heightAboveHull, 2.63)
+  assert.ok(Math.abs(crown - passage.towerFloor - 2.43) < 1e-6)
+  // Independent offset radii. Allow 3 mm of embedment at the pads
+  // where flat supports bed against the curved 32 mm plate.
+  const cx = 2.955 - Math.sqrt(1.685 ** 2 - 1.38 ** 2)
+  const m = new Compartment()
+  let aft = Infinity,
+    fore = -Infinity,
+    beam = 0
+  let equipment = false
+  m.add = (_, g, at = [0, 0, 0]) => {
+    g.translate(...at)
+    const p = g.attributes.position
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i),
+        y = p.getY(i),
+        z = Math.abs(p.getZ(i))
+      if (!equipment) {
+        aft = Math.min(aft, x)
+        fore = Math.max(fore, x)
+        beam = Math.max(beam, z)
+        continue
+      }
+      const excess =
+        x < cx
+          ? Math.hypot(((x - cx) * 0.848) / (cx - 0.612), z) - 0.848
+          : x < 2.955 + (0.543 * (2.955 - cx)) / 1.685
+            ? Math.hypot(x - cx, z + 1.38) - 2.228
+            : Math.hypot(x - 2.955, z) - 0.543
+      assert.ok(excess < 0.003 && y >= passage.towerFloor - 0.001 && y <= crown + 0.003)
+    }
+  }
+  towerShell(m)
+  assert.ok(Math.abs(fore - aft - 2.886) < 0.002)
+  assert.ok(Math.abs(beam - 0.848) < 0.001)
+  equipment = true
+  enclosedTower(m)
+})
+
+test('moving lower lid stays clear of the upper ladder and its rungs', () => {
+  const lid = interior.lower
+  const point = new Vector3()
+  const { x } = boat.access.hatch
+  try {
+    for (let i = 0; i <= 36; i++) {
+      lid.rotation.z = (-1.52 * i) / 36
+      lid.updateMatrixWorld(true)
+      lid.traverse((o) => {
+        if (!o.isMesh) return
+        const p = o.geometry.attributes.position
+        for (let j = 0; j < p.count; j++) {
+          point.fromBufferAttribute(p, j).applyMatrix4(o.matrixWorld)
+          assert.ok(point.z < 0.378 - 0.023)
+          if (i === 36) assert.ok(point.x > x + 0.18)
+        }
+      })
+    }
+  } finally {
+    lid.rotation.z = 0
+    lid.updateMatrixWorld(true)
+  }
+})
+
+test('starboard ladder transfers round the stile and centre on both throats', () => {
+  const w = visit()
+  walk(w, 0, 1.32)
+  walk(w, 2.575)
+  for (const target of ['tower', 'bridge', 'tower', 'hull']) {
+    if (target === 'hull') w.pitch = -0.73
+    w.action(true).use()
+    for (let i = 0; i < 100; i++) {
+      w.update(0, 0, 0.025)
+      const { x, y, z } = w.eye
+      if (y < 2.45) {
+        const rail = y < 0.55 ? 0.248 : 0.378
+        if (Math.abs(z - rail) < 0.045) assert.ok(Math.abs(x - 2.51) > 0.222)
+      }
+      if (Math.abs(y - 0.62) < 0.08 || Math.abs(y - 3.08) < 0.08)
+        assert.ok(Math.hypot(x - 2.51, z) < 0.1)
+    }
+    assert.equal(w.pose.level, target)
   }
 })

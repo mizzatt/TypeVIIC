@@ -154,3 +154,7 @@ Keep the [forward interior review](docs/phase-51c/audit.md) with the two compart
 ### Room III evidence
 
 Keep the [galley and mess registration](docs/phase-51e/audit.md), eight petty officers’ berths, surveyed range plate sizes and clear route between the offset control hatch and machinery door. Revisit curtains, sanitary access and lamp placement when stronger installation evidence becomes available.
+
+### Enclosed tower fit
+
+Preserve the [registered tower](docs/phase-51f/audit.md), its enclosed dimensions, aligned seat and fixed eye, separate search station and clear ladder transfers. Treat both covered hatches and the occupied footprint as constraints on later equipment work.

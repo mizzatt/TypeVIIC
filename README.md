@@ -6,6 +6,10 @@ Original German engineering records govern the design in all phases. Check actua
 
 Follow a moving early wartime Type VIIC from the surface into deep water. Choose any of four operating modes, watch the boat change trim and orbit it throughout the passage. The 67.10 m exterior draws on 1941 U-570 evidence. The [historical record](HISTORICAL_REFERENCES.md) explains the reconstruction and its limits. Choose **Explore** to walk through the submarine or climb to the bridge. Press **L** inside to dim or restore the lights in your compartment. Instruments and machinery are static. Audio and scenarios remain future work.
 
+**Phase 5.1F · Enclosed conning tower.** Climb from control and turn aft to inspect the fixed eyepiece and seat. Face forward for the instruments. Look down at the landing to descend. [Evidence and dimensions](docs/phase-51f/audit.md) · [Matched views and walkthrough](docs/phase-51f/review.html)
+
+![Enclosed tower from the landing](docs/phase-51f/after-entry.jpg)
+
 **Phase 5.1E · Galley and petty officers’ mess.** From control, crouch and pass aft through the round hatch. Stand between the bunks and continue to the galley. Facing aft, the stove is on your right. [Review the reconstruction](docs/phase-51e/audit.md) or open the [comparison gallery](docs/phase-51e/review.html) locally.
 
 ![Looking aft through the petty officers’ mess](docs/phase-51e/after-aft.jpg)
