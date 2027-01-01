@@ -96,3 +96,23 @@ test('closed upper hatch covers a clear bore between scopes above the control ro
     assert.equal(firstHit(open, origin, [0, -1, 0]), undefined)
   }
 })
+
+test('open bridge hatch clears the assembled weather deck and backing down to the tower sole', () => {
+  try {
+    for (const lid of model.lids) lid.rotation.z = 1.52
+    model.updateMatrixWorld()
+    for (const dx of [-0.2, 0, 0.2])
+      for (const dz of [-0.15, 0, 0.15]) {
+        const ray = new Raycaster(
+          new Vector3(hatch.x + dx, platform + 1, dz),
+          new Vector3(0, -1, 0),
+          0,
+          platform + 1 - 0.62,
+        )
+        assert.equal(ray.intersectObject(model).length, 0, 'obstruction at ' + [dx, dz])
+      }
+  } finally {
+    for (const lid of model.lids) lid.rotation.z = 0
+    model.updateMatrixWorld()
+  }
+})

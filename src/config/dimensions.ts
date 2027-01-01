@@ -267,6 +267,14 @@ export const towerRadii = {
   forward: 3.53,
 }
 
+// Concealed cut in the weather deck inside the flared fairwater.
+// Both the slotted boards and their dark backing stop at the tower.
+export const towerCut = {
+  aft: towerRadii.forward - towerRadii.length,
+  fore: towerRadii.forward,
+  half: towerRadii.beam / 2,
+}
+
 // Forward accommodation. See docs/phase-51a/registration.md. The structural
 // margin, sunken trench cover and temporary walking boards are distinct.
 export const foreRoom = {

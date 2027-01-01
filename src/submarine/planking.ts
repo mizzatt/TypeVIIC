@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { section, deckStations } from '../config/dimensions.ts'
+import { section, deckStations, towerCut } from '../config/dimensions.ts'
 import { Parts, paint as p, type Point } from './parts.ts'
 import { strip } from './loft.ts'
 
@@ -47,6 +47,11 @@ export function planking(m: Parts) {
       p.tread,
     )
   function board(lo: number, hi: number, z: number, width: number, spacer: boolean) {
+    if (Math.abs(z) - width / 2 < towerCut.half && hi > towerCut.aft && lo < towerCut.fore) {
+      if (lo < towerCut.aft) board(lo, towerCut.aft, z, width, spacer)
+      if (hi > towerCut.fore) board(towerCut.fore, hi, z, width, spacer)
+      return
+    }
     if (Math.abs(z) > tongue) lo = Math.max(lo, shoulder)
     const l = z - width / 2,
       r = z + width / 2

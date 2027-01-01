@@ -124,7 +124,7 @@ export class Movement {
         this.climb = undefined
         this.pose = to
         this.crouched = false
-        this.pitch = -0.13
+        this.pitch = settings.landingPitch
       }
       return
     }
