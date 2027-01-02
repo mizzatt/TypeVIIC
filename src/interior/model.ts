@@ -53,7 +53,7 @@ export function createInterior() {
   // Stagger task lights above the working sides, keep the aft/forward
   // beams and both hatch axes free. Positions are estimated from P10–32.
   for (const [x, z] of [
-    [-21.13, -0.16],
+    [-21.59, -0.12],
     [-18.18, 0.15],
     [-16.13, -0.21],
     [-13.54, 0.227],
