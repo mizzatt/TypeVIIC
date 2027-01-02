@@ -6,16 +6,16 @@ Pick a destination at the bottom of the viewer. The boat travels continuously to
 
 | Mode | Displacement below the calm datum | Forward speed at level trim |
 | --- | ---: | ---: |
-| Surface | 0 m | 7.4 m/s |
-| Periscope | 8.4 m | 4.2 m/s |
-| Submerged | 35 m | 3.6 m/s |
-| Deep | 105 m | 2.8 m/s |
+| Surface | 0 m | 17.8 kn (9.16 m/s) |
+| Periscope | 8.4 m | 6 kn (3.09 m/s) |
+| Submerged | 35 m | 8 kn (4.12 m/s) |
+| Deep | 105 m | 4.5 kn (2.32 m/s) |
 
 The taller scope's shaft ends 9.35 m above the datum. Subtracting 0.95 m gives the periscope target. The caps extend 0.04 m above the two shaft ends. Measurements on the assembled model put the taller head 0.99 m above calm water and the shorter one 1.01 m below. The bridge rim datum is 3.75 m below calm water. The three swell terms sum to at most 0.233 m in absolute height, leaving a margin even at the crest. The scopes remain at fixed extension. Zoom in and raise the orbit to inspect the taller head from the air.
 
 [Settings](../src/config/settings.ts) control these choices. Keep the targets in increasing order and check the exposure margins again after changing the model or sea state. A Surface to Periscope transition takes about 7.6 simulated seconds, Surface to Submerged 14.0 and Surface to Deep 23.8. The reverse routes take the same time. A 0.5 second step cap can slow playback in a background tab or on a slow GPU.
 
-The speeds, pitch envelope (up to about 14°), timing, illumination and wake are cinematic choices. Pitch and sink rate are animated independently. The app has no ballast, engine or hydrodynamic solver. See the [historical register](../HISTORICAL_REFERENCES.md#phase-3-movement-and-water) for sources and uncertainty.
+The [posted speeds](phase-51g/audit.md) replace the initial estimates. Mode selection, pitch envelope (up to about 14°), timing, illumination and wake are cinematic choices. Pitch and sink rate are animated independently. The app has no ballast, engine or hydrodynamic solver. See the [historical register](../HISTORICAL_REFERENCES.md#phase-3-movement-and-water) for sources and uncertainty.
 
 ## Matched views
 
@@ -68,7 +68,7 @@ The new effects cost time on every preset. The short software runs are too slow 
 
 ## Regression coverage
 
-The [movement tests](../tests/movement.test.mjs) exercise every directed pair in 240 steps, including conflicting requests, exact endpoints, speed, pitch, forward travel and camera offset. They also check irregular elapsed times, long-running origin shifts, scope exposure, wake decay and the movement of the contact area. Existing tests retain round trips, the deepest orbit, hull geometry, pressure clearance and bridge access. The original two-mode tests now use each trip's duration and the four-mode depth table.
+The [movement tests](../tests/movement.test.mjs) exercise every directed pair in 300 steps, including conflicting requests, exact endpoints, speed, pitch, forward travel and camera offset. They also check irregular elapsed times, long-running origin shifts, scope exposure, wake decay and the movement of the contact area. Existing tests retain round trips, the deepest orbit, hull geometry, pressure clearance and bridge access. The original two-mode tests now use each trip's duration and the four-mode depth table.
 
 TypeScript and all 30 tests passed. The production and portable builds completed with a Vite size warning for the 639 kB JavaScript bundle. In Chromium the production viewer completed Surface → Periscope → Submerged → Deep → Periscope → Surface → Periscope → Surface. Checks covered depth and destination labels, disabled buttons, progress, orbit, zoom, reset, help, resizing, fullscreen and all presets. The page requested only its own HTML, CSS and JavaScript and logged no errors.
 

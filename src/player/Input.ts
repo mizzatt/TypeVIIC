@@ -68,7 +68,12 @@ export class Input {
     const w = this.visitor
     if (this.sim.busy) w.optic = undefined
     const key = (k: string) => Number(this.keys.has('Key' + k))
-    w.update(key('W') - key('S'), key('D') - key('A'), dt)
+    w.update(
+      key('W') - key('S'),
+      key('D') - key('A'),
+      dt,
+      this.keys.has('ShiftLeft') || this.keys.has('ShiftRight'),
+    )
   }
   dispose() {
     this.enable(false)

@@ -1,13 +1,14 @@
 import type { Input } from '../player/Input'
 import type { Mode } from '../simulation/DiveController'
 import { modes, type DiveController } from '../simulation/DiveController'
-import type { Quality } from '../config/settings'
+import { knot, type Quality } from '../config/settings'
 
 const byId = (id: string) => document.getElementById(id)!
 export class Interface {
   private events = new AbortController()
   private state = byId('state')
   private depth = byId('depth')
+  private speed = byId('speed')
   private progress = byId('progress')
   private modes = modes.map((mode) => byId(mode.toLowerCase()) as HTMLButtonElement)
   constructor(
@@ -127,6 +128,8 @@ export class Interface {
       if (byId('room').textContent !== room) byId('room').textContent = room
       document.body.classList.toggle('observing', !!w.optic)
     } else document.body.classList.remove('observing')
+    const speed = (sim.speed / knot).toFixed(1) + ' kn'
+    if (this.speed.textContent !== speed) this.speed.textContent = speed
     const depth = sim.depth.toFixed(1) + ' m'
     if (this.depth.textContent !== depth) this.depth.textContent = depth
     const label = sim.busy

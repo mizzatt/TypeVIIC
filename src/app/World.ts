@@ -34,6 +34,7 @@ export class World {
     this.updateScene(sim, dt, eyeY)
   }
   updateScene(sim: DiveController, dt: number, eyeY: number) {
+    this.interior.engines.update(sim,dt)
     this.model.surfaces.pose(sim.planeCue)
     for (const rotor of this.model.propellers) rotor.update(sim.distance)
     for (const instrument of Object.values(this.model.periscopes))

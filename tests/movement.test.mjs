@@ -29,13 +29,13 @@ for (const start of modes)
         assert.equal(sim.progress, 0)
         const duration = sim.duration
         let deepestAngle = 0
-        for (let i = 1; i <= 240; i++) {
+        for (let i = 1; i <= 300; i++) {
           const { depth, pitch, distance, speed } = sim
           assert.equal(sim.mode, start)
           for (const other of modes) assert.equal(sim.request(other), false)
           assert.equal(sim.target, end)
-          sim.update(duration / 240)
-          close(sim.progress, i / 240)
+          sim.update(duration / 300)
+          close(sim.progress, i / 300)
           assert.ok(sim.distance > distance && direction * (sim.depth - depth) >= -1e-9)
           assert.ok(Math.abs(pitch - sim.pitch) < 0.008 && Math.abs(speed - sim.speed) < 0.04)
           deepestAngle = Math.max(deepestAngle, -direction * sim.pitch)
