@@ -9,7 +9,8 @@ export function services(m: Compartment, j: number) {
   const ends = [-21.9, ...openings.map((d) => d.x), 21]
 
   const a = ends[j] + 0.099,
-    b = ends[j + 1] - 0.099,
+    // The mess ceiling ends at the hull strap, aft of the frame 39 throat.
+    b = ends[j + 1] + (j === 2 ? openings[j].dish : 0) - 0.099,
     count = Math.ceil((b - a) / 0.97)
   for (const s of [-1, 1]) {
     // Cable trays run outboard of the duct over narrow accommodation.
@@ -72,13 +73,13 @@ export function doorTrim(m: Compartment) {
             m.round(c.iron, p.pos(u * 0.331, h, 0.078), [0.04, 0.087, 0.052])
             p.pin(c.nickel, u * 0.331, h, 0.081, 0.114, 0.016, 6)
           }
-      // Straight jamb posts cut through the dish at 50½ and the WC pump at 63.
-      const forwardDish = d.frame === 50.5 && s > 0
+      // Straight jamb posts cut through the dish at 39 and 50½ and the WC pump at 63.
+      const onDish = d.round && s * d.dish > 0
       for (const k of [-1, 1]) {
-        if (forwardDish || (d.frame === 63 && s < 0 && k < 0)) continue
+        if (onDish || (d.frame === 63 && s < 0 && k < 0)) continue
         m.post(c.rib, d.x + s * 0.078, floor(d.x + s * 0.078), d.z + k * 0.732, 1.807, 0.035)
       }
-      const center = forwardDish ? d.z : 0
+      const center = onDish ? d.z : 0
       if (d.frame === 63 && s > 0) continue
       const y = floor(d.x + s * 0.29)
       m.box(c.iron, [d.x + s * 0.29, y + 0.024, center], [0.36, 0.029, 1.02])

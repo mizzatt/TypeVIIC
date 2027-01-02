@@ -121,6 +121,7 @@ See [Phase 3 evidence and limitations](docs/phase-3.md). Check frame times on de
 
 ### Phase 5.1E · Galley and petty officers’ accommodation
 
+- [x] Clear the frame 39 bulkhead and check [both sides of the hatch](docs/phase-51e/audit.md#frame-39-clearance).
 - [x] Register room III, correct the berth count and plate sizes, refit the working sides and check the [visitor views](docs/phase-51e/audit.md).
 - [ ] Check the short berth bays, outboard W.C. access and lighting against installation drawings. Review with the owner before the diesel room.
 

@@ -32,3 +32,9 @@ Use the comparison slider to inspect the rails against P23–24 and compare the 
 All 100 tests, TypeScript, Vite and portable build passed. Vite warned about the 794.50 kB minified JS chunk. Chromium reached the forward end and returned through the mess to X −21.64 m, stood and crouched between berths, tested diving and surfacing, lighting, tower transfer and resizing. No console errors appeared there or in the offline portable preset and camera check. Both galleries decoded all images.
 
 SwiftShader at 480 × 270 CSS pixels, looking forward from X −6.94 m, one warmup and five synchronous frames per preset, averaged 1,018 / 1,341 / 1,304 ms before and 1,111 / 1,347 / 1,344 ms after on Low / Medium / High. An overlapping run during other tests took 1,936 / 2,191 / 1,963 ms. Software readback is slow and variable. Hardware frame rates remain unverified.
+
+### Frame 39 clearance
+
+[Matched views, original on the left and revised on the right](frame39.jpg). From top to bottom these show the valve mounts, overhead runs, open hatch looking forward, tread and open hatch looking aft. The first is an inspection camera outside the walking limits. The remaining views use visitor positions. A separate Chromium walk opened the hatch from control, crossed into the mess and returned crouched.
+
+The mess ducts and cable housings now end at the hull strap. The curved wall no longer cuts through straight jamb posts. The tread follows the offset opening. Shorter valve bosses and a shallower instrument box keep the controls in place without exposing their backs in the mess. These are visual fits to the existing curved plate. The reference material above does not establish those mounting depths. The hatch bore, animation and walking limits are unchanged.
