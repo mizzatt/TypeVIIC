@@ -48,11 +48,16 @@ export class FirstPerson {
     } else {
       this.opticalPitch = this.opticalYaw = 0
       v.position.copy(w.eye)
-      // Ease into the existing landing gaze as the upper lid shuts.
-      const pitch =
-        w.climb?.link === 'upper' && w.climb.t > 0.5
-          ? MathUtils.lerp(settings.landingPitch, w.pitch, w.lift)
-          : w.pitch
+      let pitch = w.pitch
+      if (w.climb?.link === 'upper') {
+        // Guide the initial gaze through the opening without overwriting
+        // mouse input received on the ladder or changing the visitor's yaw.
+        const { entryPitch, to, t } = w.climb
+        const direction = to.level === 'bridge' ? 1 : -1
+        const target = direction * Math.max(settings.hatchPitch, direction * entryPitch)
+        const gaze = MathUtils.clamp(target + w.pitch - entryPitch, -1.47, 1.47)
+        pitch = MathUtils.lerp(t < 0.5 ? w.pitch : settings.landingPitch, gaze, w.lift)
+      }
       v.rotation.set(pitch, -Math.PI / 2 - w.yaw, 0, 'YXZ')
       // Partially hold the gaze level as the hull trims. Apply about the
       // boat's transverse axis so looking abeam produces roll, not nod.

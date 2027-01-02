@@ -50,3 +50,11 @@ The gallery compares 8d59481 and the correction in Chromium at Medium, 640 × 36
 All 105 tests passed, including the exterior pressure envelope, nine sightlines through the assembled deck, both lid transfers and the landing angle check. TypeScript, production and portable builds passed with the existing Vite chunk warning (800.69 kB JS). No browser console errors appeared. After recessing the backing, frames at 1.00 and 1.30 seconds in both directions matched the corrected captures byte for byte.
 
 At 1.00 s on ascent, a single cabin pass versus the shared-depth pair took 1149 vs 1538 ms on Low, 759 vs 2651 ms on Medium and 646 vs 1823 ms on High. Chromium SwiftShader, 480 × 270 CSS pixels, one warmup then three synchronised draws per mask on the same geometry. The extra pass costs time only during upper transfer. Software rendering, readback and concurrent checks make these noisy figures unsuitable for predicting hardware frame rates.
+
+### Default gaze follow-up
+
+The first comparison deliberately looked up and down. With no mouse input the default view remained horizontal, so the player saw the gauges and bridge wall. The revised view follows the opening as the cover lifts, preserving heading and relative mouse movement. The climb duration and cover motion are unchanged.
+
+![Default gaze before on the left and after on the right, ascent above descent](hatch/default.jpg)
+
+Tested at 480 × 270 on Medium using Explore, W to reach the ladder and E for each transfer. No pitch or yaw was supplied. The regression test checks that the default viewing ray passes through the opening in each direction.
