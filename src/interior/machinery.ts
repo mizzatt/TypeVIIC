@@ -1,3 +1,4 @@
+import { heads, gauge } from './dieselDrive.ts'
 import { face, run, handle } from './fittings.ts'
 import { Compartment, c } from './Compartment.ts'
 import { floor } from './layout.ts'
@@ -15,6 +16,7 @@ export function diesels(m: Compartment) {
       m.round(c.sage, [x, y + 1.14, z], [2.408, 0.3, 0.85])
       m.axial(c.iron, [x, y + 1.03, s * 0.562], 0.043, 2.405)
     }
+    m.axial(c.nickel, [-11.16, y + 1.03, s * 0.562], 0.049, 0.082)
     m.axial(c.rib, [-11.2, y + 1.778, s * 1.208], 0.136, 5.23)
     for (const x of [-13.66, -11.19, -8.73])
       m.axial(c.nickel, [x, y + 1.778, s * 1.208], 0.15, 0.034)
@@ -36,8 +38,7 @@ export function diesels(m: Compartment) {
         0.045,
       )
     }
-    for (let i = 0; i < 6; i++) {
-      const x = -13.18 + i * 0.801 + (i >= 3 ? 0.047 : 0)
+    for (const x of heads) {
       run(
         m,
         c.rib,
@@ -53,19 +54,19 @@ export function diesels(m: Compartment) {
         m.rod(c.iron, [x + dx, y + 1.18, s * 0.552], [x + dx, y + 1.18, s * 0.695], 0.047)
       }
       m.round(c.iron, [x, y + 1.488, s * 0.583], [0.448, 0.149, 0.046])
-      handle(m, x, y + 1.492, s * 0.561, -s, 0.265)
+      handle(m, x, y + 1.492, s * 0.561, -s, 0.167)
       run(
         m,
         c.copper,
         0.014,
-        [x - 0.206, y + 1.59, s * 0.614],
-        [x - 0.206, y + 1.59, s * 0.472],
-        [x - 0.206, y + 1.003, s * 0.472],
-        [x - 0.084, y + 1.003, s * 0.472],
+        [x - 0.214, y + 1.59, s * 0.614],
+        [x - 0.214, y + 1.59, s * 0.454],
+        [x - 0.214, y + 1.003, s * 0.454],
+        [x - 0.084, y + 1.003, s * 0.454],
         [x - 0.084, y + 1.003, s * 0.61],
       )
-      m.post(c.brass, x - 0.206, y + 1.283, s * 0.472, 0.061, 0.029, 0.029, 6)
-      face(m, [x + 0.133, y + 1.012, s * 0.576], side).wheel(0.09, 0.096)
+      m.post(c.brass, x - 0.214, y + 1.283, s * 0.454, 0.061, 0.029, 0.029, 6)
+      face(m, [x + 0.269, y + 1.012, s * 0.576], side).wheel(0.084, 0.126)
       m.round(c.iron, [x, y + 0.63, s * 0.489], [0.25, 0.111, 0.02])
       handle(m, x, y + 0.63, s * 0.479, -s)
       m.axial(c.casing, [x, y + 0.34, s * 0.49], 0.034, 0.068)
@@ -74,33 +75,74 @@ export function diesels(m: Compartment) {
       m.round(c.iron, [x, y + 1.622, s * 0.888], [0.716, 0.035, 0.654])
       m.round(c.casting, [x, y + 1.656, s * 0.888], [0.699, 0.08, 0.649], 0.037)
       for (const dx of [-0.147, 0.147]) {
-        m.post(c.casting, x + dx, y + 1.689, s * 0.813, 0.089, 0.141, 0.105, 36)
-        m.post(c.nickel, x + dx, y + 1.776, s * 0.813, 0.015, 0.104)
-        m.post(c.iron, x + dx, y + 1.791, s * 0.813, 0.034, 0.043, 0.038, 6)
+        // British survey, Main Engine Cylinder Heads §4. The two fork
+        // cheeks straddle a moving arm on a common transverse pin.
+        const cx = x + dx
+        for (const k of [-1, 1]) {
+          m.round(c.casing, [cx + k * 0.061, y + 1.754, s * 0.673], [0.025, 0.154, 0.084], 0.011)
+          m.axial(c.brass, [cx + k * 0.077, y + 1.822, s * 0.673], 0.021, 0.014)
+        }
+        m.axial(c.iron, [cx, y + 1.822, s * 0.673], 0.026, 0.151)
+        m.post(c.casting, cx, y + 1.689, s * 0.843, 0.042, 0.082, 0.062)
+
         m.post(c.casting, x + dx, y + 0.951, s * 0.52, 0.128, 0.054)
         m.post(c.brass, x + dx, y + 1.079, s * 0.52, 0.047, 0.039, 0.039, 6)
-        m.post(c.zinc, x + dx, y + 1.124, s * 0.52, 0.267, 0.016)
-        m.rod(c.casting, [x + dx, y + 1.39, s * 0.52], [x + dx, y + 1.39, s * 0.617], 0.031)
+        m.post(c.casting, cx, y + 1.121, s * 0.52, 0.173, 0.033)
+        m.post(c.brass, cx, y + 1.281, s * 0.52, 0.031, 0.037, 0.033, 6)
+        const pipe = x + Math.sign(dx) * 0.284
         run(
           m,
           c.copper,
           0.009,
-          [x + dx, y + 1.747, s * 0.721],
-          [x + dx, y + 1.747, s * 0.47],
-          [x + dx * 0.49, y + 1.572, s * 0.47],
-          [x + dx * 0.49, y + 1.314, s * 0.47],
-          [x + dx * 0.49, y + 1.314, s * 0.616],
+          [pipe, y + 1.672, s * 0.63],
+          [pipe, y + 1.672, s * 0.47],
+          [pipe, y + 1.572, s * 0.47],
+          [pipe, y + 1.314, s * 0.47],
+          [pipe, y + 1.314, s * 0.616],
         )
       }
-      for (let k = -4; k <= 4; k++)
-        m.box(c.black, [x + 0.041 * k, y + 1.545, s * 0.558], [0.027, 0.009, 0.009])
-      m.post(c.brass, x, y + 1.369, s * 0.565, 0.022, 0.056, 0.056, 6)
+      const pump = face(m, [x, y + 1.14, s * 0.446], side)
+      pump.pin(c.iron, 0, 0, 0, 0.013, 0.048, 20)
+      pump.pin(c.brass, 0, 0, 0.013, 0.023, 0.029, 6)
+      for (const u of [-1, 1])
+        for (const v of [-1, 1]) pump.pin(c.nickel, u * 0.048, v * 0.071, 0, 0.012, 0.01, 6)
+      // Inboard pump and feed union, with short branches to the common line.
+      m.round(c.casing, [x, y + 1.14, s * 0.501], [0.145, 0.198, 0.114])
+      m.post(c.casting, x, y + 1.221, s * 0.482, 0.119, 0.051, 0.039)
+      m.post(c.brass, x, y + 1.335, s * 0.482, 0.044, 0.034, 0.034, 6)
+      run(
+        m,
+        c.copper,
+        0.012,
+        [x, y + 1.375, s * 0.482],
+        [x, y + 1.54, s * 0.466],
+        [x, y + 1.71, s * 0.568],
+        [x, y + 1.71, s * 0.831],
+      )
+      m.post(c.iron, x, y + 1.677, s * 0.831, 0.082, 0.046, 0.038, 6)
+      for (const k of [-1, 1]) {
+        m.post(c.iron, x + k * 0.334, y + 0.364, s * 0.528, 0.571, 0.018)
+        for (const h of [0.433, 0.862]) {
+          const stud = face(m, [x + k * 0.213, y + h, s * 0.498], side)
+          stud.pin(c.iron, 0, 0, 0, 0.011, 0.026)
+          stud.pin(c.nickel, 0, 0, 0.011, 0.025, 0.016, 6)
+        }
+      }
+      for (const u of [-1, 1])
+        for (const v of [-1, 1])
+          face(m, [x + u * 0.192, y + 1.488 + v * 0.046, s * 0.562], side).pin(
+            c.zinc,
+            0,
+            0,
+            0,
+            0.01,
+            0.011,
+            6,
+          )
+
       m.round(c.iron, [x, y + 0.642, s * 0.556], [0.67, 0.563, 0.07], 0.032)
       m.round(c.sage, [x, y + 0.64, s * 0.519], [0.599, 0.489, 0.047], 0.022)
-      m.post(c.nickel, x, y + 1.24, s * 0.564, 0.311, 0.042)
-      for (const dx of [-0.238, 0.238])
-        for (const h of [0.463, 0.81])
-          m.rod(c.nickel, [x + dx, y + h, s * 0.51], [x + dx, y + h, s * 0.476], 0.017)
+      m.round(c.iron, [x, y + 1.147, s * 0.536], [0.182, 0.233, 0.052])
     }
     m.axial(c.casing, [-14.12, y + 0.94, z], 0.469, 0.543)
     m.rim(c.nickel, [-14.41, y + 0.94, z], 0.366, 0.035)
@@ -122,7 +164,7 @@ export function diesels(m: Compartment) {
     )
     m.round(c.sage, [-8.43, y + 1.27, z], [0.248, 1.08, 1.022], 0.063)
     m.post(c.iron, -8.899, y + 1.56, s * 0.602, 0.672, 0.035)
-    face(m, [-8.43, y + 1.53, s * 0.497], side).dial(0.114, true)
+    face(m, [gauge.x, y + gauge.h, s * gauge.z], side).dial(gauge.r, true, true)
     m.axial(c.iron, [-8.28, y + 0.64, z], 0.407, 0.36)
     m.rim(c.nickel, [-8.101, y + 0.64, z], 0.265, 0.029)
   }

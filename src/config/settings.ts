@@ -18,9 +18,10 @@ export const attackScope = instruments.attack
 export const viewingClearance = 0.65
 export const viewingDepth = (scope: Scope) => scope.top - scope.windowDrop - viewingClearance
 export const immersionDepth = Math.min(...Object.values(instruments).map(viewingDepth))
+export const knot = 1852 / 3600 // U 570 engine-room card, ONI II.C.1
 export const dive = {
   depths: { Surface: 0, Periscope: viewingDepth(attackScope), Submerged: 35, Deep: 105 },
-  speeds: { Surface: 7.4, Periscope: 4.2, Submerged: 3.6, Deep: 2.8 },
+  speeds: { Surface: 17.8 * knot, Periscope: 6 * knot, Submerged: 8 * knot, Deep: 4.5 * knot },
   minimumSeconds: 4,
   secondsPerRootMetre: 2.35,
   maxPitch: 0.245,
@@ -51,6 +52,7 @@ export const firstPerson = {
   near: 0.023,
   sensitivity: 0.00235,
   walkSpeed: 1.64,
+  runSpeed: 3.15,
   crouchSpeed: 0.91,
   standingHeight: 1.7272,
   crouchedHeight: 1.19,

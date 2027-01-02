@@ -79,7 +79,7 @@ export class Movement {
     const y = footing + h
     this.eye.set(x, MathUtils.damp(this.eye.y, y, 21, dt), z)
   }
-  update(forward: number, right: number, dt: number) {
+  update(forward: number, right: number, dt: number, running = false) {
     for (const [i, target] of this.goals.entries()) {
       const a = this.collision.angles[i]
       this.collision.angles[i] = a + MathUtils.clamp(target - a, -dt * 3.8, dt * 3.8)
@@ -130,7 +130,8 @@ export class Movement {
     }
     if (this.optic) return
     const scale =
-      ((this.crouched ? settings.crouchSpeed : settings.walkSpeed) * Math.min(dt, 0.15)) /
+      ((this.crouched ? settings.crouchSpeed : running ? settings.runSpeed : settings.walkSpeed) *
+        Math.min(dt, 0.15)) /
       Math.max(1, Math.hypot(forward, right))
     const a = Math.cos(this.yaw),
       b = Math.sin(this.yaw)
@@ -249,6 +250,8 @@ export class Movement {
     }
     if (this.pose.level === 'hull' && Math.abs(this.pose.x - 3.85) < 0.82)
       return 'Search station · select Forward at Periscope depth'
-    return this.crouched ? 'Crouching · tap Ctrl to stand' : 'WASD to walk · click to look'
+    return this.crouched
+      ? 'Crouching · tap Ctrl to stand'
+      : 'WASD to walk · Shift to run · click to look'
   }
 }

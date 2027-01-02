@@ -1,3 +1,4 @@
+import { dieselDrive } from './dieselDrive.ts'
 import { cabinOcclusion } from './shading.ts'
 import { services, lampGuard, doorTrim } from './services.ts'
 import * as T from 'three'
@@ -119,6 +120,8 @@ export function createInterior() {
   const lights = Array.from({ length: 5 }, () => new T.PointLight(0xffe1b1, 2.46, 3.35, 2.04))
   const shellBatch = m.batch()
   group.userData.mask = cabinOcclusion([shellBatch, ...rooms])
+  const engines = dieselDrive()
+  rooms[1].add(engines.group)
   group.add(shellBatch, new T.HemisphereLight(0xdce6ed, 0x958576, 0.403), ...lights)
   group.traverse((o) => o.layers.set(1))
   function illuminate(eye: T.Vector3) {
@@ -165,5 +168,5 @@ export function createInterior() {
           : 1)
     })
   }
-  return { group, doors, upper, lower, blocks: m.blocks, illuminate, toggleLight }
+  return { group, engines, doors, upper, lower, blocks: m.blocks, illuminate, toggleLight }
 }

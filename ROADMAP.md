@@ -131,6 +131,11 @@ See [Phase 3 evidence and limitations](docs/phase-3.md). Check frame times on de
 - [x] Register the shell, rebuild the fixed-eye station and instrument groups, check both ladder transfers and record the [matched inspection](docs/phase-51f/audit.md).
 - [ ] Recheck against installation sheets for the winch, chair, lamp and instrument panels. Obtain visual acceptance.
 
+### Phase 5.1G · Diesel room
+
+- [x] Fit and animate both banks, tie shutoff to diving, adopt the posted speeds and add Shift to run. See [inspection](docs/phase-51g/audit.md).
+- [ ] Verify the valve gear against a builder’s detail drawing and review with the owner before the next compartment.
+
 ## Phase 6 · Audio, machinery animation and atmosphere
 
 - [ ] Add surface ambience, diesel and electric machinery audio and synchronised machinery animation.

@@ -181,3 +181,9 @@ The room batch calls pettyMess.ts for both berth banks and cabins.ts for the gal
 ### Enclosed tower
 
 The control batch calls enclosedTower.ts for the static attack station and other equipment. The pressure shell stays in structure.ts. The two ladder offsets in passage also guide Movement around the starboard rails during the end segments of a transfer. Both lids still follow the shared lift fraction. The [registration](docs/phase-51f/audit.md) distinguishes pressure dimensions from walking bounds.
+
+### Diesel room and travel
+
+The engine card entries in settings convert knots to metres per second once. The HUD converts the live interpolated value back to knots. Distance integration still drives the water and propellers. World.updateScene passes the same simulation state and elapsed seconds to the engine room. Four instanced meshes share the room's visibility and local transform. They are attached after the static occlusion bake. The cam only advances in settled Surface mode. See [inspection](docs/phase-51g/audit.md).
+
+Input passes either Shift key as a held modifier. Movement applies the faster pace before collision subdivision, retaining normalised diagonals and the crouch, ladder and optics rules.

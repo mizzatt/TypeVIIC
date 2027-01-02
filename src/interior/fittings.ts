@@ -15,7 +15,7 @@ export function face(m: Compartment, at: Point, angle = 0) {
   function rim(color: number, d: number, r: number, t: number) {
     m.add(color, new T.TorusGeometry(r, t, 9, r > 0.1 ? 56 : 32).rotateY(angle), pos(0, 0, d))
   }
-  function dial(r: number, brass = false) {
+  function dial(r: number, brass = false, movingPointer = false) {
     pin(c.black, 0, 0, -0.008, 0.41 * r, r, 32)
     rim(brass ? c.brass : c.nickel, 0.392 * r, 0.911 * r, 0.061 * r)
     m.add(
@@ -39,12 +39,13 @@ export function face(m: Compartment, at: Point, angle = 0) {
       }
     }
     const a = 1.58 * Math.sin(at[0] * 17 + at[1] * 5 + at[2])
-    m.rod(
-      c.black,
-      pos(-r * 0.19 * Math.sin(a), -r * 0.19 * Math.cos(a), r * 0.44),
-      pos(r * 0.63 * Math.sin(a), r * 0.63 * Math.cos(a), r * 0.44),
-      0.024 * r,
-    )
+    if (!movingPointer)
+      m.rod(
+        c.black,
+        pos(-r * 0.19 * Math.sin(a), -r * 0.19 * Math.cos(a), r * 0.44),
+        pos(r * 0.63 * Math.sin(a), r * 0.63 * Math.cos(a), r * 0.44),
+        0.024 * r,
+      )
     pin(c.brass, 0, 0, 0.427 * r, 0.47 * r, 0.084 * r)
     m.box(c.iron, pos(0, -r * 0.286, r * 0.424), [r * 0.39, 0.043 * r, 0.002], angle)
   }

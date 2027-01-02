@@ -68,7 +68,7 @@ Open the local URL printed by Vite, usually <http://localhost:5173>. Leave the t
 | Action | Control |
 | --- | --- |
 | Enter or leave first person | Explore / Orbit button or V. Your position is saved during the session. |
-| Walk and look | WASD, then click the scene for mouse look. Escape releases the mouse. Drag to look if capture is unavailable. |
+| Walk and look | WASD. Hold either Shift key to run while standing. Then click the scene for mouse look. Escape releases the mouse. Drag to look if capture is unavailable. |
 | Dim or restore local lighting | L inside the boat. The enclosed tower has its own setting. |
 | Crouch or stand | Tap Ctrl or C. Release Ctrl before pressing W to avoid the browser shortcut. |
 | Use a door, climb or use a raised scope | E at the prompt |
@@ -100,7 +100,9 @@ Both instruments rest in their stands until you enter Periscope mode. The aft in
 
 Select a destination directly from any settled mode. The filled button shows the starting mode during a change. The outlined button, direction and status text show the destination. Depth updates in metres below the calm surface datum, excluding wave motion. The percentage shows elapsed transition time. The four buttons unlock together on arrival. You can still orbit, zoom, reset and change graphics quality en route.
 
-A change takes about 5–24 seconds of simulation time depending on the two depths. Slow hardware can extend that time. Try Low for a lighter workload. Depths, speeds and timing are cinematic settings, not operating instructions. See [motion and water](docs/phase-3.md) for configuration, visual checks and limits.
+Walk aft from control through the petty officers’ quarters and galley. In the [diesel room](docs/phase-51g/audit.md), look slightly up at the moving rods and rockers. Order a dive to stop the engines. They restart when Surface settles.
+
+A change takes about 5–24 seconds of simulation time depending on the two depths. Slow hardware can extend that time. Try Low for a lighter workload. The speed display uses knots. Surface runs at 17.8 kn, Periscope at 6 kn, Submerged at 8 kn and Deep at 4.5 kn. These are entries on U 570’s speed card. The choice for each depth and the transitions are illustrative. See [motion and water](docs/phase-3.md) for configuration, visual checks and limits.
 
 ## Build and test
 
