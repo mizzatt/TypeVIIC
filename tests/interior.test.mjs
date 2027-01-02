@@ -628,3 +628,54 @@ test('starboard ladder transfers round the stile and centre on both throats', ()
     assert.equal(w.pose.level, target)
   }
 })
+
+test('both hatch views stay active until the cover closes in each direction', () => {
+  const w = visit(),
+    cam = new FirstPerson(),
+    parent = new Group(),
+    sim = new DiveController()
+  walk(w, 2.575)
+  use(w, 'Climb to conning')
+  for (const [to, mask] of [
+    ['bridge', 1],
+    ['tower', 2],
+  ]) {
+    w.pitch = to === 'bridge' ? 1.26 : -1.3
+    cam.follow(w, parent, sim)
+    const last = cam.view.quaternion.clone()
+    w.action(true).use()
+    for (let i = 0; i < 100; i++) {
+      w.update(0, 0, 0.025)
+      cam.follow(w, parent, sim)
+      assert.equal(cam.view.layers.mask, w.climb ? 3 : mask)
+      assert.ok(last.angleTo(cam.view.quaternion) < 0.11)
+      last.copy(cam.view.quaternion)
+    }
+    assert.equal(w.pose.level, to)
+  }
+})
+
+test('default gaze passes through the upper bore on ascent and descent without mouse input', () => {
+  const w = visit(),
+    cam = new FirstPerson(),
+    parent = new Group(),
+    sim = new DiveController()
+  walk(w, 2.575)
+  use(w, 'Climb to conning')
+  for (const sign of [1, -1]) {
+    w.action(true).use()
+    for (let i = 0; i < 100; i++) {
+      w.update(0, 0, 0.025)
+      cam.follow(w, parent, sim)
+      if (i === 29) {
+        const ray = cam.view.getWorldDirection(new Vector3())
+        assert.ok(sign * ray.y > 0.95)
+        const d = (boat.bridge.platform - w.eye.y) / ray.y
+        assert.ok(d > 0)
+        const hit = w.eye.clone().addScaledVector(ray, d)
+        assert.ok(Math.hypot(hit.x - boat.access.hatch.x, hit.z) < boat.access.hatch.radius)
+      }
+    }
+    assert.equal(w.pose.level, sign === 1 ? 'bridge' : 'tower')
+  }
+})

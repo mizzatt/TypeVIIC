@@ -1,4 +1,13 @@
-import { boat, stations, deckStations, pressureAft, pressureForward } from '../config/dimensions.ts'
+import {
+  boat,
+  stations,
+  section,
+  towerCut,
+  passage,
+  deckStations,
+  pressureAft,
+  pressureForward,
+} from '../config/dimensions.ts'
 import { Parts, paint as p, type Point } from './parts.ts'
 import { strip } from './loft.ts'
 
@@ -34,19 +43,56 @@ export function hull(parts: Parts) {
   // A dark void below the separate slotted walking surface. Close the
   // narrow tips directly where there is insufficient space for framing.
   const inset = (x: number) => (x >= casingStart && x <= casingEnd ? 0.069 : 0.01)
+  const { aft, fore, half } = towerCut
+  const edge = (st: number[], side: number): Point => {
+    const [x, , d, y] = st
+    return [x, y - Math.min(0.116, depth(st) * 0.5), side * Math.max(0, d - inset(x))]
+  }
+  for (const run of [
+    [...stations.filter(([x]) => x < aft), section(aft)],
+    [section(fore), ...stations.filter(([x]) => x > fore)],
+  ])
+    strip(
+      parts,
+      run.map((st) => [edge(st, -1), edge(st, 1)]),
+      p.hole,
+    )
+  const between = [section(aft), ...stations.filter(([x]) => x > aft && x < fore), section(fore)]
+  // Drop the dark backing beneath the tower sole instead of cutting
+  // a hole through the exterior envelope or crossing the ladder.
+  const bottom = passage.towerFloor - 0.06
   strip(
     parts,
-    stations.map((st) => {
-      const [x, , d, y] = st
-      const h = y - Math.min(0.116, depth(st) * 0.5)
-      const inner = Math.max(0, d - inset(x))
+    between.map((st) => {
+      const [x, y] = edge(st, 1)
       return [
-        [x, h, -inner],
-        [x, h, inner],
+        edge(st, -1),
+        [x, y, -half],
+        [x, bottom, -half],
+        [x, bottom, half],
+        [x, y, half],
+        edge(st, 1),
       ]
     }),
     p.hole,
   )
+  for (const x of [aft, fore]) {
+    const [, y] = edge(section(x), 1)
+    strip(
+      parts,
+      [
+        [
+          [x, y, -half],
+          [x, y, half],
+        ],
+        [
+          [x, bottom, -half],
+          [x, bottom, half],
+        ],
+      ],
+      p.hole,
+    )
+  }
   for (const s of [-1, 1]) {
     const ordered = s === 1 ? stations : [...stations].reverse()
     strip(

@@ -15,7 +15,7 @@ const start: Pose = { x: -0.07, z: -0.66, level: 'hull' }
 const hatch = boat.access.hatch.x
 const smooth = (u: number) => MathUtils.smoothstep(u, 0, 1)
 type Link = 'lower' | 'upper' | 'rungs'
-type Climb = { link: Link; t: number; to: Pose; points: Vector3[] }
+type Climb = { entryPitch: number; link: Link; t: number; to: Pose; points: Vector3[] }
 type Action = { label: string; use: () => void }
 
 export class Movement {
@@ -124,7 +124,7 @@ export class Movement {
         this.climb = undefined
         this.pose = to
         this.crouched = false
-        this.pitch = -0.13
+        this.pitch = settings.landingPitch
       }
       return
     }
@@ -157,6 +157,7 @@ export class Movement {
     const a = new Vector3(x, low, edge),
       b = new Vector3(x, high, edge)
     this.climb = {
+      entryPitch: this.pitch,
       link,
       t: 0,
       to,

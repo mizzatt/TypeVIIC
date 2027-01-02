@@ -267,15 +267,30 @@ export function towerShell(m: Compartment) {
   const hole = new T.Path()
   hole.absarc(hatch.x, 0, hatch.radius, 0, tau, true)
   wall.holes.push(hole)
-  for (const h of [y, boat.bridge.platform]) {
-    const thickness = h === y ? 0.045 : roof
-    m.add(
-      h === y ? c.deck : c.rib,
-      new T.ExtrudeGeometry(wall, { depth: thickness, bevelEnabled: false }).rotateX(-Math.PI / 2),
-      [0, h - thickness, 0],
-    )
-    m.ring(c.iron, [hatch.x, h === y ? h : ceiling, 0], 0.334, 0.03)
-  }
+  m.add(
+    c.deck,
+    new T.ExtrudeGeometry(wall, { depth: 0.045, bevelEnabled: false }).rotateX(-Math.PI / 2),
+    [0, y - 0.045, 0],
+  )
+  // The bridge already owns the top face. Give the cabin only its
+  // underside and a short liner up to the closed cover, avoiding
+  // coincident faces when both environments share the depth buffer.
+  const underside = ceiling - 0.001
+  m.add(c.rib, new T.ShapeGeometry(wall, 32).rotateX(-Math.PI / 2), [0, underside, 0])
+  const top = boat.bridge.platform + hatch.lip - 0.03
+  m.add(
+    c.iron,
+    new T.CylinderGeometry(
+      hatch.radius - 0.001,
+      hatch.radius - 0.001,
+      top - underside,
+      64,
+      1,
+      true,
+    ),
+    [hatch.x, (top + underside) / 2, 0],
+  )
+  for (const h of [y, ceiling]) m.ring(c.iron, [hatch.x, h, 0], 0.334, 0.03)
   // Return both edges to the shell instead of suspending a ribbon inside it.
   for (const h of [y + 0.098, ceiling - 0.17]) {
     strip(

@@ -44,6 +44,8 @@ export const presets = {
 export type Quality = keyof typeof presets
 
 export const firstPerson = {
+  hatchPitch: 1.36,
+  landingPitch: -0.13,
   verticalFov: 68,
   opticalFov: 23,
   near: 0.023,

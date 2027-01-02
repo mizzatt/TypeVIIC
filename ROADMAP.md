@@ -126,6 +126,7 @@ See [Phase 3 evidence and limitations](docs/phase-3.md). Check frame times on de
 
 ### Phase 5.1F · Enclosed conning tower
 
+- [x] Keep the bridge and tower visible through both [upper hatch transfers](docs/phase-51f/hatch/review.html).
 - [x] Register the shell, rebuild the fixed-eye station and instrument groups, check both ladder transfers and record the [matched inspection](docs/phase-51f/audit.md).
 - [ ] Recheck against installation sheets for the winch, chair, lamp and instrument panels. Obtain visual acceptance.
 

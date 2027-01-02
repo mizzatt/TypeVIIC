@@ -26,6 +26,12 @@ export class FirstPerson {
   follow(w: Movement, boat: Object3D, sim: DiveController) {
     const v = this.view
     v.layers.set(w.insideView ? 1 : 0)
+    // Keep the view through both sides of the opening for the entire
+    // transfer, including the opening and closing portions of the lift.
+    if (w.climb?.link === 'upper') {
+      v.layers.enable(0)
+      v.layers.enable(1)
+    }
     const fov = w.optic ? settings.opticalFov : settings.verticalFov
     if (v.fov !== fov) {
       v.fov = fov
@@ -42,7 +48,17 @@ export class FirstPerson {
     } else {
       this.opticalPitch = this.opticalYaw = 0
       v.position.copy(w.eye)
-      v.rotation.set(w.pitch, -Math.PI / 2 - w.yaw, 0, 'YXZ')
+      let pitch = w.pitch
+      if (w.climb?.link === 'upper') {
+        // Guide the initial gaze through the opening without overwriting
+        // mouse input received on the ladder or changing the visitor's yaw.
+        const { entryPitch, to, t } = w.climb
+        const direction = to.level === 'bridge' ? 1 : -1
+        const target = direction * Math.max(settings.hatchPitch, direction * entryPitch)
+        const gaze = MathUtils.clamp(target + w.pitch - entryPitch, -1.47, 1.47)
+        pitch = MathUtils.lerp(t < 0.5 ? w.pitch : settings.landingPitch, gaze, w.lift)
+      }
+      v.rotation.set(pitch, -Math.PI / 2 - w.yaw, 0, 'YXZ')
       // Partially hold the gaze level as the hull trims. Apply about the
       // boat's transverse axis so looking abeam produces roll, not nod.
       if (w.insideView && sim.planeCue) {
