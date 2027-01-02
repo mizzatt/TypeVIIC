@@ -154,9 +154,11 @@ export function control(m: Compartment) {
     [5.4, -1],
   ]) {
     const end = face(m, [x, -0.547, 0.656], (-sign * Math.PI) / 2)
-    end.pin(c.casing, 0, 0, -0.118, 0.071, 0.068)
+    end.pin(c.casing, 0, 0, sign > 0 ? -0.056 : -0.118, 0.071, 0.068)
     end.wheel(0.177, 0.155)
-    m.round(c.sage, [x + sign * 0.041, -1.125, 0.768], [0.174, 0.432, 0.462])
+    // Keep the instrument face fixed and fit the back to the shallower return at frame 39.
+    const depth = sign > 0 ? 0.129 : 0.174
+    m.round(c.sage, [x + sign * (0.128 - depth / 2), -1.125, 0.768], [depth, 0.432, 0.462])
     m.round(c.casing, [x + sign * 0.133, -1.125, 0.768], [0.024, 0.381, 0.414])
     for (const z of [0.679, 0.854])
       face(m, [x + sign * 0.14, -1.118, z], (-sign * Math.PI) / 2).dial(0.067)
@@ -173,7 +175,7 @@ export function control(m: Compartment) {
       )
     }
     const valve = face(m, [x, -0.484, -1.01], (-sign * Math.PI) / 2)
-    valve.pin(c.casting, 0, 0, -0.125, 0.018, 0.057)
+    valve.pin(c.casting, 0, 0, sign > 0 ? -0.061 : -0.125, 0.018, 0.057)
     valve.wheel(0.162, 0.128)
   }
 }

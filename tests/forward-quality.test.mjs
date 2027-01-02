@@ -1,4 +1,5 @@
-import { doorTrim } from '../src/interior/services.ts'
+import { control } from '../src/interior/control.ts'
+import { doorTrim, services } from '../src/interior/services.ts'
 import { openings, pressureSection, floor } from '../src/interior/layout.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -326,6 +327,36 @@ test('room III fittings remain between the doors, inside the shell and outside t
       assert.ok(
         Math.hypot(box.max.y - centerY, Math.max(Math.abs(box.min.z), Math.abs(box.max.z))) <
           radius,
+      )
+    }
+  }
+})
+
+test('frame 39 fittings stay on their own side of the control room bulkhead', () => {
+  const i = openings.findIndex((d) => d.frame === 39)
+  const d = openings[i]
+  const rim = d.x + d.dish
+  const wall = pressureSection(rim)
+  for (const { box } of capture((m) => services(m, i)).parts)
+    assert.ok(box.max.x < rim, 'mess ceiling services must end before the hull strap')
+  const trim = capture(doorTrim).parts.filter((p) => p.mid.x < d.x && p.mid.x > d.x - 0.5)
+  assert.ok(!trim.some((p) => p.size.y > 0.5), 'straight posts cut through the curved return')
+  const tread = trim.find((p) => p.color === c.iron && p.size.z > 1)
+  assert.ok(Math.abs(tread.mid.z - d.z) < 0.001)
+  // At each mounting depth the dish is an offset circle. A fastener may
+  // seat in the plate but must not break through the mess-facing skin.
+  for (const { g, box } of capture(control).parts) {
+    if (box.min.x >= d.x - 0.011) continue
+    const p = g.attributes.position
+    for (let k = 0; k < p.count; k++) {
+      const depth = (p.getX(k) - d.x + 0.011) / d.dish
+      if (depth <= 0) continue
+      const t = Math.sqrt(depth)
+      const y = d.y + t * (wall.centerY - d.y)
+      const r = d.w / 2 + t * (wall.radius - 0.025 - d.w / 2)
+      assert.ok(
+        Math.hypot(p.getY(k) - y, p.getZ(k) - d.z * (1 - t)) >= r,
+        'control fitting protrudes into mess',
       )
     }
   }
