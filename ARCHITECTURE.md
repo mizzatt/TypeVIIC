@@ -187,3 +187,7 @@ The control batch calls enclosedTower.ts for the static attack station and other
 The engine card entries in settings convert knots to metres per second once. The HUD converts the live interpolated value back to knots. Distance integration still drives the water and propellers. World.updateScene passes the same simulation state and elapsed seconds to the engine room. Four instanced meshes share the room's visibility and local transform. They are attached after the static occlusion bake. The cam only advances in settled Surface mode. See [inspection](docs/phase-51g/audit.md).
 
 Input passes either Shift key as a held modifier. Movement applies the faster pace before collision subdivision, retaining normalised diagonals and the crouch, ladder and optics rules.
+
+### Aft flat
+
+The motor room builder in `machinery.ts` owns the two drive sets and compressor stations. `sternFlat.ts` adds their fittings, the independently modelled closed face, the steering assembly and secured stores to the same static batch. The after housing datum lives in `config/dimensions.ts`. The forward tube displays remain separate. See [registration and inspection](docs/phase-51h/audit.md).

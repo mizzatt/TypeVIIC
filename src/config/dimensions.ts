@@ -329,3 +329,6 @@ export const pettyMess = {
   tiers: [0.38, 1.11],
   plates: [11.5, 11.5, 8].map((inches) => inches * 0.0254),
 } as const
+
+// A 01015, approximate room-side face and axis of the single closed aft housing.
+export const aftHousing = { x: -22.53, y: -0.97, radius: 0.35 }

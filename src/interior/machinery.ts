@@ -2,7 +2,7 @@ import { heads, gauge } from './dieselDrive.ts'
 import { face, run, handle } from './fittings.ts'
 import { Compartment, c } from './Compartment.ts'
 import { floor } from './layout.ts'
-import { breech } from './quarters.ts'
+import { sternFlat, motorDetails } from './sternFlat.ts'
 
 export function diesels(m: Compartment) {
   const y = floor(-11)
@@ -187,24 +187,9 @@ export function diesels(m: Compartment) {
 
 export function motors(m: Compartment) {
   const y = floor(-18)
-  breech(m, -22.05, -1.13, 0, -1)
-  // Carry the closed display on the after flat. Collar and support
-  // sections are estimated, only the external silhouette is modelled.
-  for (const x of [-22.254, -23.362]) {
-    m.rim(c.casting, [x, -1.13, 0], 0.354, 0.034)
-    m.round(c.casting, [x, y + 0.052, 0], [0.194, 0.104, 0.736])
-    for (const side of [-1, 1]) {
-      m.rod(c.casing, [x, y + 0.092, side * 0.264], [x, -1.406, side * 0.226], 0.052)
-      m.post(c.nickel, x, y + 0.102, side * 0.317, 0.021, 0.019, 0.019, 6)
-      m.rod(
-        c.casting,
-        [x + side * 0.023, -1.536, side * 0.23],
-        [x + side * 0.023, -1.947, side * -0.228],
-        0.021,
-      )
-    }
-  }
+  sternFlat(m, y)
   for (const s of [-1, 1]) {
+    motorDetails(m, y, s)
     const z = s * 0.981
     m.block(-17.6, z, 3.94, 1.04)
 

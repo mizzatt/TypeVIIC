@@ -136,6 +136,11 @@ See [Phase 3 evidence and limitations](docs/phase-3.md). Check frame times on de
 - [x] Fit and animate both banks, tie shutoff to diving, adopt the posted speeds and add Shift to run. See [inspection](docs/phase-51g/audit.md).
 - [ ] Verify the valve gear against a builder’s detail drawing and review with the owner before the next compartment.
 
+### Phase 5.1H · Aft motor and torpedo room
+
+- [x] Register the after door against A 01015, model the steering assembly, refine the motor and compressor stations and check the [working aisle and patrol stowage](docs/phase-51h/audit.md).
+- [ ] Review the final compartment with the owner. Check rear machinery mounts and cable runs against installation sheets and profile the aft view on hardware.
+
 ## Phase 6 · Audio, machinery animation and atmosphere
 
 - [ ] Add surface ambience, diesel and electric machinery audio and synchronised machinery animation.

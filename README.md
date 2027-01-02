@@ -102,6 +102,8 @@ Select a destination directly from any settled mode. The filled button shows the
 
 Walk aft from control through the petty officers’ quarters and galley. In the [diesel room](docs/phase-51g/audit.md), look slightly up at the moving rods and rockers. Order a dive to stop the engines. They restart when Surface settles.
 
+Continue aft through the diesel room door to the [electric motors and stern](docs/phase-51h/audit.md). Look down between the switchboards to see the motor wells. At the end, crouch to examine the closed door marked V and look up at the suspended steering motor.
+
 A change takes about 5–24 seconds of simulation time depending on the two depths. Slow hardware can extend that time. Try Low for a lighter workload. The speed display uses knots. Surface runs at 17.8 kn, Periscope at 6 kn, Submerged at 8 kn and Deep at 4.5 kn. These are entries on U 570’s speed card. The choice for each depth and the transitions are illustrative. See [motion and water](docs/phase-3.md) for configuration, visual checks and limits.
 
 ## Build and test
